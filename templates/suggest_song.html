@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}Suggerisci un canto · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">CONTRIBUISCI ALL'ARCHIVIO</p>
+
+    <h1>Suggerisci un canto</h1>
+
+    <p>
+        Condividi un canto liturgico con il nostro archivio.
+        Puoi raccontarci qualcosa sul canto e allegare,
+        se disponibili, spartito, registrazione e testo.
+    </p>
+
+</section>
+
+
+<section class="form-card">
+
+    <form method="POST"
+          action="{{ url_for('suggest_song') }}"
+          enctype="multipart/form-data">
+
+        <!-- TITOLO -->
+
+        <div class="form-group">
+
+            <label for="title">Titolo del canto *</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Inserisci il titolo del canto"
+                required
+            >
+
+        </div>
+
+
+        <!-- DESCRIZIONE -->
+
+        <div class="form-group">
+
+            <label for="description">Descrizione del canto</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Raccontaci qualcosa sul canto: autore, compositore, origine, utilizzo liturgico o altre informazioni utili..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- SPARTITO -->
+
+        <div class="form-group">
+
+            <label for="score_file">Spartito (facoltativo)</label>
+
+            <input
+                type="file"
+                id="score_file"
+                name="score_file"
+                accept=".pdf,.png,.jpg,.jpeg"
+            >
+
+            <small>Formati ammessi: PDF, PNG, JPG, JPEG.</small>
+
+        </div>
+
+
+        <!-- REGISTRAZIONE AUDIO -->
+
+        <div class="form-group">
+
+            <label for="audio_file">Registrazione audio (facoltativa)</label>
+
+            <input
+                type="file"
+                id="audio_file"
+                name="audio_file"
+                accept=".mp3,.wav,.ogg,.m4a"
+            >
+
+            <small>Formati ammessi: MP3, WAV, OGG, M4A.</small>
+
+        </div>
+
+
+        <!-- TESTO -->
+
+        <div class="form-group">
+
+            <label for="text_file">Testo del canto (facoltativo)</label>
+
+            <input
+                type="file"
+                id="text_file"
+                name="text_file"
+                accept=".pdf,.txt,.doc,.docx,.odt"
+            >
+
+            <small>Formati ammessi: PDF, TXT, DOC, DOCX, ODT.</small>
+
+        </div>
+
+
+        <p class="form-note">
+            * L'unico campo obbligatorio è il titolo.
+            Ogni proposta sarà esaminata dall'amministratore
+            prima di un eventuale inserimento nell'archivio.
+        </p>
+
+
+        <button type="submit" class="button">
+            Invia proposta
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

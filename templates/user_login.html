@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Accedi · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">AREA UTENTI</p>
+
+    <h1>Accedi</h1>
+
+    <p>
+        Accedi al tuo account per proporre nuovi canti
+        e contribuire all'archivio.
+    </p>
+
+</section>
+
+<section class="form-card">
+
+    <form method="POST" action="{{ url_for('user_login') }}">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ session.get('csrf_token') }}"
+        >
+
+        <div class="form-group">
+            <label for="email">Indirizzo email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="nome@email.it"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                placeholder="La tua password"
+            >
+        </div>
+
+        <button type="submit" class="button">
+            Accedi
+        </button>
+
+    </form>
+
+    <p>
+        Non hai ancora un account?
+        <a href="{{ url_for('register') }}">Registrati</a>
+    </p>
+
+</section>
+
+{% endblock %}

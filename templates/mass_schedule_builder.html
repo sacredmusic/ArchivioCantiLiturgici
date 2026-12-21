@@ -1,0 +1,661 @@
+
+{% extends "base.html" %}
+
+{% block title %}Componi scaletta · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('mass_schedules') }}" class="back-link">
+    ← Torna alle scalette
+</a>
+
+<section class="page-heading">
+    <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+    <h1>{{ schedule.title }}</h1>
+    <p>{{ schedule.celebration_date }}</p>
+</section>
+
+<div class="form-card">
+
+    <h2>Componi la celebrazione</h2>
+
+    <p>
+        Seleziona un canto dall'archivio oppure da Cantemus Domino.
+        Successivamente potrai scegliere strofe e ritornelli.
+    </p>
+
+    <div class="form-actions" style="margin-bottom: 25px;">
+        <a
+            href="{{ url_for('export_mass_schedule_word', schedule_id=schedule.id) }}"
+            class="button"
+        >
+            Scarica Word (.docx)
+        </a>
+    </div>
+
+    <form method="POST" id="schedule-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        {% for moment in moments %}
+
+        <div class="form-group schedule-moment"
+             data-moment="{{ loop.index }}">
+
+            <div class="moment-heading">
+
+                <h3>{{ moment }}</h3>
+
+                <label class="print-empty-option">
+                    <input
+                        type="checkbox"
+                        name="show_empty_{{ loop.index }}"
+                        value="1"
+                        class="show-empty-checkbox"
+                        {% if saved_moments.get(loop.index, 0) %}checked{% endif %}
+                    >
+                    <span>Mostra anche sezione vuota nel Word</span>
+                </label>
+
+            </div>
+
+            <!-- ARCHIVIO CANTI -->
+
+            <div class="song-source">
+
+                <label>Archivio Canti Liturgici</label>
+
+                <button type="button" class="dropdown-toggle">
+                    <span>Seleziona un canto...</span>
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="dropdown-panel">
+
+                    <input
+                        type="text"
+                        class="form-control dropdown-search"
+                        placeholder="Cerca nell'archivio..."
+                        autocomplete="off"
+                    >
+
+                    <div class="search-results"></div>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    name="song_{{ loop.index }}"
+                    class="selected-song"
+                >
+
+            </div>
+
+            <!-- CANTEMUS DOMINO -->
+
+            <div class="song-source">
+
+                <label>Cantemus Domino</label>
+
+                <button type="button" class="dropdown-toggle">
+                    <span>Seleziona un canto...</span>
+                    <span class="dropdown-arrow">⌄</span>
+                </button>
+
+                <div class="dropdown-panel">
+
+                    <input
+                        type="text"
+                        class="form-control dropdown-search"
+                        placeholder="Cerca in Cantemus Domino..."
+                        autocomplete="off"
+                    >
+
+                    <div class="search-results"></div>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    name="cantemus_{{ loop.index }}"
+                    class="selected-song"
+                >
+
+            </div>
+
+            <!-- TESTI E STROFE -->
+
+            <div
+                class="schedule-lyrics"
+                id="lyrics-{{ loop.index }}"
+            ></div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="button">
+                Salva scaletta
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<style>
+
+/* MOMENTI DELLA MESSA */
+
+.schedule-moment {
+    padding: 18px 0;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border, #ddd);
+}
+
+.moment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.moment-heading h3 {
+    margin: 0;
+}
+
+.print-empty-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted, #777);
+    cursor: pointer;
+}
+
+.print-empty-option input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* SORGENTI */
+
+.song-source {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.song-source label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* TENDINE */
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border, #ccc);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdown-toggle:hover {
+    border-color: var(--gold, #999);
+}
+
+.dropdown-arrow {
+    font-size: 20px;
+}
+
+.dropdown-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 10px;
+    margin-top: 5px;
+    background: var(--surface, #fff);
+    border: 1px solid var(--border, #ccc);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.dropdown-panel.open {
+    display: block;
+}
+
+.dropdown-search {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.search-results {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.search-result {
+    display: block;
+    width: 100%;
+    padding: 11px 10px;
+    border: none;
+    border-bottom: 1px solid var(--border, #eee);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.search-result:hover {
+    background: var(--surface-hover, #eee);
+}
+
+.search-empty {
+    padding: 12px 10px;
+    color: var(--text-muted, #777);
+}
+
+/* STROFE */
+
+.schedule-lyrics {
+    margin-top: 15px;
+}
+
+.lyric-option {
+    padding: 9px 12px;
+    margin-bottom: 7px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 7px;
+    background: var(--surface, #fff);
+}
+
+.lyric-option label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.lyric-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.lyric-option strong {
+    font-size: 0.95rem;
+}
+
+.lyric-preview {
+    margin: 6px 0 0 25px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    color: var(--text-muted, #777);
+}
+
+.lyric-preview.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lyric-expand {
+    margin: 5px 0 0 25px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--gold, #a08040);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.lyric-expand:hover {
+    text-decoration: underline;
+}
+
+.lyrics-message {
+    color: var(--text-muted, #777);
+    font-size: 0.9rem;
+}
+
+</style>
+
+<script>
+
+// DATI DEI CANTI
+
+const archiveSongs = [
+    {% for song in archive_songs %}
+    {
+        id: {{ song.id | tojson }},
+        title: {{ song.title | tojson }}
+    },
+    {% endfor %}
+];
+
+const cantemusSongs = [
+    {% for song in cantemus_songs %}
+    {
+        id: {{ song.id | tojson }},
+        title: {{ (song.number|string ~ " – " ~ song.title) | tojson }}
+    },
+    {% endfor %}
+];
+
+// DATI GIA' SALVATI
+
+const savedItems = {{ saved_items | tojson }};
+
+// GESTIONE DELLE TENDINE
+
+document.querySelectorAll(".song-source").forEach(function(section) {
+
+    const toggle = section.querySelector(".dropdown-toggle");
+    const panel = section.querySelector(".dropdown-panel");
+    const search = section.querySelector(".dropdown-search");
+    const results = section.querySelector(".search-results");
+
+    const isArchive =
+        section.querySelector('[name^="song_"]') !== null;
+
+    const songs = isArchive ? archiveSongs : cantemusSongs;
+
+    toggle.addEventListener("click", function() {
+
+        const wasOpen = panel.classList.contains("open");
+
+        document.querySelectorAll(".dropdown-panel").forEach(function(item) {
+            item.classList.remove("open");
+        });
+
+        if (!wasOpen) {
+            panel.classList.add("open");
+            search.focus();
+        }
+
+    });
+
+    search.addEventListener("input", function() {
+
+        const query = this.value.trim().toLowerCase();
+
+        results.innerHTML = "";
+
+        if (query.length === 0) {
+            return;
+        }
+
+        const matches = songs.filter(function(song) {
+            return song.title.toLowerCase().includes(query);
+        });
+
+        if (matches.length === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "search-empty";
+            empty.textContent = "Nessun canto trovato.";
+
+            results.appendChild(empty);
+            return;
+        }
+
+        matches.forEach(function(song) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "search-result";
+            button.textContent = song.title;
+
+            button.addEventListener("click", function() {
+
+                selectSong(
+                    section,
+                    song,
+                    isArchive ? "archive" : "cantemus"
+                );
+
+            });
+
+            results.appendChild(button);
+
+        });
+
+    });
+
+});
+
+// CHIUSURA DELLE TENDINE
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".song-source")) {
+
+        document.querySelectorAll(".dropdown-panel").forEach(function(panel) {
+            panel.classList.remove("open");
+        });
+
+    }
+
+});
+
+// CREAZIONE DELLE OPZIONI DELLE STROFE
+
+function displayLyrics(container, lyrics, moment, savedParts = []) {
+
+    container.innerHTML = "";
+
+    if (lyrics.length === 0) {
+
+        container.innerHTML =
+            '<p class="lyrics-message">Questo canto non ha ancora strofe o ritornelli salvati.</p>';
+
+        return;
+    }
+
+    lyrics.forEach(function(part) {
+
+        const option = document.createElement("div");
+        option.className = "lyric-option";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.name = `parts_${moment}[]`;
+        checkbox.value = part.id;
+
+        checkbox.checked = savedParts.some(function(savedPart) {
+            return (
+                savedPart.part_label === part.part_label &&
+                savedPart.content === part.content
+            );
+        });
+
+        const title = document.createElement("strong");
+        title.textContent = part.part_label || part.part_type;
+
+        label.appendChild(checkbox);
+        label.appendChild(title);
+
+        const preview = document.createElement("p");
+        preview.className = "lyric-preview collapsed";
+        preview.textContent = part.content;
+
+        option.appendChild(label);
+        option.appendChild(preview);
+
+        const expand = document.createElement("button");
+
+        expand.type = "button";
+        expand.className = "lyric-expand";
+        expand.textContent = "Mostra tutto";
+
+        expand.addEventListener("click", function() {
+
+            const collapsed = preview.classList.contains("collapsed");
+
+            if (collapsed) {
+                preview.classList.remove("collapsed");
+                expand.textContent = "Mostra meno";
+            } else {
+                preview.classList.add("collapsed");
+                expand.textContent = "Mostra tutto";
+            }
+
+        });
+
+        option.appendChild(expand);
+        container.appendChild(option);
+
+    });
+
+}
+
+// SELEZIONE DEL CANTO
+
+async function selectSong(section, song, source, savedParts = []) {
+
+    const momentBox = section.closest(".schedule-moment");
+    const moment = momentBox.dataset.moment;
+
+    const lyricsContainer =
+        document.getElementById("lyrics-" + moment);
+
+    // Azzera l'altra tendina.
+
+    momentBox.querySelectorAll(".song-source").forEach(function(item) {
+
+        item.querySelector(".selected-song").value = "";
+
+        item.querySelector(".dropdown-toggle span").textContent =
+            "Seleziona un canto...";
+
+        item.querySelector(".dropdown-search").value = "";
+
+        item.querySelector(".search-results").innerHTML = "";
+
+        item.querySelector(".dropdown-panel").classList.remove("open");
+
+    });
+
+    // Memorizza la selezione.
+
+    const hiddenInput = section.querySelector(".selected-song");
+
+    hiddenInput.value = source + ":" + song.id;
+
+    section.querySelector(".dropdown-toggle span").textContent = song.title;
+
+    section.querySelector(".dropdown-panel").classList.remove("open");
+
+    lyricsContainer.innerHTML =
+        '<p class="lyrics-message">Caricamento dei testi...</p>';
+
+    try {
+
+        const response = await fetch(
+            `/api/scalette/canto/${source}/${song.id}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Errore nel recupero dei testi.");
+        }
+
+        const lyrics = await response.json();
+
+        displayLyrics(
+            lyricsContainer,
+            lyrics,
+            moment,
+            savedParts
+        );
+
+    } catch (error) {
+
+        lyricsContainer.innerHTML =
+            '<p class="lyrics-message">Impossibile caricare i testi. Riprova.</p>';
+
+        console.error(error);
+
+    }
+
+}
+
+// RIPRISTINO AUTOMATICO
+
+async function restoreSavedItems() {
+
+    for (const item of savedItems) {
+
+        const moment = item.position;
+
+        const momentBox = document.querySelector(
+            `.schedule-moment[data-moment="${moment}"]`
+        );
+
+        if (!momentBox) {
+            continue;
+        }
+
+        const source = item.source_type;
+
+        const songId = source === "archive"
+            ? item.song_id
+            : item.cantemus_song_id;
+
+        const songs = source === "archive"
+            ? archiveSongs
+            : cantemusSongs;
+
+        const song = songs.find(function(candidate) {
+            return candidate.id === songId;
+        });
+
+        if (!song) {
+            continue;
+        }
+
+        const section = momentBox.querySelector(
+            source === "archive"
+                ? '[name^="song_"]'
+                : '[name^="cantemus_"]'
+        ).closest(".song-source");
+
+        await selectSong(
+            section,
+            song,
+            source,
+            item.parts || []
+        );
+
+    }
+
+}
+
+// AVVIO
+
+restoreSavedItems();
+
+</script>
+
+{% endblock %}

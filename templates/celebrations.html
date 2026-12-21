@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block title %}Celebrazioni · Archivio Canti{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">MUSICA PER LA LITURGIA</p>
+
+    <h1>Celebrazioni e momenti liturgici</h1>
+
+    <p>
+        Trova i canti in base al tipo di celebrazione
+        o al momento della Santa Messa.
+    </p>
+
+</section>
+
+
+<!-- CELEBRAZIONI -->
+
+<section>
+
+    <div class="page-heading">
+
+        <p class="eyebrow">LE OCCASIONI</p>
+
+        <h1>Tipi di celebrazione</h1>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        {% for celebration, songs in grouped_celebrations.items() %}
+
+            <div class="category-card">
+
+                <h2>{{ celebration }}</h2>
+
+                <p class="muted">
+                    {{ songs|length }}
+                    {% if songs|length == 1 %}canto{% else %}canti{% endif %}
+                </p>
+
+                {% if songs %}
+
+                    <ul>
+
+                        {% for song in songs %}
+
+                            <li>
+                                <a href="{{ url_for('song_detail', song_id=song.id) }}">
+                                    {{ song.title }} →
+                                </a>
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="empty">
+                        Nessun canto ancora inserito.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- MOMENTI DELLA MESSA -->
+
+<section style="margin-top: 65px;">
+
+    <div class="page-heading">
+
+        <p class="eyebrow">ORDINE DELLA CELEBRAZIONE</p>
+
+        <h1>Momenti della Santa Messa</h1>
+
+        <p>
+            I canti organizzati secondo le diverse parti
+            della celebrazione eucaristica.
+        </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        {% for moment, songs in grouped_moments.items() %}
+
+            <div class="category-card">
+
+                <h2>{{ moment }}</h2>
+
+                <p class="muted">
+                    {{ songs|length }}
+                    {% if songs|length == 1 %}canto{% else %}canti{% endif %}
+                </p>
+
+                {% if songs %}
+
+                    <ul>
+
+                        {% for song in songs %}
+
+                            <li>
+                                <a href="{{ url_for('song_detail', song_id=song.id) }}">
+                                    {{ song.title }} →
+                                </a>
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <p class="empty">
+                        Nessun canto ancora inserito.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

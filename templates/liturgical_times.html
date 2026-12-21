@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tempi liturgici · Archivio Canti{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">L'ANNO DELLA LITURGIA</p>
+
+    <h1>Tempi liturgici</h1>
+
+    <p>
+        Esplora i canti organizzati secondo
+        i diversi periodi dell'anno liturgico.
+    </p>
+
+</section>
+
+
+<div class="category-grid">
+
+    {% for tempo, songs in grouped.items() %}
+
+        <section class="category-card">
+
+            <h2>{{ tempo }}</h2>
+
+            <p class="muted">
+                {{ songs|length }}
+                {% if songs|length == 1 %}canto{% else %}canti{% endif %}
+                disponibili
+            </p>
+
+            {% if songs %}
+
+                <ul>
+
+                    {% for song in songs %}
+
+                        <li>
+                            <a href="{{ url_for('song_detail', song_id=song.id) }}">
+                                {{ song.title }} →
+                            </a>
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="empty">
+                    Nessun canto ancora inserito.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <div class="home-content">
+
+        <h1>Sacred Music<br>Library</h1>
+
+        <p>
+            Uno spazio digitale dedicato alla musica liturgica,
+            per raccogliere spartiti, registrazioni audio e testi.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="home-navigation">
+
+    <a href="{{ url_for('index') }}" class="home-card">
+
+        <h2>Archivio spartiti</h2>
+
+    </a>
+
+
+    <a href="{{ url_for('cantemus_public') }}" class="home-card">
+
+        <h2>Cantemus Domino</h2>
+
+    </a>
+
+
+    <a href="https://www.chiesadimilano.it/servizioperlapastoraleliturgica/canti-liturgici"
+       class="home-card"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <h2>Chiesa di Milano</h2>
+
+    </a>
+
+</section>
+
+{% endblock %}

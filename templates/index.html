@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}Archivio alfabetico · Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">LA RACCOLTA COMPLETA</p>
+
+    <h1>Archivio dei canti</h1>
+
+    <p>
+        Consulta tutti i canti disponibili,
+        ordinati alfabeticamente.
+    </p>
+
+</section>
+
+
+<section class="search-panel">
+
+    <form method="GET" action="{{ url_for('index') }}" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Cerca un canto..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="button">
+            Cerca
+        </button>
+
+        <a href="{{ url_for('index') }}" class="button secondary">
+            Azzera
+        </a>
+
+    </form>
+
+</section>
+
+
+<div class="page-heading">
+
+    <p class="eyebrow">RISULTATI</p>
+
+    <h1>{{ songs|length }} canti</h1>
+
+</div>
+
+
+{% if songs %}
+
+    <div class="alphabetical-archive">
+
+        {% for letter, letter_songs in songs_by_letter.items() %}
+
+            <section class="alphabet-section">
+
+                <div class="alphabet-heading">
+                    <h2>{{ letter }}</h2>
+                    <span>{{ letter_songs|length }} canti</span>
+                </div>
+
+                <div class="song-list alphabetical-song-list">
+
+                    {% for song in letter_songs %}
+
+                        <a
+                            href="{{ url_for('song_detail', song_id=song.id) }}"
+                            class="song-card alphabetical-song-card"
+                        >
+
+                            <div class="alphabetical-song-content">
+
+                                <h3>{{ song.title }}</h3>
+
+                                {% if song.description %}
+                                    <p>{{ song.description }}</p>
+                                {% endif %}
+
+                            </div>
+
+                            <span class="song-arrow">→</span>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="category-card">
+
+        <h2>Nessun canto trovato</h2>
+
+        <p class="muted">
+            Non ci sono canti corrispondenti alla ricerca.
+            Prova a modificare il testo cercato.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

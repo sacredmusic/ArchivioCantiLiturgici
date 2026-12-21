@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestione utenti · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">AREA AMMINISTRATORE</p>
+
+    <h1>Gestione utenti</h1>
+
+    <p>
+        Gestisci gli account, controlla il loro stato
+        e assegna le autorizzazioni.
+    </p>
+
+</section>
+
+
+<section class="form-card admin-users-card">
+
+    {% if users %}
+
+        <div class="table-container admin-users-table-container">
+
+            <table class="admin-users-table">
+
+                <thead>
+                    <tr>
+                        <th>Nome e cognome</th>
+                        <th>Email</th>
+                        <th>Data registrazione</th>
+                        <th>Stato account</th>
+                        <th>Permessi</th>
+                        <th>Gestione</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                        <tr>
+
+                            <td class="admin-user-name">
+                                <strong>{{ user["name"] }}</strong>
+                            </td>
+
+                            <td class="admin-user-email">
+                                {{ user["email"] }}
+                            </td>
+
+                            <td class="admin-user-date">
+                                {{ user["created_at"][:10] }}
+                            </td>
+
+                            <td>
+                                {% if user["is_active"] %}
+                                    <span class="user-status active">Attivo</span>
+                                {% else %}
+                                    <span class="user-status suspended">Sospeso</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if user["can_create_schedules"] %}
+                                    <span class="user-permission granted">
+                                        ✓ Crea scalette
+                                    </span>
+                                {% else %}
+                                    <span class="user-permission denied">
+                                        ✕ Nessun permesso
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a
+                                    href="{{ url_for('admin_edit_user', user_id=user['id']) }}"
+                                    class="button user-manage-button"
+                                >
+                                    Gestisci utente
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p>Non ci sono ancora utenti registrati.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

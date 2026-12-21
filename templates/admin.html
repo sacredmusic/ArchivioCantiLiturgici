@@ -1,0 +1,164 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestione archivio · Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">AREA RISERVATA</p>
+
+    <h1>Gestione archivio</h1>
+
+    <p>
+        Gestisci i canti, gli spartiti, le registrazioni
+        e i documenti dell'archivio.
+    </p>
+
+</section>
+
+<section class="material-section">
+
+    <h2>Gestione dei canti</h2>
+
+    <p class="muted">
+        Inserisci nuovi canti oppure consulta e modifica
+        quelli già presenti nell'archivio.
+    </p>
+
+    <div style="margin-top: 22px;">
+
+        <a href="{{ url_for('new_song') }}" class="button">
+            + Aggiungi un nuovo canto
+        </a>
+
+    </div>
+
+</section>
+
+<section class="material-section">
+
+    <h2>Cantemus Domino</h2>
+
+    <p class="muted" style="margin-bottom: 20px;">
+        Gestisci le sezioni, inserisci i canti numerati
+        e carica i relativi spartiti PDF.
+    </p>
+
+    <a href="{{ url_for('cantemus_admin') }}" class="button">
+        Gestisci Cantemus Domino →
+    </a>
+
+</section>
+
+<section class="material-section">
+
+    <h2>Elenco dei canti</h2>
+
+    <p class="muted" style="margin-bottom: 20px;">
+        Canti presenti nell'archivio: {{ songs|length }}
+    </p>
+
+    {% if songs %}
+
+        <div style="overflow-x: auto;">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Titolo</th>
+                        <th>Tempo liturgico</th>
+                        <th>Celebrazione</th>
+                        <th>Momento</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for song in songs %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ song.title }}</strong>
+                            </td>
+
+                            <td>
+                                {{ song.liturgical_time or '—' }}
+                            </td>
+
+                            <td>
+                                {{ song.celebration or '—' }}
+                            </td>
+
+                            <td>
+                                {{ song.mass_moment or '—' }}
+                            </td>
+
+                            <td>
+
+                                <div class="admin-actions">
+
+                                    <a
+                                        href="{{ url_for('song_detail', song_id=song.id) }}"
+                                        class="button small secondary">
+                                        Apri
+                                    </a>
+
+                                    <a
+                                        href="{{ url_for('edit_song', song_id=song.id) }}"
+                                        class="button small">
+                                        Modifica
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_song', song_id=song.id) }}"
+                                        onsubmit="return confirm('Vuoi davvero eliminare questo canto e tutti i suoi materiali?');">
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token }}">
+
+                                        <button
+                                            type="submit"
+                                            class="button small"
+                                            style="background: #842b2b; border-color: #842b2b;">
+                                            Elimina
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="muted">
+            Non hai ancora inserito nessun canto.
+        </p>
+
+        <p style="margin-top: 15px;">
+            Inizia aggiungendo il primo canto all'archivio.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

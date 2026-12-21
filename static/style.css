@@ -1,0 +1,1484 @@
+
+/* =========================================
+   ARCHIVIO CANTI LITURGICI
+   Grafica bordeaux, oro e crema
+========================================= */
+
+:root {
+    --bordeaux: #511629;
+    --bordeaux-dark: #35101d;
+    --bordeaux-light: #762d43;
+    --gold: #c6a36a;
+    --gold-light: #e5cfaa;
+    --cream: #f8f3eb;
+    --white: #ffffff;
+    --text: #352a2b;
+    --muted: #817477;
+    --border: #e8ded3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+    background: var(--bordeaux-dark);
+    border-bottom: 3px solid var(--gold);
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 1250px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.brand-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-text strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.brand-text small {
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 10px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: #f6e9e9;
+    font-size: 12px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--gold);
+}
+
+.main-nav .nav-login {
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 9px 18px;
+}
+
+/* CONTENUTO */
+
+.main-content {
+    min-height: 65vh;
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 30px 70px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: var(--bordeaux-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.page-heading h1,
+.detail-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 600;
+    color: var(--bordeaux);
+    line-height: 1.15;
+    margin: 10px 0;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+/* HOME */
+
+
+.home-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 70px 8%;
+    border-radius: 10px;
+    overflow: hidden;
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 25, 40, 0.78),
+            rgba(15, 25, 40, 0.15)
+        ),
+        url("/static/images/sfondo-spartiti.jpg")
+        center / cover no-repeat;
+}
+.home-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-content .eyebrow {
+    color: #e4d8c5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.home-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    font-weight: 500;
+}
+
+.home-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #f0eeee;
+    max-width: 520px;
+    margin: 0;
+}
+.home-ornament {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* PULSANTI HOME */
+.home-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0 50px;
+}
+.home-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 2px solid var(--bordeaux);
+    border-radius: 8px;
+    padding: 25px 22px;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.home-card:hover {
+    border-color: #b9a98e;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.home-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--bordeaux);
+    margin: 0 0 8px;
+}
+
+.home-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #77716b;
+    margin: 0;
+}
+
+.home-card span {
+    font-size: 22px;
+    color: #a18b68;
+    flex-shrink: 0;
+}
+/* PULSANTI */
+
+.button {
+    display: inline-block;
+    background: var(--bordeaux);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--bordeaux);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: var(--bordeaux-light);
+    border-color: var(--bordeaux-light);
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--bordeaux);
+}
+
+.button.secondary:hover {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.button.small {
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+.text-link {
+    color: var(--bordeaux);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* RICERCA */
+
+.search-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+input,
+select,
+textarea {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    width: 100%;
+}
+
+.search-form input {
+    flex: 2;
+    min-width: 200px;
+}
+
+.search-form select {
+    flex: 1;
+    min-width: 170px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 163, 106, 0.12);
+}
+
+/* ELENCO CANTI */
+
+.song-list {
+    display: grid;
+    gap: 12px;
+}
+
+.song-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: 0.2s;
+}
+
+.song-card:hover {
+    border-color: var(--gold);
+    transform: translateX(3px);
+}
+
+.song-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--bordeaux);
+    font-size: 23px;
+}
+
+.song-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.song-arrow {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+/* SEZIONI E CATEGORIE */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(50, 20, 30, 0.07);
+}
+
+.category-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--bordeaux);
+    margin-bottom: 12px;
+}
+
+.category-card ul {
+    list-style: none;
+}
+
+.category-card li {
+    padding: 7px 0;
+    border-bottom: 1px solid #f1eae3;
+    font-size: 13px;
+}
+
+.category-card li a:hover {
+    color: var(--bordeaux-light);
+}
+
+.category-card .empty {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SCHEDA CANTO */
+
+.detail-hero {
+    background: white;
+    border-radius: 10px;
+    padding: 35px;
+    border-left: 5px solid var(--gold);
+    margin-bottom: 35px;
+    box-shadow: 0 5px 20px rgba(50, 20, 30, 0.04);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.tags span {
+    background: #f4eae7;
+    color: var(--bordeaux);
+    border-radius: 30px;
+    padding: 6px 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.description {
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.material-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.material-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--bordeaux);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.material-icon {
+    color: var(--gold);
+    margin-right: 12px;
+}
+
+.material-list {
+    display: grid;
+    gap: 15px;
+}
+
+.material-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e9e3;
+}
+
+.file-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+audio {
+    width: min(100%, 400px);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MODULI */
+
+.form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 30px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bordeaux);
+    margin-bottom: 7px;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* AMMINISTRAZIONE */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px;
+}
+
+.admin-table th {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* MESSAGGI */
+
+.flash-container {
+    margin-bottom: 25px;
+}
+
+.flash-message {
+    padding: 13px 18px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.flash-message.success {
+    background: #e7f2e8;
+    color: #315d39;
+}
+
+.flash-message.warning {
+    background: #fff3d8;
+    color: #76551c;
+}
+
+.flash-message.danger {
+    background: #f8e5e5;
+    color: #842b2b;
+}
+
+.flash-message.info {
+    background: #e8edf5;
+    color: #344c70;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: var(--bordeaux-dark);
+    color: #f4e8e4;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 3px solid var(--gold);
+}
+
+.site-footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--gold-light);
+}
+
+.site-footer p {
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.site-footer small {
+    color: #c9aeb5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer-decoration {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .header-inner {
+        flex-direction: column;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home-navigation,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .main-content {
+        padding: 25px 15px 45px;
+    }
+
+    .header-inner {
+        padding: 15px;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .song-card {
+        align-items: flex-start;
+    }
+
+    .detail-hero,
+    .form-card {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   CANTEMUS DOMINO - VISUALIZZAZIONE SPARTITI
+========================================= */
+
+.cantemus-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.cantemus-images a {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    text-align: center;
+    cursor: zoom-in;
+}
+
+.cantemus-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #dddddd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    background: white;
+    transition: transform 0.2s ease;
+}
+
+.cantemus-images img:hover {
+    transform: scale(1.01);
+}
+
+.song-card {
+    margin-bottom: 30px;
+}
+
+@media (max-width: 700px) {
+
+    .cantemus-images {
+        gap: 15px;
+    }
+
+    .cantemus-images a {
+        max-width: 100%;
+    }
+
+}
+@media (max-width: 550px) {
+
+    .home-hero {
+        min-height: 340px;
+        padding: 45px 25px;
+        background-position: center;
+        border-radius: 8px;
+    }
+
+    .home-content h1 {
+        font-size: 43px;
+    }
+
+    .home-content p {
+        font-size: 14px;
+    }
+
+    .home-navigation {
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .home-card {
+        padding: 20px;
+    }
+
+    .home-card h2 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   SCALETTE DELLE MESSE
+========================================= */
+
+.schedule-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.schedule-toolbar h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--bordeaux);
+}
+
+.schedule-toolbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SEZIONI ANNUALI */
+
+.schedule-year {
+    margin-bottom: 50px;
+}
+
+.schedule-year-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.schedule-year-heading h2 {
+    display: inline-block;
+    min-width: 150px;
+    padding: 8px 30px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    border: 2px solid var(--bordeaux);
+    border-radius: 6px;
+    background: white;
+}
+
+.schedule-year-heading span {
+    display: none;
+}
+
+/* GRIGLIA CELEBRAZIONI */
+
+.schedule-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* SINGOLA SCALETTA */
+
+.schedule-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 95px;
+    padding: 20px 25px;
+    background: white;
+    border: 1.5px solid var(--bordeaux);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.schedule-card:hover {
+    background: #fbf6f3;
+    border-color: var(--bordeaux-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(81, 22, 41, 0.10);
+}
+
+.schedule-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.schedule-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.schedule-arrow {
+    flex-shrink: 0;
+    font-size: 25px;
+    color: var(--bordeaux);
+    transition: transform 0.2s ease;
+}
+
+.schedule-card:hover .schedule-arrow {
+    transform: translateX(4px);
+}
+
+/* NESSUNA SCALETTA */
+
+.schedule-empty {
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 55px 25px;
+}
+
+.schedule-empty-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--gold);
+}
+
+.schedule-empty h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--bordeaux);
+    margin: 10px 0;
+}
+
+.schedule-empty p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE SCALETTE */
+
+@media (max-width: 700px) {
+
+    .schedule-list {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   SCALETTE - GRIGLIA COMPATTA
+========================================= */
+
+.schedule-year-heading h2 {
+    min-width: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--bordeaux);
+}
+
+.schedule-year-heading {
+    margin-bottom: 20px;
+}
+
+.schedule-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.schedule-card {
+    min-height: 75px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--bordeaux);
+    border-radius: 7px;
+    gap: 8px;
+}
+
+.schedule-card h3 {
+    font-size: 19px;
+    margin-bottom: 3px;
+}
+
+.schedule-card p {
+    font-size: 10px;
+}
+
+.schedule-arrow {
+    font-size: 19px;
+}
+
+@media (max-width: 1000px) {
+    .schedule-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .schedule-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .schedule-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   ARCHIVIO CANTI - VISUALIZZAZIONE ALFABETICA
+========================================= */
+
+.alphabetical-archive {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.alphabet-section {
+    width: 100%;
+}
+
+.alphabet-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 15px;
+    padding-bottom: 7px;
+}
+
+.alphabet-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    line-height: 1;
+}
+
+.alphabet-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.alphabetical-song-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.alphabetical-song-card {
+    min-width: 0;
+    min-height: 75px;
+    padding: 12px 15px;
+    margin-bottom: 0;
+    border-radius: 6px;
+    gap: 8px;
+    align-items: center;
+}
+
+.alphabetical-song-card:hover {
+    transform: translateY(-2px);
+}
+
+.alphabetical-song-content {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.alphabetical-song-card h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.alphabetical-song-card p {
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.alphabetical-song-card .song-arrow {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+    .alphabetical-song-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* SMARTPHONE */
+
+@media (max-width: 550px) {
+
+    .alphabetical-song-list {
+        grid-template-columns: 1fr;
+    }
+
+    .alphabetical-song-card {
+        min-height: 65px;
+        padding: 11px 14px;
+    }
+
+    .alphabetical-song-card h3 {
+        font-size: 18px;
+    }
+
+}
+
+/* =========================================
+   MENU ACCOUNT CIRCOLARE
+========================================= */
+
+.account-menu {
+    position: relative;
+}
+
+.account-menu summary {
+    list-style: none;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bordeaux-light);
+    border: 1.5px solid var(--gold);
+    transition: all 0.2s ease;
+}
+
+.account-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-menu summary:hover,
+.account-menu[open] summary {
+    background: var(--gold);
+    border-color: var(--gold-light);
+}
+
+.account-icon {
+    font-size: 27px;
+    color: var(--gold-light);
+    line-height: 1;
+}
+
+.account-menu summary:hover .account-icon,
+.account-menu[open] .account-icon {
+    color: var(--bordeaux-dark);
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 190px;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+    padding: 12px;
+    z-index: 100;
+}
+
+.account-dropdown p {
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+}
+
+.account-dropdown a {
+    display: block;
+    color: var(--bordeaux);
+    padding: 9px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-dropdown a:hover {
+    background: var(--cream);
+    color: var(--bordeaux-light);
+}
+
+@media (max-width: 850px) {
+
+    .account-menu {
+        margin: 0 auto;
+    }
+
+}
+
+/* =========================================
+   AREA PERSONALE
+========================================= */
+
+.profile-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 35px auto 60px;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(53, 16, 29, 0.06);
+}
+
+.profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.profile-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    background: var(--bordeaux);
+    border-radius: 50%;
+}
+
+.profile-card-heading h2 {
+    color: var(--bordeaux);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.profile-card-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-field:first-child {
+    padding-top: 0;
+}
+
+.profile-field:last-child {
+    border-bottom: none;
+}
+
+.profile-field span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.profile-field strong {
+    color: var(--bordeaux);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-card .form-group {
+    margin-bottom: 0;
+}
+
+.profile-card label {
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+}
+
+.profile-card input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 163, 106, 0.15);
+}
+
+.profile-card button {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+/* TABLET E SMARTPHONE */
+
+@media (max-width: 850px) {
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .profile-card {
+        padding: 22px 18px;
+    }
+
+    .profile-card-heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* =========================================
+   GESTIONE UTENTI - TABELLA AMPIA E ORDINATA
+========================================= */
+
+.admin-users-card {
+    width: 100%;
+    max-width: 1500px;
+    margin: 35px auto;
+    padding: 35px 30px;
+    box-sizing: border-box;
+}
+
+.admin-users-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-users-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    text-align: center;
+}
+
+.admin-users-table thead th {
+    padding: 20px 16px;
+    background: var(--bordeaux);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--gold);
+}
+
+.admin-users-table thead th:first-child {
+    border-radius: 6px 0 0 0;
+}
+
+.admin-users-table thead th:last-child {
+    border-radius: 0 6px 0 0;
+}
+
+.admin-users-table tbody td {
+    padding: 24px 18px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+.admin-users-table tbody tr:nth-child(even) td {
+    background: var(--cream);
+}
+
+.admin-users-table tbody tr:hover td {
+    background: #f3e9e3;
+}
+
+.admin-users-table tbody tr:last-child td {
+    border-bottom: 3px solid var(--gold);
+}
+
+.admin-user-name {
+    min-width: 170px;
+    color: var(--bordeaux);
+    font-size: 14px;
+}
+
+.admin-user-email {
+    min-width: 230px;
+    overflow-wrap: anywhere;
+}
+
+.admin-user-date {
+    min-width: 140px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.user-status,
+.user-permission {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.user-status.active {
+    background: #e5f2e8;
+    color: #28643a;
+}
+
+.user-status.suspended {
+    background: #f8e5e5;
+    color: #963b3b;
+}
+
+.user-permission.granted {
+    background: #e5f2e8;
+    color: #28643a;
+}
+
+.user-permission.denied {
+    background: #f1eeee;
+    color: #777;
+}
+
+.user-manage-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    padding: 12px 17px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+
+    .admin-users-card {
+        padding: 22px 15px;
+    }
+
+    .admin-users-table {
+        min-width: 1050px;
+    }
+
+}

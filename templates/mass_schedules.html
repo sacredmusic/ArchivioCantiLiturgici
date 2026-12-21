@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Scalette delle Messe · Archivio Canti Liturgici{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+
+    <h1>Scalette delle Messe</h1>
+
+    <p>
+        Crea, organizza e stampa le scalette dei canti
+        per le celebrazioni.
+    </p>
+
+</section>
+
+
+<div class="schedule-toolbar">
+
+    <div>
+        <h2>Le tue celebrazioni</h2>
+
+        <p>
+            Le scalette sono organizzate automaticamente per anno.
+        </p>
+    </div>
+
+    <a href="{{ url_for('new_mass_schedule') }}" class="button">
+        + Nuova scaletta
+    </a>
+
+</div>
+
+
+{% if schedules_by_year %}
+
+    {% for year, year_schedules in schedules_by_year.items() %}
+
+        <section class="schedule-year">
+
+            <!-- ANNO -->
+
+            <div class="schedule-year-heading">
+
+                <h2>{{ year }}</h2>
+
+                <span>
+                    {{ year_schedules|length }}
+                    {% if year_schedules|length == 1 %}
+                        celebrazione
+                    {% else %}
+                        celebrazioni
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <!-- CELEBRAZIONI -->
+
+            <div class="schedule-list">
+
+                {% for schedule in year_schedules %}
+
+                    <a href="{{ url_for('edit_mass_schedule', schedule_id=schedule.id) }}"
+                       class="schedule-card">
+
+                        <div class="schedule-card-content">
+
+                            <h3>{{ schedule.title }}</h3>
+
+                            <p>
+                                {{ schedule.celebration_date[8:10] }}/{{ schedule.celebration_date[5:7] }}/{{ schedule.celebration_date[0:4] }}
+                            </p>
+
+                        </div>
+
+                        <span class="schedule-arrow">→</span>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endfor %}
+
+
+{% else %}
+
+    <div class="schedule-empty">
+
+        <div class="schedule-empty-icon">♫</div>
+
+        <h2>Nessuna scaletta presente</h2>
+
+        <p>
+            Qui compariranno le scalette delle tue Messe.
+            Crea la prima per iniziare.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
