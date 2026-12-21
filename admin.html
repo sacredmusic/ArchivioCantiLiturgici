@@ -12,12 +12,7 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* =========================================
-   ACCESSO AMMINISTRAZIONE
-========================================= */
-
-#admin-app[hidden],
-#admin-login[hidden] {
+#admin-app[hidden], #admin-login[hidden] {
     display: none !important;
 }
 
@@ -108,7 +103,6 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: opacity .2s;
 }
 
 .login-submit:hover {
@@ -130,36 +124,54 @@
     letter-spacing: 1px;
 }
 
-.logout-btn {
-    padding: 8px 13px;
-    border: 1px solid var(--gold, #c6a36a);
+/* INTESTAZIONE E PULSANTE ESCI */
+
+.site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.admin-header-actions .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+#admin-logout {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border: 1px solid #c6a36a;
     border-radius: 5px;
-    background: transparent;
-    color: var(--bordeaux, #511629);
+    background: #511629;
+    color: white;
     font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
-.logout-btn:hover {
-    background: var(--bordeaux, #511629);
+#admin-logout:hover {
+    background: #762d43;
     color: white;
 }
-
-@media(max-width:650px) {
-    .login-card {
-        padding: 32px 22px;
-    }
-
-    .login-card h1 {
-        font-size: 37px;
-    }
-}
-
-/* =========================================
-   PANNELLO AMMINISTRAZIONE
-========================================= */
 
 .admin-page {
     max-width: 1150px;
@@ -289,8 +301,7 @@
     outline-offset: 3px;
 }
 
-.admin-part,
-.admin-material {
+.admin-part, .admin-material {
     padding: 16px;
     background: #faf7f2;
     border: 1px solid var(--border);
@@ -344,7 +355,30 @@
     margin-top: 6px;
 }
 
+@media(max-width:850px) {
+    .site-header .header-inner {
+        justify-content: center;
+    }
+
+    .admin-header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .admin-header-actions .main-nav {
+        justify-content: center;
+    }
+}
+
 @media(max-width:650px) {
+    .login-card {
+        padding: 32px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 37px;
+    }
+
     .admin-grid {
         grid-template-columns: 1fr;
     }
@@ -360,88 +394,78 @@
     .admin-tab {
         width: 100%;
     }
+
+    .admin-header-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-header-actions .main-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #admin-logout {
+        width: 100%;
+        max-width: 220px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =========================================
-     SCHERMATA DI ACCESSO
-========================================= -->
-
 <section id="admin-login" class="login-screen">
     <div class="login-card">
-
         <div class="login-symbol">♫</div>
-
         <p class="login-eyebrow">SACRED MUSIC LIBRARY</p>
-
         <h1>Area riservata</h1>
-
         <p class="login-description">
             Benvenuto nell'area amministrativa.
             Inserisci la password per continuare.
         </p>
 
         <form id="login-form">
-
             <label for="login-password">Password di accesso</label>
-
-            <input
-                id="login-password"
-                type="password"
-                placeholder="Inserisci la password"
-                autocomplete="current-password"
-                required
-            >
+            <input id="login-password" type="password"
+                   placeholder="Inserisci la password"
+                   autocomplete="current-password" required>
 
             <p id="login-error" class="login-error"
                role="alert" aria-live="polite"></p>
 
-            <button type="submit" class="login-submit">
-                ACCEDI
-            </button>
-
+            <button type="submit" class="login-submit">ACCEDI</button>
         </form>
 
-        <p class="login-footer">
-            ARCHIVIO CANTI LITURGICI
-        </p>
-
+        <p class="login-footer">ARCHIVIO CANTI LITURGICI</p>
     </div>
 </section>
-
-
-<!-- =========================================
-     APPLICAZIONE AMMINISTRATIVA
-========================================= -->
 
 <div id="admin-app" hidden>
 
 <header class="site-header">
-<div class="header-inner">
+    <div class="header-inner">
 
-    <a href="index.html" class="brand">
-        <span class="brand-symbol">♫</span>
-        <span class="brand-text"><strong>SML</strong></span>
-    </a>
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
 
-    <nav class="main-nav">
-        <a href="index.html">Home</a>
-        <a href="archivio.html">Archivio canti</a>
-        <a href="cantemus.html">Cantemus Domino</a>
-        <a href="scalette.html">Scalette della Messa</a>
+        <div class="admin-header-actions">
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="archivio.html">Archivio canti</a>
+                <a href="cantemus.html">Cantemus Domino</a>
+                <a href="scalette.html">Scalette della Messa</a>
+            </nav>
 
-        <button type="button" id="admin-logout"
-                class="logout-btn">
-            Esci
-        </button>
-    </nav>
+            <button type="button" id="admin-logout">
+                <span>↪</span> ESCI
+            </button>
+        </div>
 
-</div>
+    </div>
 </header>
-
 
 <main class="admin-page">
 
@@ -463,75 +487,51 @@
 
 <section class="admin-panel">
     <h2>Seleziona la raccolta</h2>
-
     <div class="admin-tabs">
-
         <button type="button" class="admin-tab active"
-                data-tab="archivio">
-            Archivio canti
-        </button>
-
+                data-tab="archivio">Archivio canti</button>
         <button type="button" class="admin-tab"
-                data-tab="cantemus">
-            Cantemus Domino
-        </button>
-
+                data-tab="cantemus">Cantemus Domino</button>
     </div>
 </section>
-
-
-<!-- =========================================
-     ARCHIVIO CANTI
-========================================= -->
 
 <section id="section-archivio" class="admin-section">
 
     <div class="admin-panel">
         <h2>01 · Seleziona il canto</h2>
-
         <div class="admin-field">
             <label for="archive-search">Ricerca rapida</label>
             <input id="archive-search" type="search"
                    placeholder="Cerca per titolo...">
         </div>
-
         <div class="admin-field">
             <label for="archive-select">Canti disponibili</label>
             <select id="archive-select"></select>
         </div>
-
         <p id="archive-count" class="admin-count"></p>
-
         <div class="admin-actions">
-            <button type="button" id="archive-new"
-                    class="admin-btn">
+            <button type="button" id="archive-new" class="admin-btn">
                 + Nuovo canto
             </button>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>02 · Informazioni del canto</h2>
-
         <div class="admin-grid">
-
             <div class="admin-field">
                 <label for="archive-title">Titolo *</label>
                 <input id="archive-title" type="text">
             </div>
-
             <div class="admin-field">
                 <label for="archive-time">Tempo liturgico</label>
                 <input id="archive-time" type="text"
                        placeholder="Es. Avvento">
             </div>
-
             <div class="admin-field">
                 <label for="archive-celebration">Celebrazione</label>
                 <input id="archive-celebration" type="text">
             </div>
-
             <div class="admin-field">
                 <label for="archive-moment">Momento della Messa</label>
                 <select id="archive-moment">
@@ -550,268 +550,168 @@
                     <option>Fine</option>
                 </select>
             </div>
-
         </div>
-
         <div class="admin-field">
             <label for="archive-description">Descrizione</label>
             <textarea id="archive-description"></textarea>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>03 · Strofe e ritornelli</h2>
-
         <p class="admin-muted">
             Inserisci le parti che saranno disponibili nelle Scalette.
         </p>
-
         <div id="archive-parts"></div>
-
         <div class="admin-actions">
-
             <button type="button" class="admin-btn"
-                    data-add-part="archive" data-type="strofa">
-                + Strofa
-            </button>
-
+                    data-add-part="archive" data-type="strofa">+ Strofa</button>
             <button type="button" class="admin-btn"
-                    data-add-part="archive" data-type="ritornello">
-                + Ritornello
-            </button>
-
+                    data-add-part="archive" data-type="ritornello">+ Ritornello</button>
         </div>
     </div>
-
 
     <div class="admin-panel">
         <h2>04 · Materiali</h2>
-
         <p class="admin-muted">
             Gestisci i riferimenti ai PDF, agli audio e agli altri file.
         </p>
-
         <div id="archive-materials"></div>
-
         <div class="admin-actions">
             <button type="button" class="admin-btn"
-                    id="archive-add-material">
-                + Aggiungi materiale
-            </button>
+                    id="archive-add-material">+ Aggiungi materiale</button>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>05 · Pubblicazione</h2>
-
         <div class="admin-actions">
-
             <button type="button" class="admin-btn primary"
-                    id="archive-confirm">
-                Conferma canto
-            </button>
-
+                    id="archive-confirm">Conferma canto</button>
             <button type="button" class="admin-btn danger"
-                    id="archive-delete">
-                Elimina canto
-            </button>
-
+                    id="archive-delete">Elimina canto</button>
             <button type="button" class="admin-btn"
-                    id="archive-download">
-                Scarica songs.json
-            </button>
-
+                    id="archive-download">Scarica songs.json</button>
         </div>
     </div>
 
 </section>
 
-
-<!-- =========================================
-     CANTEMUS DOMINO
-========================================= -->
-
 <section id="section-cantemus" class="admin-section" hidden>
 
     <div class="admin-panel">
         <h2>01 · Gestione sezioni</h2>
-
         <div class="admin-field">
             <label for="cantemus-section">Sezione</label>
             <select id="cantemus-section"></select>
         </div>
-
         <div class="admin-grid">
-
             <div class="admin-field">
                 <label for="section-title">Titolo sezione *</label>
                 <input id="section-title" type="text">
             </div>
-
             <div class="admin-field">
                 <label for="section-position">Posizione</label>
                 <input id="section-position" type="number" min="0">
             </div>
-
         </div>
-
         <div class="admin-field">
             <label for="section-description">Descrizione</label>
             <textarea id="section-description"></textarea>
         </div>
-
         <div class="admin-actions">
-
             <button type="button" class="admin-btn"
-                    id="section-new">
-                + Nuova sezione
-            </button>
-
+                    id="section-new">+ Nuova sezione</button>
             <button type="button" class="admin-btn primary"
-                    id="section-confirm">
-                Conferma sezione
-            </button>
-
+                    id="section-confirm">Conferma sezione</button>
             <button type="button" class="admin-btn danger"
-                    id="section-delete">
-                Elimina sezione
-            </button>
-
+                    id="section-delete">Elimina sezione</button>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>02 · Canti della sezione</h2>
-
         <div class="admin-field">
             <label for="cantemus-search">Ricerca rapida</label>
             <input id="cantemus-search" type="search"
                    placeholder="Cerca titolo o numero...">
         </div>
-
         <div class="admin-field">
             <label for="cantemus-select">Canto</label>
             <select id="cantemus-select"></select>
         </div>
-
         <div class="admin-actions">
             <button type="button" class="admin-btn"
-                    id="cantemus-new">
-                + Nuovo canto
-            </button>
+                    id="cantemus-new">+ Nuovo canto</button>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>03 · Informazioni del canto</h2>
-
         <div class="admin-grid">
-
             <div class="admin-field">
                 <label for="cantemus-title">Titolo *</label>
                 <input id="cantemus-title" type="text">
             </div>
-
             <div class="admin-field">
                 <label for="cantemus-number">Numero</label>
                 <input id="cantemus-number" type="text">
             </div>
-
         </div>
-
         <div class="admin-field">
             <label for="cantemus-pdf-original">Nome PDF originale</label>
             <input id="cantemus-pdf-original" type="text">
         </div>
-
         <div class="admin-field">
             <label for="cantemus-pdf-stored">Nome PDF archiviato</label>
             <input id="cantemus-pdf-stored" type="text">
         </div>
-
         <div class="admin-field">
             <label for="cantemus-pdf-file">Seleziona nuovo PDF</label>
             <input id="cantemus-pdf-file" type="file"
                    accept=".pdf,application/pdf">
-
-            <small>
-                Il file deve essere caricato manualmente su GitHub.
-            </small>
+            <small>Il file deve essere caricato manualmente su GitHub.</small>
         </div>
     </div>
-
 
     <div class="admin-panel">
         <h2>04 · Strofe e ritornelli</h2>
-
         <div id="cantemus-parts"></div>
-
         <div class="admin-actions">
-
             <button type="button" class="admin-btn"
-                    data-add-part="cantemus" data-type="strofa">
-                + Strofa
-            </button>
-
+                    data-add-part="cantemus" data-type="strofa">+ Strofa</button>
             <button type="button" class="admin-btn"
-                    data-add-part="cantemus" data-type="ritornello">
-                + Ritornello
-            </button>
-
+                    data-add-part="cantemus" data-type="ritornello">+ Ritornello</button>
         </div>
     </div>
-
 
     <div class="admin-panel">
         <h2>05 · Immagini</h2>
-
         <p class="admin-muted">
-            Mantieni o modifica i riferimenti alle immagini
-            associate al canto.
+            Mantieni o modifica i riferimenti alle immagini associate al canto.
         </p>
-
         <div id="cantemus-images"></div>
-
         <div class="admin-actions">
             <button type="button" class="admin-btn"
-                    id="cantemus-add-image">
-                + Aggiungi immagine
-            </button>
+                    id="cantemus-add-image">+ Aggiungi immagine</button>
         </div>
     </div>
 
-
     <div class="admin-panel">
         <h2>06 · Pubblicazione</h2>
-
         <div class="admin-actions">
-
             <button type="button" class="admin-btn primary"
-                    id="cantemus-confirm">
-                Conferma canto
-            </button>
-
+                    id="cantemus-confirm">Conferma canto</button>
             <button type="button" class="admin-btn danger"
-                    id="cantemus-delete">
-                Elimina canto
-            </button>
-
+                    id="cantemus-delete">Elimina canto</button>
             <button type="button" class="admin-btn"
-                    id="cantemus-download">
-                Scarica cantemus.json
-            </button>
-
+                    id="cantemus-download">Scarica cantemus.json</button>
         </div>
     </div>
 
 </section>
 
 <p id="admin-message" class="admin-status" aria-live="polite"></p>
-
 </main>
 
 <footer class="site-footer">
@@ -820,15 +720,12 @@
 
 </div>
 
-
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
 
     const $ = id => document.getElementById(id);
 
-    // =========================================
-    // ACCESSO AMMINISTRAZIONE
-    // =========================================
+    // ACCESSO
 
     const ADMIN_PASSWORD = "SmL!7vQ#92xK@4pN$8rTzL6m";
     const LOGIN_KEY = "sml_admin_authenticated";
@@ -845,15 +742,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function showLogin() {
+        localStorage.removeItem(LOGIN_KEY);
         adminApp.hidden = true;
         loginScreen.hidden = false;
         loginPassword.value = "";
         loginError.textContent = "";
         loginPassword.focus();
+        window.scrollTo(0, 0);
     }
 
     if (localStorage.getItem(LOGIN_KEY) === "true") {
         showAdmin();
+    } else {
+        showLogin();
     }
 
     loginForm.addEventListener("submit", event => {
@@ -871,13 +772,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     $("admin-logout").addEventListener("click", () => {
-        localStorage.removeItem(LOGIN_KEY);
-        showLogin();
+        if (confirm("Vuoi uscire dall'area amministrativa?")) {
+            showLogin();
+        }
     });
 
-    // =========================================
     // DATI
-    // =========================================
 
     let archive = [];
     let cantemus = [];
@@ -945,18 +845,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         setTimeout(() => URL.revokeObjectURL(url), 10000);
 
-        notify(
-            filename + " scaricato. Pubblicalo nel repository GitHub."
-        );
+        notify(filename + " scaricato. Pubblicalo nel repository GitHub.");
     }
 
     function markChanged() {
         changed = true;
     }
 
-    // =========================================
     // STROFE E RITORNELLI
-    // =========================================
 
     function makePart(type = "strofa", part = {}) {
         const div = document.createElement("div");
@@ -971,35 +867,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         div.innerHTML = `
             <div class="admin-part-head">
                 <strong>Parte del canto</strong>
-                <button type="button"
-                        class="admin-btn danger"
-                        data-remove-row>
-                    Rimuovi
-                </button>
+                <button type="button" class="admin-btn danger"
+                        data-remove-row>Rimuovi</button>
             </div>
-
             <div class="admin-grid">
                 <div class="admin-field">
                     <label>Tipo</label>
                     <select data-part-type>
                         <option value="strofa"
-                            ${actualType === "strofa" ? "selected" : ""}>
-                            Strofa
-                        </option>
+                            ${actualType === "strofa" ? "selected" : ""}>Strofa</option>
                         <option value="ritornello"
-                            ${actualType === "ritornello" ? "selected" : ""}>
-                            Ritornello
-                        </option>
+                            ${actualType === "ritornello" ? "selected" : ""}>Ritornello</option>
                     </select>
                 </div>
-
                 <div class="admin-field">
                     <label>Etichetta</label>
                     <input data-part-label type="text"
                            value="${escapeHTML(label)}">
                 </div>
             </div>
-
             <div class="admin-field">
                 <label>Testo</label>
                 <textarea data-part-content>${escapeHTML(
@@ -1028,16 +914,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             $(containerId).querySelectorAll(".admin-part")
         ).map((row, index) => {
             const type = row.querySelector("[data-part-type]").value;
-            const label = row.querySelector("[data-part-label]")
-                .value.trim();
+            const label = row.querySelector("[data-part-label]").value.trim();
 
             return {
                 ...(row._original || {}),
                 part_type: type,
-                part_label: label ||
-                    (type === "ritornello"
-                        ? "RITORNELLO"
-                        : `STROFA ${index + 1}`),
+                part_label: label || (
+                    type === "ritornello" ? "RITORNELLO" : `STROFA ${index + 1}`
+                ),
                 content: row.querySelector("[data-part-content]").value,
                 position: index
             };
@@ -1050,22 +934,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             const type = button.dataset.type;
 
             const container = $(
-                collection === "archive"
-                    ? "archive-parts"
-                    : "cantemus-parts"
+                collection === "archive" ? "archive-parts" : "cantemus-parts"
             );
 
-            const count = container.querySelectorAll(
-                ".admin-part"
-            ).length + 1;
+            const count = container.querySelectorAll(".admin-part").length + 1;
 
-            container.appendChild(
-                makePart(type, {
-                    part_label: type === "ritornello"
-                        ? "RITORNELLO"
-                        : `STROFA ${count}`
-                })
-            );
+            container.appendChild(makePart(type, {
+                part_label: type === "ritornello"
+                    ? "RITORNELLO" : `STROFA ${count}`
+            }));
         });
     });
 
@@ -1077,9 +954,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         markChanged();
     });
 
-    // =========================================
     // ARCHIVIO CANTI
-    // =========================================
 
     function archiveOptions() {
         const query = normalize($("archive-search").value);
@@ -1103,8 +978,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         select.value = selectedArchiveId === null
-            ? ""
-            : String(selectedArchiveId);
+            ? "" : String(selectedArchiveId);
 
         $("archive-count").textContent =
             `${archive.length} canti nell'archivio`;
@@ -1120,7 +994,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <button type="button" class="admin-btn danger"
                         data-remove-row>Rimuovi</button>
             </div>
-
             <div class="admin-grid">
                 <div class="admin-field">
                     <label>Categoria</label>
@@ -1136,13 +1009,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                            value="${escapeHTML(material.original_name || "")}">
                 </div>
             </div>
-
             <div class="admin-field">
                 <label>Nome file archiviato</label>
                 <input data-material-stored type="text"
                        value="${escapeHTML(material.stored_name || "")}">
             </div>
-
             <div class="admin-field">
                 <label>Seleziona file dal computer</label>
                 <input data-material-file type="file"
@@ -1154,13 +1025,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             </div>
         `;
 
-        const category = div.querySelector(
-            "[data-material-category]"
-        );
+        const category = div.querySelector("[data-material-category]");
 
-        if (!["spartiti", "audio", "altro"].includes(
-            material.category
-        )) {
+        if (!["spartiti", "audio", "altro"].includes(material.category)) {
             const option = document.createElement("option");
             option.value = material.category || "altro";
             option.textContent = material.category || "Altro";
@@ -1177,9 +1044,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("archive-materials").innerHTML = "";
 
         (materials || []).forEach(material => {
-            $("archive-materials").appendChild(
-                makeMaterial(material)
-            );
+            $("archive-materials").appendChild(makeMaterial(material));
         });
     }
 
@@ -1188,15 +1053,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             $("archive-materials").querySelectorAll(".admin-material")
         ).map(row => ({
             ...(row._original || {}),
-            category: row.querySelector(
-                "[data-material-category]"
-            ).value,
-            original_name: row.querySelector(
-                "[data-material-original]"
-            ).value.trim(),
-            stored_name: row.querySelector(
-                "[data-material-stored]"
-            ).value.trim()
+            category: row.querySelector("[data-material-category]").value,
+            original_name: row.querySelector("[data-material-original]").value.trim(),
+            stored_name: row.querySelector("[data-material-stored]").value.trim()
         }));
     }
 
@@ -1204,10 +1063,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         selectedArchiveId = null;
 
         [
-            "archive-title",
-            "archive-time",
-            "archive-celebration",
-            "archive-description"
+            "archive-title", "archive-time",
+            "archive-celebration", "archive-description"
         ].forEach(id => $(id).value = "");
 
         $("archive-moment").value = "";
@@ -1235,12 +1092,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const momentSelect = $("archive-moment");
         const moment = song.mass_moment || "";
 
-        if (
-            moment &&
-            !Array.from(momentSelect.options).some(
-                option => option.value === moment
-            )
-        ) {
+        if (moment && !Array.from(momentSelect.options).some(
+            option => option.value === moment
+        )) {
             momentSelect.add(new Option(moment, moment));
         }
 
@@ -1302,13 +1156,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("archive-materials").appendChild(makeMaterial());
     });
 
-    $("archive-confirm").addEventListener(
-        "click", confirmArchiveSong
-    );
+    $("archive-confirm").addEventListener("click", confirmArchiveSong);
 
     $("archive-delete").addEventListener("click", () => {
         if (!archiveReady || selectedArchiveId === null) return;
-
         if (!confirm("Eliminare il canto selezionato?")) return;
 
         archive = archive.filter(song =>
@@ -1325,9 +1176,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         downloadJSON(archive, "songs.json");
     });
 
-    // =========================================
     // CANTEMUS DOMINO: SEZIONI
-    // =========================================
 
     function currentSection() {
         return cantemus.find(section =>
@@ -1339,15 +1188,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         const select = $("cantemus-section");
         select.innerHTML = "";
 
-        [...cantemus]
-            .sort((a, b) =>
-                Number(a.position || 0) - Number(b.position || 0)
-            )
-            .forEach(section => {
-                select.add(
-                    new Option(section.title, String(section.id))
-                );
-            });
+        [...cantemus].sort((a, b) =>
+            Number(a.position || 0) - Number(b.position || 0)
+        ).forEach(section => {
+            select.add(new Option(section.title, String(section.id)));
+        });
 
         if (selectedSectionId !== null) {
             select.value = String(selectedSectionId);
@@ -1419,7 +1264,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         markChanged();
         sectionOptions();
         cantemusOptions();
-
         notify("Sezione confermata.");
     }
 
@@ -1450,9 +1294,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         notify("Sezione eliminata dall'archivio di lavoro.");
     });
 
-    // =========================================
     // CANTEMUS DOMINO: CANTI
-    // =========================================
 
     function cantemusOptions() {
         const section = currentSection();
@@ -1466,22 +1308,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         (section.songs || [])
             .filter(song =>
-                normalize(
-                    `${song.title || ""} ${song.number || ""}`
-                ).includes(query)
+                normalize(`${song.title || ""} ${song.number || ""}`)
+                    .includes(query)
             )
             .forEach(song => {
-                select.add(
-                    new Option(
-                        `${song.number ? song.number + " · " : ""}${song.title}`,
-                        String(song.id)
-                    )
-                );
+                select.add(new Option(
+                    `${song.number ? song.number + " · " : ""}${song.title}`,
+                    String(song.id)
+                ));
             });
 
         select.value = selectedCantemusId === null
-            ? ""
-            : String(selectedCantemusId);
+            ? "" : String(selectedCantemusId);
     }
 
     function makeImage(image = "") {
@@ -1521,17 +1359,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         return Array.from(
             $("cantemus-images").querySelectorAll(".admin-material")
         ).map(row => {
-            const value = row.querySelector(
-                "[data-image-value]"
-            ).value.trim();
-
+            const value = row.querySelector("[data-image-value]").value.trim();
             const original = row._original;
 
-            if (
-                original &&
-                typeof original === "object" &&
-                !Array.isArray(original)
-            ) {
+            if (original && typeof original === "object" && !Array.isArray(original)) {
                 const key = Object.prototype.hasOwnProperty.call(
                     original, "stored_name"
                 ) ? "stored_name" : "path";
@@ -1551,10 +1382,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         selectedCantemusId = null;
 
         [
-            "cantemus-title",
-            "cantemus-number",
-            "cantemus-pdf-original",
-            "cantemus-pdf-stored"
+            "cantemus-title", "cantemus-number",
+            "cantemus-pdf-original", "cantemus-pdf-stored"
         ].forEach(id => $(id).value = "");
 
         $("cantemus-pdf-file").value = "";
@@ -1578,11 +1407,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         $("cantemus-title").value = song.title || "";
         $("cantemus-number").value = song.number || "";
-        $("cantemus-pdf-original").value =
-            song.pdf_original_name || "";
-        $("cantemus-pdf-stored").value =
-            song.pdf_stored_name || "";
-
+        $("cantemus-pdf-original").value = song.pdf_original_name || "";
+        $("cantemus-pdf-stored").value = song.pdf_stored_name || "";
         $("cantemus-pdf-file").value = "";
 
         loadParts("cantemus-parts", song.parts);
@@ -1614,20 +1440,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
         const existing = index >= 0 ? section.songs[index] : {};
-
-        const allSongs = cantemus.flatMap(
-            item => item.songs || []
-        );
+        const allSongs = cantemus.flatMap(item => item.songs || []);
 
         const song = {
             ...existing,
             id: index >= 0 ? existing.id : nextId(allSongs),
             number: $("cantemus-number").value.trim(),
             title,
-            pdf_original_name:
-                $("cantemus-pdf-original").value.trim(),
-            pdf_stored_name:
-                $("cantemus-pdf-stored").value.trim(),
+            pdf_original_name: $("cantemus-pdf-original").value.trim(),
+            pdf_stored_name: $("cantemus-pdf-stored").value.trim(),
             images: collectImages(),
             parts: collectParts("cantemus-parts")
         };
@@ -1642,32 +1463,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         notify("Canto Cantemus confermato.");
     }
 
-    $("cantemus-search").addEventListener(
-        "input", cantemusOptions
-    );
+    $("cantemus-search").addEventListener("input", cantemusOptions);
 
     $("cantemus-select").addEventListener("change", event => {
         if (!event.target.value) newCantemusSong();
         else loadCantemusSong(event.target.value);
     });
 
-    $("cantemus-new").addEventListener(
-        "click", newCantemusSong
-    );
+    $("cantemus-new").addEventListener("click", newCantemusSong);
 
     $("cantemus-add-image").addEventListener("click", () => {
         $("cantemus-images").appendChild(makeImage());
     });
 
-    $("cantemus-confirm").addEventListener(
-        "click", confirmCantemusSong
-    );
+    $("cantemus-confirm").addEventListener("click", confirmCantemusSong);
 
     $("cantemus-delete").addEventListener("click", () => {
         const section = currentSection();
 
         if (!section || selectedCantemusId === null) return;
-
         if (!confirm("Eliminare il canto selezionato?")) return;
 
         section.songs = section.songs.filter(song =>
@@ -1676,7 +1490,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         markChanged();
         newCantemusSong();
-
         notify("Canto eliminato dall'archivio di lavoro.");
     });
 
@@ -1685,9 +1498,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         downloadJSON(cantemus, "cantemus.json");
     });
 
-    // =========================================
     // SELEZIONE FILE
-    // =========================================
 
     $("cantemus-pdf-file").addEventListener("change", event => {
         const file = event.target.files[0];
@@ -1697,8 +1508,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("cantemus-pdf-stored").value = file.name;
 
         notify(
-            "PDF selezionato. Carica manualmente il file " +
-            "su GitHub con lo stesso nome indicato."
+            "PDF selezionato. Carica manualmente il file su GitHub con lo stesso nome indicato."
         );
     });
 
@@ -1710,31 +1520,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const row = event.target.closest(".admin-material");
 
-        row.querySelector("[data-material-original]").value =
-            file.name;
-
-        row.querySelector("[data-material-stored]").value =
-            file.name;
+        row.querySelector("[data-material-original]").value = file.name;
+        row.querySelector("[data-material-stored]").value = file.name;
 
         notify(
-            "File selezionato. Dovrai caricarlo manualmente " +
-            "su GitHub prima di pubblicare il JSON."
+            "File selezionato. Dovrai caricarlo manualmente su GitHub prima di pubblicare il JSON."
         );
     });
 
-    // =========================================
     // NAVIGAZIONE RACCOLTE
-    // =========================================
 
     document.querySelectorAll(".admin-tab").forEach(tab => {
         tab.addEventListener("click", () => {
-            document.querySelectorAll(".admin-tab")
-                .forEach(button => {
-                    button.classList.toggle(
-                        "active",
-                        button === tab
-                    );
-                });
+            document.querySelectorAll(".admin-tab").forEach(button => {
+                button.classList.toggle("active", button === tab);
+            });
 
             $("section-archivio").hidden =
                 tab.dataset.tab !== "archivio";
@@ -1744,9 +1544,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     });
 
-    // =========================================
     // CARICAMENTO INIZIALE
-    // =========================================
 
     async function loadJSON(path) {
         const response = await fetch(path, { cache: "no-store" });
@@ -1786,20 +1584,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         cantemus = clone(results[1].value);
         cantemusReady = true;
 
-        if (cantemus.length) {
-            loadSection(cantemus[0].id);
-        } else {
-            newSection();
-        }
+        if (cantemus.length) loadSection(cantemus[0].id);
+        else newSection();
     } else {
         console.error(results[1].reason);
         notify("Errore nel caricamento di cantemus.json.", true);
 
         [
-            "section-confirm",
-            "section-delete",
-            "cantemus-confirm",
-            "cantemus-delete",
+            "section-confirm", "section-delete",
+            "cantemus-confirm", "cantemus-delete",
             "cantemus-download"
         ].forEach(id => $(id).disabled = true);
     }
