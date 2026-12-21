@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (!container || !exportButton) return;
 
     // =========================================
-    // 1. MOMENTI DELLA MESSA
+    // MOMENTI DELLA MESSA
     // =========================================
 
     const moments = [
@@ -31,18 +31,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     let cantemusSongs = [];
     let ready = false;
 
-    // Nessun salvataggio permanente.
     const state = moments.map((moment, index) => ({
         index,
         moment,
         source: "archivio",
         songId: "",
+        search: "",
         selectedParts: [],
         showEmpty: false
     }));
 
     // =========================================
-    // 2. FUNZIONI GENERALI
+    // FUNZIONI GENERALI
     // =========================================
 
     function escapeHTML(value) {
@@ -61,10 +61,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         exportMessage.textContent = text;
         exportMessage.style.color = error ? "#b00020" : "#511629";
     }
-
-    // =========================================
-    // 3. CARICAMENTO ARCHIVI JSON
-    // =========================================
 
     function normalizeSongs(data) {
         if (Array.isArray(data)) return data;
@@ -128,15 +124,37 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // 4. SELEZIONE DEI CANTI
+    // RICERCA RAPIDA DEI CANTI
     // =========================================
 
-    function getSongOptions(source) {
+    function normalizeSearch(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+    function getSongOptions(source, search = "", selectedId = "") {
         const list = source === "cantemus"
             ? cantemusSongs
             : archiveSongs;
 
-        const sorted = [...list].sort((a, b) =>
+        const query = normalizeSearch(search);
+
+        const filtered = list.filter(song => {
+            const title = song.title || song.titolo || "";
+            const number = song.number || "";
+            const section = song.sectionTitle || "";
+
+            const searchableText = normalizeSearch(
+                `${title} ${number} ${section}`
+            );
+
+            return searchableText.includes(query);
+        });
+
+        filtered.sort((a, b) =>
             String(a.title || a.titolo || "").localeCompare(
                 String(b.title || b.titolo || ""),
                 "it"
@@ -145,35 +163,38 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         let html = '<option value="">Seleziona un canto</option>';
 
-        sorted.forEach(song => {
+        filtered.forEach(song => {
             if (song.id === undefined || song.id === null) return;
 
-            const title =
-                song.title ||
-                song.titolo ||
-                "Senza titolo";
-
-            const number = song.number
-                ? `${song.number} · `
-                : "";
+            const title = song.title || song.titolo || "Senza titolo";
+            const number = song.number ? `${song.number} · ` : "";
 
             const section =
                 source === "cantemus" && song.sectionTitle
                     ? ` [${song.sectionTitle}]`
                     : "";
 
+            const selected =
+                String(song.id) === String(selectedId)
+                    ? "selected"
+                    : "";
+
             html += `
-                <option value="${escapeHTML(song.id)}">
+                <option value="${escapeHTML(song.id)}" ${selected}>
                     ${escapeHTML(number + title + section)}
                 </option>
             `;
         });
 
+        if (filtered.length === 0) {
+            html += '<option value="" disabled>Nessun canto trovato</option>';
+        }
+
         return html;
     }
 
     // =========================================
-    // 5. STROFE E RITORNELLI
+    // STROFE E RITORNELLI
     // =========================================
 
     function getPartLabel(part, index) {
@@ -216,7 +237,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // 6. ORDINE DI ESECUZIONE
+    // ORDINE DI ESECUZIONE
     // =========================================
 
     function renderSequence(item, song) {
@@ -258,7 +279,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                             data-action="down"
                             data-position="${position}"
                             ${position === item.selectedParts.length - 1
-                                ? "disabled" : ""}
+                                ? "disabled"
+                                : ""}
                             aria-label="Sposta in basso"
                             title="Sposta in basso"
                         >↓</button>
@@ -276,10 +298,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             `;
         }).join("");
     }
-
-    // =========================================
-    // 7. PARTI DISPONIBILI
-    // =========================================
 
     function renderParts(item) {
         const song = getSong(item.source, item.songId);
@@ -343,7 +361,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // 8. CREAZIONE DEI 12 BLOCCHI
+    // CREAZIONE DEI 12 BLOCCHI
     // =========================================
 
     function createMoment(item) {
@@ -377,10 +395,26 @@ document.addEventListener("DOMContentLoaded", async function () {
                     </label>
 
                     <label>
+                        Cerca canto
+
+                        <input
+                            type="search"
+                            data-role="search"
+                            placeholder="Scrivi titolo o numero..."
+                            value="${escapeHTML(item.search)}"
+                            autocomplete="off"
+                        >
+                    </label>
+
+                    <label>
                         Canto
 
                         <select data-role="song">
-                            ${getSongOptions(item.source)}
+                            ${getSongOptions(
+                                item.source,
+                                item.search,
+                                item.songId
+                            )}
                         </select>
                     </label>
                 </div>
@@ -413,7 +447,40 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // 9. EVENTI DI SELEZIONE
+    // RICERCA IN TEMPO REALE
+    // =========================================
+
+    container.addEventListener("input", function (event) {
+        const target = event.target;
+
+        if (target.dataset.role !== "search") return;
+
+        const card = target.closest(".schedule-moment");
+        if (!card) return;
+
+        const item = state[Number(card.dataset.momentIndex)];
+
+        item.search = target.value;
+
+        const songSelect = card.querySelector('[data-role="song"]');
+
+        songSelect.innerHTML = getSongOptions(
+            item.source,
+            item.search,
+            item.songId
+        );
+
+        // Se il canto scelto non compare più tra i risultati,
+        // la selezione viene azzerata.
+        if (songSelect.value !== item.songId) {
+            item.songId = "";
+            item.selectedParts = [];
+            updateParts(card, item);
+        }
+    });
+
+    // =========================================
+    // CAMBIO RACCOLTA E CANTO
     // =========================================
 
     container.addEventListener("change", function (event) {
@@ -427,7 +494,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (target.dataset.role === "source") {
             item.source = target.value;
             item.songId = "";
+            item.search = "";
             item.selectedParts = [];
+
+            card.querySelector('[data-role="search"]').value = "";
 
             card.querySelector('[data-role="song"]').innerHTML =
                 getSongOptions(item.source);
@@ -447,7 +517,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // 10. PULSANTI STROFE E RITORNELLI
+    // PULSANTI STROFE E RITORNELLI
     // =========================================
 
     container.addEventListener("click", function (event) {
@@ -510,7 +580,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // 11. FORMATTAZIONE WORD
+    // FORMATTAZIONE WORD
     // =========================================
 
     function createParagraph(text, options = {}) {
@@ -592,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // 12. ESPORTAZIONE WORD A DUE COLONNE
+    // ESPORTAZIONE WORD A DUE COLONNE
     // =========================================
 
     async function exportWord() {
@@ -634,7 +704,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             const title = titleInput?.value.trim() || "";
             const date = dateInput?.value || "";
 
-            // Titolo della celebrazione
             if (title) {
                 paragraphs.push(
                     createParagraph(title, {
@@ -647,7 +716,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
             }
 
-            // Data della celebrazione
             if (date) {
                 paragraphs.push(
                     createParagraph(formatDate(date), {
@@ -658,7 +726,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
             }
 
-            // Momenti liturgici
             selectedMoments.forEach(item => {
                 const song = getSong(item.source, item.songId);
 
@@ -697,7 +764,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 addSongParts(paragraphs, item, song);
             });
 
-            // Documento A4 verticale, due colonne
             const documentWord = new window.docx.Document({
                 creator: "Sacred Music Library",
                 title: title || "Scaletta della Messa",
@@ -771,7 +837,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     exportButton.addEventListener("click", exportWord);
 
     // =========================================
-    // 13. AVVIO
+    // AVVIO
     // =========================================
 
     try {
