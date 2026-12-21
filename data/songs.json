@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "title": "Prova",
+        "description": "prova",
+        "liturgical_time": "Avvento",
+        "celebration": "",
+        "mass_moment": "Prova",
+        "materials": [
+            {
+                "category": "spartiti",
+                "original_name": "01 introduzione.pdf",
+                "stored_name": "bc23940a1989488ea6988680da300948.pdf"
+            }
+        ],
+        "parts": []
+    }
+]

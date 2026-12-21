@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Componi scaletta · Archivio Canti Liturgici</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="static/style.css">
+
+    <style>
+        .builder-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 30px;
+        }
+
+        .builder-intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .schedule-moment {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .moment-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .moment-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: 27px;
+        }
+
+        .schedule-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .schedule-fields label {
+            display: block;
+            color: var(--bordeaux);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .schedule-fields select {
+            margin-top: 7px;
+        }
+
+        .schedule-parts {
+            margin-top: 18px;
+        }
+
+        .schedule-parts h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .schedule-part {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .schedule-part input {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .schedule-part span {
+            display: block;
+        }
+
+        .schedule-part strong {
+            color: var(--bordeaux);
+        }
+
+        .schedule-part .part-preview {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: pre-line;
+            margin-top: 4px;
+        }
+
+        .empty-moment-option {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .empty-moment-option input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .builder-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .builder-message {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .schedule-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .builder-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text">
+                <strong>SML</strong>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Archivio</a>
+            <a href="componi-scaletta.html">Componi scaletta</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="main-content">
+
+    <a href="index.html" class="back-link">
+        ← Torna all'archivio
+    </a>
+
+    <section class="page-heading">
+        <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+        <h1>Componi la scaletta</h1>
+        <p>Organizza i canti della celebrazione.</p>
+    </section>
+
+    <section class="builder-card">
+
+        <div class="builder-intro">
+            <h2>La tua celebrazione</h2>
+            <p class="muted">
+                Per ogni momento scegli l'archivio, il canto
+                e le parti da utilizzare.
+            </p>
+        </div>
+
+        <div id="schedule-builder">
+            <p class="builder-message">
+                Caricamento degli archivi...
+            </p>
+        </div>
+
+        <div class="builder-actions">
+
+            <button type="button" class="button secondary" id="save-schedule">
+                Salva scaletta
+            </button>
+
+            <button type="button" class="button" id="export-word">
+                Scarica Word (.docx)
+            </button>
+
+        </div>
+
+        <p id="save-message" class="builder-message"></p>
+
+    </section>
+
+</main>
+
+<!-- Caricamento archivio e gestione scaletta -->
+<script src="js/scalette.js"></script>
+
+<!-- Libreria per generare documenti Word -->
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+<!-- Esportazione Word -->
+<script src="js/esporta-scaletta.js"></script>
+
+</body>
+</html>

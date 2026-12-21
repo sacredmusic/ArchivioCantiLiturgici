@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scalette della Messa · Archivio Canti Liturgici</title>
+
+    <meta name="description" content="Componi ed esporta le scalette musicali delle celebrazioni liturgiche.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="site-logo">
+                Archivio Canti Liturgici
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="archivio.html">Archivio canti</a>
+                <a href="cantemus.html">Cantemus Domino</a>
+                <a href="scalette.html">Scalette della Messa</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-heading">
+
+            <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+
+            <h1>Scalette della Messa</h1>
+
+            <p>
+                Componi la scaletta musicale della celebrazione,
+                scegliendo i canti dall'Archivio principale
+                e da Cantemus Domino.
+            </p>
+
+        </section>
+
+        <section class="schedule-export">
+
+            <button
+                id="export-word"
+                class="btn-primary"
+                type="button"
+            >
+                Esporta scaletta in Word
+            </button>
+
+        </section>
+
+        <section id="schedule-builder">
+
+            <div class="empty-state">
+                <h2>Preparazione della scaletta...</h2>
+                <p>Attendi il caricamento degli archivi.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Archivio Canti Liturgici</p>
+    </footer>
+
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+    <script src="js/scalette.js"></script>
+    <script src="js/esporta-scaletta.js"></script>
+
+</body>
+</html>
