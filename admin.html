@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -11,134 +12,436 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-.admin-page{max-width:1150px}
-.admin-heading{text-align:center;margin-bottom:30px}
-.admin-heading h1{
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(36px,5vw,52px);
-    color:var(--bordeaux);
+/* =========================================
+   ACCESSO AMMINISTRAZIONE
+========================================= */
+
+#admin-app[hidden],
+#admin-login[hidden] {
+    display: none !important;
 }
-.admin-heading p{color:var(--muted);font-size:13px}
-.admin-panel{
-    background:white;
-    border:1px solid var(--border);
-    border-top:4px solid var(--gold);
-    border-radius:10px;
-    padding:28px;
-    margin-bottom:25px;
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: var(--cream, #f8f3eb);
 }
-.admin-panel h2{
-    font-family:'Cormorant Garamond',serif;
-    font-size:30px;
-    color:var(--bordeaux);
-    margin-bottom:12px;
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 34px;
+    background: white;
+    border: 1px solid var(--border, #e8dfd3);
+    border-top: 4px solid var(--gold, #c6a36a);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(53,16,29,.09);
 }
-.admin-note{
-    padding:16px;
-    background:#faf6ed;
-    border:1px solid var(--gold-light);
-    border-radius:8px;
-    margin-bottom:24px;
-    font-size:12px;
+
+.login-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    line-height: 1;
+    color: var(--gold, #c6a36a);
+    margin-bottom: 15px;
 }
-.admin-tabs{display:flex;gap:12px;flex-wrap:wrap}
-.admin-tab{
-    padding:13px 22px;
-    border:1px solid var(--bordeaux);
-    border-radius:6px;
-    background:white;
-    color:var(--bordeaux);
-    font-weight:700;
-    cursor:pointer;
+
+.login-eyebrow {
+    color: var(--gold, #c6a36a);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
-.admin-tab.active{background:var(--bordeaux);color:white}
-.admin-grid{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
+
+.login-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    color: var(--bordeaux, #511629);
+    margin: 0 0 8px;
 }
-.admin-field{margin-bottom:15px;min-width:0}
-.admin-field label{
-    display:block;
-    color:var(--bordeaux);
-    font-size:12px;
-    font-weight:700;
-    margin-bottom:6px;
+
+.login-description {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted, #777);
+    margin-bottom: 28px;
 }
-.admin-field textarea{min-height:100px;resize:vertical}
-.admin-actions{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-top:18px;
+
+.login-card label {
+    display: block;
+    text-align: left;
+    color: var(--bordeaux, #511629);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
-.admin-btn{
-    padding:11px 18px;
-    border:1px solid var(--bordeaux);
-    border-radius:6px;
-    background:white;
-    color:var(--bordeaux);
-    font-size:12px;
-    font-weight:700;
-    cursor:pointer;
+
+.login-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
-.admin-btn.primary{background:var(--bordeaux);color:white}
-.admin-btn.danger{border-color:#a12a3b;color:#a12a3b}
-.admin-btn:hover{opacity:.85}
-.admin-btn:focus-visible,.admin-tab:focus-visible{
-    outline:3px solid var(--gold);
-    outline-offset:3px;
+
+.login-card input:focus {
+    outline: 2px solid var(--gold, #c6a36a);
+    outline-offset: 2px;
 }
-.admin-part,.admin-material{
-    padding:16px;
-    background:#faf7f2;
-    border:1px solid var(--border);
-    border-radius:8px;
-    margin-bottom:12px;
+
+.login-submit {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid var(--bordeaux, #511629);
+    border-radius: 6px;
+    background: var(--bordeaux, #511629);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s;
 }
-.admin-part-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin-bottom:12px;
+
+.login-submit:hover {
+    opacity: .88;
 }
-.admin-part-head strong{color:var(--bordeaux);font-size:13px}
-.admin-muted{font-size:12px;color:var(--muted);margin-bottom:15px}
-.admin-status{
-    margin-top:18px;
-    font-size:12px;
-    font-weight:600;
-    color:var(--bordeaux);
+
+.login-error {
+    min-height: 18px;
+    margin: 5px 0 12px;
+    color: #a02035;
+    font-size: 11px;
+    font-weight: 600;
 }
-.admin-section[hidden]{display:none!important}
-.admin-count{font-size:12px;color:var(--muted);margin-top:8px}
-.admin-material input[type=file]{padding:8px}
-.admin-material small{display:block;color:var(--muted);margin-top:6px}
-@media(max-width:650px){
-    .admin-grid{grid-template-columns:1fr}
-    .admin-panel{padding:18px}
-    .admin-tabs{flex-direction:column}
+
+.login-footer {
+    margin-top: 25px;
+    color: var(--muted, #777);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.logout-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--gold, #c6a36a);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--bordeaux, #511629);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: var(--bordeaux, #511629);
+    color: white;
+}
+
+@media(max-width:650px) {
+    .login-card {
+        padding: 32px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 37px;
+    }
+}
+
+/* =========================================
+   PANNELLO AMMINISTRAZIONE
+========================================= */
+
+.admin-page {
+    max-width: 1150px;
+}
+
+.admin-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.admin-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px,5vw,52px);
+    color: var(--bordeaux);
+}
+
+.admin-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.admin-panel h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--bordeaux);
+    margin-bottom: 12px;
+}
+
+.admin-note {
+    padding: 16px;
+    background: #faf6ed;
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 12px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-tab {
+    padding: 13px 22px;
+    border: 1px solid var(--bordeaux);
+    border-radius: 6px;
+    background: white;
+    color: var(--bordeaux);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-tab.active {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.admin-field {
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+.admin-field label {
+    display: block;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.admin-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.admin-btn {
+    padding: 11px 18px;
+    border: 1px solid var(--bordeaux);
+    border-radius: 6px;
+    background: white;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-btn.primary {
+    background: var(--bordeaux);
+    color: white;
+}
+
+.admin-btn.danger {
+    border-color: #a12a3b;
+    color: #a12a3b;
+}
+
+.admin-btn:hover {
+    opacity: .85;
+}
+
+.admin-btn:focus-visible,
+.admin-tab:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.admin-part,
+.admin-material {
+    padding: 16px;
+    background: #faf7f2;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.admin-part-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.admin-part-head strong {
+    color: var(--bordeaux);
+    font-size: 13px;
+}
+
+.admin-muted {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.admin-status {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bordeaux);
+}
+
+.admin-section[hidden] {
+    display: none !important;
+}
+
+.admin-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.admin-material input[type=file] {
+    padding: 8px;
+}
+
+.admin-material small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+@media(max-width:650px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-panel {
+        padding: 18px;
+    }
+
+    .admin-tabs {
+        flex-direction: column;
+    }
+
+    .admin-tab {
+        width: 100%;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- =========================================
+     SCHERMATA DI ACCESSO
+========================================= -->
+
+<section id="admin-login" class="login-screen">
+    <div class="login-card">
+
+        <div class="login-symbol">♫</div>
+
+        <p class="login-eyebrow">SACRED MUSIC LIBRARY</p>
+
+        <h1>Area riservata</h1>
+
+        <p class="login-description">
+            Benvenuto nell'area amministrativa.
+            Inserisci la password per continuare.
+        </p>
+
+        <form id="login-form">
+
+            <label for="login-password">Password di accesso</label>
+
+            <input
+                id="login-password"
+                type="password"
+                placeholder="Inserisci la password"
+                autocomplete="current-password"
+                required
+            >
+
+            <p id="login-error" class="login-error"
+               role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="login-submit">
+                ACCEDI
+            </button>
+
+        </form>
+
+        <p class="login-footer">
+            ARCHIVIO CANTI LITURGICI
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =========================================
+     APPLICAZIONE AMMINISTRATIVA
+========================================= -->
+
+<div id="admin-app" hidden>
+
 <header class="site-header">
 <div class="header-inner">
+
     <a href="index.html" class="brand">
         <span class="brand-symbol">♫</span>
         <span class="brand-text"><strong>SML</strong></span>
     </a>
+
     <nav class="main-nav">
         <a href="index.html">Home</a>
         <a href="archivio.html">Archivio canti</a>
         <a href="cantemus.html">Cantemus Domino</a>
         <a href="scalette.html">Scalette della Messa</a>
+
+        <button type="button" id="admin-logout"
+                class="logout-btn">
+            Esci
+        </button>
     </nav>
+
 </div>
 </header>
+
 
 <main class="admin-page">
 
@@ -153,61 +456,82 @@
     <p>
         Le modifiche vengono preparate nel browser.
         Scarica i file JSON e pubblicali tramite un account
-        GitHub autorizzato. Questa pagina non è protetta
-        da autenticazione.
+        GitHub autorizzato. Questa pagina non pubblica
+        automaticamente le modifiche su GitHub.
     </p>
 </div>
 
 <section class="admin-panel">
     <h2>Seleziona la raccolta</h2>
+
     <div class="admin-tabs">
+
         <button type="button" class="admin-tab active"
                 data-tab="archivio">
             Archivio canti
         </button>
+
         <button type="button" class="admin-tab"
                 data-tab="cantemus">
             Cantemus Domino
         </button>
+
     </div>
 </section>
+
+
+<!-- =========================================
+     ARCHIVIO CANTI
+========================================= -->
 
 <section id="section-archivio" class="admin-section">
 
     <div class="admin-panel">
         <h2>01 · Seleziona il canto</h2>
+
         <div class="admin-field">
             <label for="archive-search">Ricerca rapida</label>
             <input id="archive-search" type="search"
                    placeholder="Cerca per titolo...">
         </div>
+
         <div class="admin-field">
             <label for="archive-select">Canti disponibili</label>
             <select id="archive-select"></select>
         </div>
+
         <p id="archive-count" class="admin-count"></p>
+
         <div class="admin-actions">
             <button type="button" id="archive-new"
-                    class="admin-btn">+ Nuovo canto</button>
+                    class="admin-btn">
+                + Nuovo canto
+            </button>
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>02 · Informazioni del canto</h2>
+
         <div class="admin-grid">
+
             <div class="admin-field">
                 <label for="archive-title">Titolo *</label>
                 <input id="archive-title" type="text">
             </div>
+
             <div class="admin-field">
                 <label for="archive-time">Tempo liturgico</label>
                 <input id="archive-time" type="text"
                        placeholder="Es. Avvento">
             </div>
+
             <div class="admin-field">
                 <label for="archive-celebration">Celebrazione</label>
                 <input id="archive-celebration" type="text">
             </div>
+
             <div class="admin-field">
                 <label for="archive-moment">Momento della Messa</label>
                 <select id="archive-moment">
@@ -226,37 +550,50 @@
                     <option>Fine</option>
                 </select>
             </div>
+
         </div>
+
         <div class="admin-field">
             <label for="archive-description">Descrizione</label>
             <textarea id="archive-description"></textarea>
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>03 · Strofe e ritornelli</h2>
+
         <p class="admin-muted">
             Inserisci le parti che saranno disponibili nelle Scalette.
         </p>
+
         <div id="archive-parts"></div>
+
         <div class="admin-actions">
+
             <button type="button" class="admin-btn"
                     data-add-part="archive" data-type="strofa">
                 + Strofa
             </button>
+
             <button type="button" class="admin-btn"
                     data-add-part="archive" data-type="ritornello">
                 + Ritornello
             </button>
+
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>04 · Materiali</h2>
+
         <p class="admin-muted">
             Gestisci i riferimenti ai PDF, agli audio e agli altri file.
         </p>
+
         <div id="archive-materials"></div>
+
         <div class="admin-actions">
             <button type="button" class="admin-btn"
                     id="archive-add-material">
@@ -265,121 +602,180 @@
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>05 · Pubblicazione</h2>
+
         <div class="admin-actions">
+
             <button type="button" class="admin-btn primary"
-                    id="archive-confirm">Conferma canto</button>
+                    id="archive-confirm">
+                Conferma canto
+            </button>
+
             <button type="button" class="admin-btn danger"
-                    id="archive-delete">Elimina canto</button>
+                    id="archive-delete">
+                Elimina canto
+            </button>
+
             <button type="button" class="admin-btn"
-                    id="archive-download">Scarica songs.json</button>
+                    id="archive-download">
+                Scarica songs.json
+            </button>
+
         </div>
     </div>
 
 </section>
 
+
+<!-- =========================================
+     CANTEMUS DOMINO
+========================================= -->
+
 <section id="section-cantemus" class="admin-section" hidden>
 
     <div class="admin-panel">
         <h2>01 · Gestione sezioni</h2>
+
         <div class="admin-field">
             <label for="cantemus-section">Sezione</label>
             <select id="cantemus-section"></select>
         </div>
+
         <div class="admin-grid">
+
             <div class="admin-field">
                 <label for="section-title">Titolo sezione *</label>
                 <input id="section-title" type="text">
             </div>
+
             <div class="admin-field">
                 <label for="section-position">Posizione</label>
                 <input id="section-position" type="number" min="0">
             </div>
+
         </div>
+
         <div class="admin-field">
             <label for="section-description">Descrizione</label>
             <textarea id="section-description"></textarea>
         </div>
+
         <div class="admin-actions">
+
             <button type="button" class="admin-btn"
-                    id="section-new">+ Nuova sezione</button>
+                    id="section-new">
+                + Nuova sezione
+            </button>
+
             <button type="button" class="admin-btn primary"
-                    id="section-confirm">Conferma sezione</button>
+                    id="section-confirm">
+                Conferma sezione
+            </button>
+
             <button type="button" class="admin-btn danger"
-                    id="section-delete">Elimina sezione</button>
+                    id="section-delete">
+                Elimina sezione
+            </button>
+
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>02 · Canti della sezione</h2>
+
         <div class="admin-field">
             <label for="cantemus-search">Ricerca rapida</label>
             <input id="cantemus-search" type="search"
                    placeholder="Cerca titolo o numero...">
         </div>
+
         <div class="admin-field">
             <label for="cantemus-select">Canto</label>
             <select id="cantemus-select"></select>
         </div>
+
         <div class="admin-actions">
             <button type="button" class="admin-btn"
-                    id="cantemus-new">+ Nuovo canto</button>
+                    id="cantemus-new">
+                + Nuovo canto
+            </button>
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>03 · Informazioni del canto</h2>
+
         <div class="admin-grid">
+
             <div class="admin-field">
                 <label for="cantemus-title">Titolo *</label>
                 <input id="cantemus-title" type="text">
             </div>
+
             <div class="admin-field">
                 <label for="cantemus-number">Numero</label>
                 <input id="cantemus-number" type="text">
             </div>
+
         </div>
+
         <div class="admin-field">
             <label for="cantemus-pdf-original">Nome PDF originale</label>
             <input id="cantemus-pdf-original" type="text">
         </div>
+
         <div class="admin-field">
             <label for="cantemus-pdf-stored">Nome PDF archiviato</label>
             <input id="cantemus-pdf-stored" type="text">
         </div>
+
         <div class="admin-field">
             <label for="cantemus-pdf-file">Seleziona nuovo PDF</label>
             <input id="cantemus-pdf-file" type="file"
                    accept=".pdf,application/pdf">
+
             <small>
                 Il file deve essere caricato manualmente su GitHub.
             </small>
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>04 · Strofe e ritornelli</h2>
+
         <div id="cantemus-parts"></div>
+
         <div class="admin-actions">
+
             <button type="button" class="admin-btn"
                     data-add-part="cantemus" data-type="strofa">
                 + Strofa
             </button>
+
             <button type="button" class="admin-btn"
                     data-add-part="cantemus" data-type="ritornello">
                 + Ritornello
             </button>
+
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>05 · Immagini</h2>
+
         <p class="admin-muted">
             Mantieni o modifica i riferimenti alle immagini
             associate al canto.
         </p>
+
         <div id="cantemus-images"></div>
+
         <div class="admin-actions">
             <button type="button" class="admin-btn"
                     id="cantemus-add-image">
@@ -388,15 +784,27 @@
         </div>
     </div>
 
+
     <div class="admin-panel">
         <h2>06 · Pubblicazione</h2>
+
         <div class="admin-actions">
+
             <button type="button" class="admin-btn primary"
-                    id="cantemus-confirm">Conferma canto</button>
+                    id="cantemus-confirm">
+                Conferma canto
+            </button>
+
             <button type="button" class="admin-btn danger"
-                    id="cantemus-delete">Elimina canto</button>
+                    id="cantemus-delete">
+                Elimina canto
+            </button>
+
             <button type="button" class="admin-btn"
-                    id="cantemus-download">Scarica cantemus.json</button>
+                    id="cantemus-download">
+                Scarica cantemus.json
+            </button>
+
         </div>
     </div>
 
@@ -410,10 +818,66 @@
     <p>Sacred Music Library · Archivio Canti Liturgici</p>
 </footer>
 
+</div>
+
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
 
     const $ = id => document.getElementById(id);
+
+    // =========================================
+    // ACCESSO AMMINISTRAZIONE
+    // =========================================
+
+    const ADMIN_PASSWORD = "SmL!7vQ#92xK@4pN$8rTzL6m";
+    const LOGIN_KEY = "sml_admin_authenticated";
+
+    const loginScreen = $("admin-login");
+    const adminApp = $("admin-app");
+    const loginForm = $("login-form");
+    const loginPassword = $("login-password");
+    const loginError = $("login-error");
+
+    function showAdmin() {
+        loginScreen.hidden = true;
+        adminApp.hidden = false;
+    }
+
+    function showLogin() {
+        adminApp.hidden = true;
+        loginScreen.hidden = false;
+        loginPassword.value = "";
+        loginError.textContent = "";
+        loginPassword.focus();
+    }
+
+    if (localStorage.getItem(LOGIN_KEY) === "true") {
+        showAdmin();
+    }
+
+    loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (loginPassword.value === ADMIN_PASSWORD) {
+            localStorage.setItem(LOGIN_KEY, "true");
+            loginError.textContent = "";
+            showAdmin();
+        } else {
+            loginError.textContent = "Password non corretta.";
+            loginPassword.value = "";
+            loginPassword.focus();
+        }
+    });
+
+    $("admin-logout").addEventListener("click", () => {
+        localStorage.removeItem(LOGIN_KEY);
+        showLogin();
+    });
+
+    // =========================================
+    // DATI
+    // =========================================
 
     let archive = [];
     let cantemus = [];
@@ -489,6 +953,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     function markChanged() {
         changed = true;
     }
+
+    // =========================================
+    // STROFE E RITORNELLI
+    // =========================================
 
     function makePart(type = "strofa", part = {}) {
         const div = document.createElement("div");
@@ -580,6 +1048,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         button.addEventListener("click", () => {
             const collection = button.dataset.addPart;
             const type = button.dataset.type;
+
             const container = $(
                 collection === "archive"
                     ? "archive-parts"
@@ -1146,7 +1615,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const existing = index >= 0 ? section.songs[index] : {};
 
-        // Identificativi univoci nella raccolta.
         const allSongs = cantemus.flatMap(
             item => item.songs || []
         );
@@ -1217,7 +1685,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         downloadJSON(cantemus, "cantemus.json");
     });
 
-    // La selezione del PDF non pubblica né rinomina il file.
+    // =========================================
+    // SELEZIONE FILE
+    // =========================================
+
     $("cantemus-pdf-file").addEventListener("change", event => {
         const file = event.target.files[0];
         if (!file) return;
@@ -1252,7 +1723,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     // =========================================
-    // NAVIGAZIONE
+    // NAVIGAZIONE RACCOLTE
     // =========================================
 
     document.querySelectorAll(".admin-tab").forEach(tab => {
