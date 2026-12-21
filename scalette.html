@@ -1,89 +1,405 @@
-
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Scalette della Messa · Archivio Canti Liturgici</title>
-
-    <meta name="description" content="Componi ed esporta le scalette musicali delle celebrazioni liturgiche.">
-
-    <link rel="stylesheet" href="style.css">
+    <title>Scalette della Messa · Sacred Music Library</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .schedule-page {
+            max-width: 1250px;
+        }
+
+        .schedule-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .schedule-intro h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: clamp(38px, 5vw, 55px);
+            line-height: 1.15;
+            margin: 10px 0;
+        }
+
+        .schedule-intro > p:last-child {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .schedule-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        .schedule-panel-title {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: 31px;
+            margin-bottom: 8px;
+        }
+
+        .schedule-panel-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .celebration-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+        }
+
+        .celebration-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin-bottom: 8px;
+        }
+
+        .schedule-page #schedule-builder {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .schedule-page .schedule-moment {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 9px;
+            padding: 19px;
+            min-width: 0;
+        }
+
+        .schedule-page .moment-heading {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 17px;
+            padding-bottom: 12px;
+        }
+
+        .schedule-page .moment-heading h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: 25px;
+        }
+
+        .schedule-page .schedule-fields {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .schedule-page .schedule-fields label {
+            display: grid;
+            gap: 6px;
+            color: var(--bordeaux);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .schedule-page .schedule-fields select {
+            font-size: 12px;
+            min-height: 43px;
+            background: #fcfaf7;
+        }
+
+        .parts-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin: 15px 0 10px;
+        }
+
+        .available-part {
+            background: #faf7f2;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 11px;
+            margin-bottom: 9px;
+        }
+
+        .available-part strong {
+            display: block;
+            color: var(--bordeaux);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .available-part p {
+            font-size: 11px;
+            color: var(--muted);
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            max-height: 65px;
+            overflow-y: auto;
+            margin-bottom: 9px;
+        }
+
+        .part-add {
+            background: white;
+            border: 1px solid var(--bordeaux);
+            border-radius: 5px;
+            color: var(--bordeaux);
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .part-add:hover {
+            background: var(--bordeaux);
+            color: white;
+        }
+
+        .selected-sequence {
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .sequence-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 9px;
+            margin-bottom: 7px;
+        }
+
+        .sequence-item span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--bordeaux);
+        }
+
+        .sequence-controls {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .sequence-controls button {
+            width: 28px;
+            height: 28px;
+            background: white;
+            color: var(--bordeaux);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .sequence-controls button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .empty-parts,
+        .sequence-empty {
+            font-size: 11px;
+            color: var(--muted);
+            padding: 12px;
+            background: #faf7f2;
+            border-radius: 6px;
+        }
+
+        .schedule-export-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        #export-word {
+            background: var(--bordeaux);
+            color: white;
+            border: 1px solid var(--bordeaux);
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #export-word:hover {
+            background: var(--bordeaux-light);
+        }
+
+        #export-word:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #export-message {
+            color: var(--bordeaux);
+            font-size: 12px;
+        }
+
+        @media (max-width: 1000px) {
+            .schedule-page #schedule-builder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .schedule-page #schedule-builder,
+            .celebration-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-panel {
+                padding: 18px;
+            }
+
+            #export-word {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header class="site-header">
-        <div class="header-container">
+<header class="site-header">
+    <div class="header-inner">
 
-            <a href="index.html" class="site-logo">
-                Archivio Canti Liturgici
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text">
+                <strong>Sacred Music Library</strong>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="archivio.html">Archivio canti</a>
+            <a href="cantemus.html">Cantemus Domino</a>
+            <a href="scalette.html" aria-current="page">
+                Scalette della Messa
             </a>
+        </nav>
 
-            <nav class="main-nav">
-                <a href="index.html">Home</a>
-                <a href="archivio.html">Archivio canti</a>
-                <a href="cantemus.html">Cantemus Domino</a>
-                <a href="scalette.html">Scalette della Messa</a>
-            </nav>
+    </div>
+</header>
 
-        </div>
-    </header>
+<main class="schedule-page">
 
-    <main class="page-container">
+    <section class="schedule-intro">
+        <p class="eyebrow">AREA ORGANIZZATIVA</p>
 
-        <section class="page-heading">
+        <h1>Scalette della Messa</h1>
 
-            <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+        <p>
+            Seleziona i canti, organizza strofe e ritornelli
+            ed esporta la scaletta in Word.
+        </p>
+    </section>
 
-            <h1>Scalette della Messa</h1>
+    <section class="schedule-panel">
 
-            <p>
-                Componi la scaletta musicale della celebrazione,
-                scegliendo i canti dall'Archivio principale
-                e da Cantemus Domino.
-            </p>
+        <h2 class="schedule-panel-title">
+            01 · La celebrazione
+        </h2>
 
-        </section>
+        <p class="schedule-panel-description">
+            Inserisci il titolo e la data della Messa.
+        </p>
 
-        <section class="schedule-export">
+        <div class="celebration-grid">
 
-            <button
-                id="export-word"
-                class="btn-primary"
-                type="button"
-            >
-                Esporta scaletta in Word
-            </button>
+            <div class="celebration-field">
+                <label for="celebration-title">
+                    Titolo della celebrazione
+                </label>
 
-        </section>
-
-        <section id="schedule-builder">
-
-            <div class="empty-state">
-                <h2>Preparazione della scaletta...</h2>
-                <p>Attendi il caricamento degli archivi.</p>
+                <input
+                    type="text"
+                    id="celebration-title"
+                    placeholder="Es. III Domenica di Avvento"
+                >
             </div>
 
-        </section>
+            <div class="celebration-field">
+                <label for="celebration-date">
+                    Data
+                </label>
 
-    </main>
+                <input type="date" id="celebration-date">
+            </div>
 
-    <footer class="site-footer">
-        <p>Archivio Canti Liturgici</p>
-    </footer>
+        </div>
 
-    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    </section>
 
-    <script src="js/scalette.js"></script>
-    <script src="js/esporta-scaletta.js"></script>
+    <section class="schedule-panel">
+
+        <h2 class="schedule-panel-title">
+            02 · Componi la scaletta
+        </h2>
+
+        <p class="schedule-panel-description">
+            Seleziona un canto per ciascun momento della Messa.
+            Aggiungi le strofe e i ritornelli nell'ordine desiderato.
+        </p>
+
+        <div id="schedule-builder">
+            <div class="empty-state">
+                <h2>Caricamento dei canti...</h2>
+                <p>Attendi qualche istante.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="schedule-panel">
+
+        <h2 class="schedule-panel-title">
+            03 · Esporta la scaletta
+        </h2>
+
+        <p class="schedule-panel-description">
+            Scarica direttamente il documento Word
+            con i canti e i testi selezionati.
+        </p>
+
+        <div class="schedule-export-actions">
+
+            <button id="export-word" type="button">
+                Esporta in Word
+            </button>
+
+            <p id="export-message" aria-live="polite"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>Sacred Music Library · Archivio Canti Liturgici</p>
+</footer>
+
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="js/scalette.js?v=3"></script>
 
 </body>
 </html>

@@ -719,3 +719,439 @@ audio {
     }
 
 }
+
+/* =========================================
+   COMPOSITORE SCALETTE DELLA MESSA
+========================================= */
+
+.schedule-builder-section {
+    background: #fffdf9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(53, 16, 29, 0.06);
+}
+
+.schedule-builder-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--gold-light);
+}
+
+.schedule-builder-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--bordeaux);
+    line-height: 1.2;
+}
+
+.schedule-builder-header .eyebrow {
+    margin-bottom: 5px;
+}
+
+.schedule-moment {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 9px;
+    padding: 24px;
+    margin-bottom: 18px;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.schedule-moment:hover {
+    border-left-color: var(--bordeaux);
+    box-shadow: 0 5px 18px rgba(53, 16, 29, 0.06);
+}
+
+.moment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.moment-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--bordeaux);
+}
+
+.schedule-fields {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.schedule-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--bordeaux);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.schedule-fields select {
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 13px;
+    background: #fcfaf7;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.schedule-fields select:focus {
+    border-color: var(--gold);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(198, 163, 106, 0.13);
+}
+
+/* STROFE E RITORNELLI */
+
+.schedule-parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.schedule-part {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #faf6f0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.schedule-part:hover {
+    background: #f5ebdf;
+    border-color: var(--gold);
+}
+
+.schedule-part input[type="checkbox"],
+.empty-moment-option input[type="checkbox"] {
+    width: 17px;
+    min-width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    padding: 0;
+    accent-color: var(--bordeaux);
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.schedule-part span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.schedule-part strong {
+    color: var(--bordeaux);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.part-preview {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 400;
+    white-space: pre-line;
+}
+
+.empty-parts {
+    padding: 15px;
+    margin: 12px 0;
+    background: #faf6f0;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* MOMENTI SENZA CANTO */
+
+.empty-moment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #f0e9e3;
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.empty-moment-option input[type="checkbox"] {
+    flex-shrink: 0;
+}
+
+/* ESPORTAZIONE E SALVATAGGIO */
+
+#save-message {
+    min-height: 25px;
+    margin: 15px 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.schedule-export {
+    display: flex;
+    justify-content: center;
+    padding-top: 25px;
+    margin-top: 25px;
+    border-top: 2px solid var(--gold-light);
+}
+
+.schedule-export .button {
+    min-width: 230px;
+    padding: 15px 25px;
+    font-size: 13px;
+}
+
+.schedule-builder-section .button {
+    box-shadow: 0 3px 8px rgba(81, 22, 41, 0.12);
+}
+
+.builder-message {
+    padding: 20px;
+    background: #fbf0ed;
+    border: 1px solid #e8c9c1;
+    border-radius: 7px;
+    color: #8a302b;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* RESPONSIVE SCALETTE */
+
+@media (max-width: 700px) {
+    .schedule-builder-section {
+        padding: 20px 15px;
+    }
+
+    .schedule-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-parts {
+        grid-template-columns: 1fr;
+    }
+
+    .moment-heading {
+        align-items: flex-start;
+    }
+
+    .moment-heading h3 {
+        font-size: 24px;
+    }
+
+    .schedule-builder-header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 450px) {
+    .schedule-moment {
+        padding: 16px 12px;
+    }
+
+    .schedule-builder-header h2 {
+        font-size: 28px;
+    }
+
+    .schedule-export .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   SCALETTE - LAYOUT COMPATTO A BLOCCHI
+========================================= */
+
+.schedule-builder-section {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.schedule-builder-header {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+}
+
+.schedule-builder-header h2 {
+    font-size: 27px;
+}
+
+#schedule-builder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.schedule-moment {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-left: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 0;
+    box-shadow: 0 2px 8px rgba(53, 16, 29, 0.04);
+}
+
+.schedule-moment:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(53, 16, 29, 0.08);
+}
+
+.moment-heading {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.moment-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+.schedule-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.schedule-fields label {
+    gap: 4px;
+    font-size: 10px;
+}
+
+.schedule-fields select {
+    width: 100%;
+    min-width: 0;
+    min-height: 37px;
+    padding: 7px 9px;
+    font-size: 11px;
+}
+
+.schedule-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.schedule-part {
+    padding: 7px 9px;
+    gap: 8px;
+    border-radius: 5px;
+    background: #faf7f2;
+}
+
+.schedule-part input[type="checkbox"],
+.empty-moment-option input[type="checkbox"] {
+    width: 15px;
+    min-width: 15px;
+    height: 15px;
+    margin-top: 2px;
+}
+
+.schedule-part strong {
+    font-size: 10px;
+}
+
+.part-preview {
+    font-size: 10px;
+    line-height: 1.35;
+    max-height: 55px;
+    overflow: auto;
+}
+
+.empty-parts {
+    padding: 9px;
+    margin: 8px 0;
+    font-size: 10px;
+}
+
+.empty-moment-option {
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 9px;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.schedule-export {
+    margin-top: 20px;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#save-message {
+    margin: 10px 0;
+    font-size: 11px;
+}
+
+.builder-message {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    #schedule-builder {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    #schedule-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-builder-header {
+        padding: 15px;
+    }
+
+    .schedule-moment {
+        padding: 13px;
+    }
+}
+#schedule-builder {
+    outline: 5px solid red !important;
+    background: yellow !important;
+}

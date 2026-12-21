@@ -5,334 +5,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Componi scaletta · Archivio Canti Liturgici</title>
+    <meta name="description" content="Componi la scaletta musicale della celebrazione con Sacred Music Library.">
 
-    <meta name="description" content="Organizza i canti della celebrazione e crea la tua scaletta liturgica.">
+    <title>Scalette della Messa · Sacred Music Library</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="static/style.css">
-
-    <style>
-        /* ========================================
-           COMPOSIZIONE SCALETTA
-        ======================================== */
-
-        .builder-card {
-            background: #fff;
-            border: 1px solid var(--border, #e5ddd3);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(53, 16, 29, 0.05);
-        }
-
-        .builder-intro {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .builder-intro h2 {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--bordeaux, #511629);
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .builder-intro p {
-            color: var(--muted, #777);
-        }
-
-        /* MOMENTI */
-
-        .schedule-moment {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border, #e5ddd3);
-        }
-
-        .schedule-moment:last-child {
-            border-bottom: none;
-        }
-
-        .moment-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .moment-heading h2 {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--bordeaux, #511629);
-            font-size: 27px;
-            margin: 0;
-        }
-
-        /* CAMPI */
-
-        .schedule-fields {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .schedule-fields label {
-            display: block;
-            color: var(--bordeaux, #511629);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .schedule-fields select {
-            display: block;
-            width: 100%;
-            margin-top: 7px;
-        }
-
-        /* PARTI DEL CANTO */
-
-        .schedule-parts {
-            margin-top: 20px;
-        }
-
-        .schedule-parts h3 {
-            font-family: 'Cormorant Garamond', serif;
-            color: var(--bordeaux, #511629);
-            font-size: 23px;
-            margin-bottom: 12px;
-        }
-
-        .schedule-part {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 13px;
-            margin-bottom: 8px;
-            border: 1px solid var(--border, #e5ddd3);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .schedule-part:hover {
-            background: #faf6f0;
-            border-color: var(--gold, #c6a36a);
-        }
-
-        .schedule-part input {
-            width: 17px;
-            height: 17px;
-            flex-shrink: 0;
-            margin-top: 3px;
-            accent-color: var(--bordeaux, #511629);
-        }
-
-        .schedule-part span {
-            display: block;
-            min-width: 0;
-        }
-
-        .schedule-part strong {
-            color: var(--bordeaux, #511629);
-        }
-
-        .schedule-part .part-preview {
-            color: var(--muted, #777);
-            font-size: 12px;
-            white-space: pre-line;
-            overflow-wrap: anywhere;
-            margin-top: 5px;
-            line-height: 1.5;
-        }
-
-        /* SEZIONI VUOTE */
-
-        .empty-moment-option {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 11px;
-            color: var(--muted, #777);
-            cursor: pointer;
-        }
-
-        .empty-moment-option input {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--bordeaux, #511629);
-        }
-
-        /* PULSANTI */
-
-        .builder-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .builder-actions button {
-            cursor: pointer;
-        }
-
-        .builder-message {
-            text-align: center;
-            color: var(--muted, #777);
-            font-size: 13px;
-            padding: 12px;
-        }
-
-        .builder-message:empty {
-            display: none;
-        }
-
-        .builder-error {
-            color: #a32626;
-            background: #fff3f1;
-            border: 1px solid #efcccc;
-            border-radius: 8px;
-            padding: 15px;
-            text-align: center;
-        }
-
-        .builder-loading {
-            text-align: center;
-            padding: 25px;
-            color: var(--muted, #777);
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 650px) {
-            .schedule-fields {
-                grid-template-columns: 1fr;
-            }
-
-            .builder-card {
-                padding: 18px;
-            }
-
-            .moment-heading h2 {
-                font-size: 24px;
-            }
-
-            .builder-actions {
-                flex-direction: column;
-            }
-
-            .builder-actions button {
-                width: 100%;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="site-header">
-    <div class="header-inner">
+    <!-- HEADER PRINCIPALE -->
 
-        <a href="index.html" class="brand">
-            <span class="brand-symbol">♫</span>
-            <span class="brand-text">
-                <strong>SML</strong>
-            </span>
-        </a>
+    <header class="site-header">
 
-        <nav class="main-nav" aria-label="Navigazione principale">
-            <a href="index.html">Archivio</a>
-            <a href="componi-scaletta.html" aria-current="page">
-                Componi scaletta
+        <div class="header-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">♫</span>
+                <span class="brand-text">
+                    <strong>SML</strong>
+                </span>
             </a>
-        </nav>
 
-    </div>
-</header>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="archivio.html">Archivio canti</a>
+                <a href="cantemus.html">Cantemus Domino</a>
+                <a href="scalette.html">Scalette della Messa</a>
+            </nav>
 
-<main class="main-content">
+        </div>
 
-    <a href="index.html" class="back-link">
-        ← Torna all'archivio
-    </a>
+    </header>
 
-    <section class="page-heading">
-        <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
-        <h1>Componi la scaletta</h1>
-        <p>Organizza i canti della celebrazione.</p>
-    </section>
 
-    <section class="builder-card">
+    <!-- CONTENUTO PRINCIPALE -->
 
-        <div class="builder-intro">
-            <h2>La tua celebrazione</h2>
+    <main>
 
-            <p class="muted">
-                Per ogni momento scegli l'archivio, il canto
-                e le parti da utilizzare.
+        <section class="page-heading">
+
+            <a href="scalette.html" class="back-link">
+                ← Torna alle scalette
+            </a>
+
+            <p class="eyebrow">ORGANIZZAZIONE LITURGICA</p>
+
+            <h1>Componi la scaletta</h1>
+
+            <p>
+                Componi la scaletta musicale della celebrazione,
+                scegliendo i canti dall'Archivio principale
+                e da Cantemus Domino.
             </p>
-        </div>
 
-        <!--
-            Il contenuto viene generato da js/scalette.js.
-            Non inserire manualmente i momenti in questa sezione.
-        -->
+        </section>
 
-        <div id="schedule-builder" aria-live="polite">
-            <p class="builder-loading">
-                Caricamento degli archivi...
-            </p>
-        </div>
 
-        <div class="builder-actions">
+        <!-- COSTRUTTORE DELLA SCALETTA -->
 
-            <button
-                type="button"
-                class="button secondary"
-                id="save-schedule"
-            >
-                Salva scaletta
-            </button>
+        <section class="schedule-builder-section">
 
-            <button
-                type="button"
-                class="button"
-                id="export-word"
-            >
-                Scarica Word (.docx)
-            </button>
+            <div class="schedule-builder-header">
 
-        </div>
+                <div>
+                    <p class="eyebrow">CELEBRAZIONE</p>
+                    <h2>Scaletta della Messa</h2>
+                </div>
 
-        <p
-            id="save-message"
-            class="builder-message"
-            role="status"
-            aria-live="polite"
-        ></p>
+                <button
+                    type="button"
+                    id="save-schedule"
+                    class="button">
+                    Salva scaletta
+                </button>
 
-    </section>
+            </div>
 
-</main>
 
-<!-- ========================================
-     SCRIPT DELLA SCALETTA
-======================================== -->
+            <div id="schedule-builder">
 
-<script src="js/scalette.js"></script>
+                <p>Caricamento degli archivi dei canti...</p>
 
-<!-- Libreria per generare documenti Word -->
-<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+            </div>
 
-<!-- Esportazione Word -->
-<script src="js/esporta-scaletta.js"></script>
+
+            <p id="save-message" aria-live="polite"></p>
+
+
+            <div class="schedule-export">
+
+                <button
+                    type="button"
+                    id="export-word"
+                    class="button">
+                    Esporta scaletta in Word
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <p>Sacred Music Library · Archivio Canti Liturgici</p>
+    </footer>
+
+
+    <!-- SCRIPT -->
+
+    <script src="js/scalette.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+    <script src="js/esporta-scaletta.js"></script>
 
 </body>
 </html>

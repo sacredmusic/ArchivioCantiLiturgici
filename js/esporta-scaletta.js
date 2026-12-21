@@ -1,15 +1,10 @@
-
 document.addEventListener("DOMContentLoaded", function () {
+
     const exportButton = document.getElementById("export-word");
 
-    if (!exportButton) {
-        console.error("Pulsante export-word non trovato.");
-        return;
-    }
+    if (!exportButton) return;
 
-    const STORAGE_KEY = "archivioCantiScaletta";
-
-    const momenti = [
+    const moments = [
         "Ingresso",
         "Kyrie",
         "Gloria",
@@ -24,76 +19,95 @@ document.addEventListener("DOMContentLoaded", function () {
         "Fine"
     ];
 
-    function leggiScaletta() {
-        try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-        } catch (error) {
-            console.error("Errore nella lettura della scaletta:", error);
-            return [];
-        }
+    function normalizeSongs(data) {
+        if (Array.isArray(data)) return data;
+        if (Array.isArray(data?.songs)) return data.songs;
+        return [];
     }
 
-    async function caricaCanti() {
-        const [archiveResponse, cantemusResponse] = await Promise.all([
+    function normalizeCantemus(data) {
+        const sections = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.sections)
+                ? data.sections
+                : [];
+
+        if (sections.length) {
+            return sections.flatMap(section => {
+                if (Array.isArray(section.songs)) {
+                    return section.songs.map(song => ({
+                        ...song,
+                        sectionTitle: section.title || ""
+                    }));
+                }
+
+                return section.id !== undefined ? [section] : [];
+            });
+        }
+
+        return normalizeSongs(data);
+    }
+
+    async function loadSongs() {
+        const responses = await Promise.all([
             fetch("./data/songs.json"),
             fetch("./data/cantemus.json")
         ]);
 
-        if (!archiveResponse.ok || !cantemusResponse.ok) {
-            throw new Error("Impossibile caricare i file dei canti.");
+        if (responses.some(response => !response.ok)) {
+            throw new Error("Impossibile caricare gli archivi.");
         }
 
-        const archiveData = await archiveResponse.json();
-        const cantemusData = await cantemusResponse.json();
+        const [archiveData, cantemusData] = await Promise.all(
+            responses.map(response => response.json())
+        );
 
-        const archiveSongs = Array.isArray(archiveData)
-            ? archiveData
-            : archiveData.songs || [];
-
-        let cantemusSongs = [];
-
-        const sections = Array.isArray(cantemusData)
-            ? cantemusData
-            : cantemusData.sections || [];
-
-        if (sections.length && sections[0].songs) {
-            cantemusSongs = sections.flatMap(section =>
-                (section.songs || []).map(song => ({
-                    ...song,
-                    sectionTitle: section.title || ""
-                }))
-            );
-        } else if (Array.isArray(cantemusData.songs)) {
-            cantemusSongs = cantemusData.songs;
-        }
-
-        return { archiveSongs, cantemusSongs };
+        return {
+            archiveSongs: normalizeSongs(archiveData),
+            cantemusSongs: normalizeCantemus(cantemusData)
+        };
     }
 
-    function trovaCanto(item, dati) {
-        const elenco = item.source === "cantemus"
-            ? dati.cantemusSongs
-            : dati.archiveSongs;
+    function findSong(item, data) {
+        const list = item.source === "cantemus"
+            ? data.cantemusSongs
+            : data.archiveSongs;
 
-        return elenco.find(song => String(song.id) === String(item.songId));
+        return list.find(song =>
+            String(song.id) === String(item.songId)
+        );
     }
 
-    function testoParte(part) {
-        return part.content || part.text || "";
+    function getPartLabel(part, index) {
+        return part.part_label ||
+            part.part_type ||
+            part.label ||
+            `Parte ${index + 1}`;
     }
 
-    function creaParagrafi(item, dati, docx) {
+    function formatDate(value) {
+        if (!value) return "";
+
+        const parts = value.split("-");
+
+        if (parts.length !== 3) return value;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function createMomentParagraphs(item, data, docx) {
         const { Paragraph, TextRun } = docx;
-        const paragrafi = [];
+        const paragraphs = [];
 
-        const titoloMomento = item.moment || momenti[item.index] || "Momento";
+        const momentTitle = moments[item.index] || item.moment || "Momento";
 
-        paragrafi.push(
+        paragraphs.push(
             new Paragraph({
-                spacing: { before: 180, after: 80 },
+                spacing: { before: 220, after: 90 },
+                keepWithNext: true,
                 children: [
                     new TextRun({
-                        text: titoloMomento.toUpperCase(),
+                        text: momentTitle.toUpperCase(),
                         bold: true,
                         color: "511629",
                         size: 25
@@ -103,135 +117,155 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         if (!item.songId) {
-            if (item.showEmpty) {
-                paragrafi.push(
-                    new Paragraph({
-                        children: [
-                            new TextRun({
-                                text: "Momento senza canto",
-                                italics: true,
-                                color: "777777",
-                                size: 20
-                            })
-                        ]
-                    })
-                );
-            }
-
-            return paragrafi;
-        }
-
-        const song = trovaCanto(item, dati);
-
-        if (!song) {
-            paragrafi.push(
+            paragraphs.push(
                 new Paragraph({
                     children: [
                         new TextRun({
-                            text: "Canto non trovato nell'archivio.",
+                            text: "Momento senza canto",
                             italics: true,
-                            color: "B00020"
+                            color: "777777",
+                            size: 19
                         })
                     ]
                 })
             );
 
-            return paragrafi;
+            return paragraphs;
         }
 
-        const titolo = song.title || song.titolo || "Canto senza titolo";
-        const numero = song.number ? song.number + " – " : "";
+        const song = findSong(item, data);
 
-        paragrafi.push(
+        if (!song) {
+            paragraphs.push(
+                new Paragraph({
+                    children: [
+                        new TextRun({
+                            text: "Canto non trovato nell'archivio.",
+                            color: "B00020",
+                            italics: true
+                        })
+                    ]
+                })
+            );
+
+            return paragraphs;
+        }
+
+        const title = song.title || song.titolo || "Canto senza titolo";
+        const number = song.number ? `${song.number} · ` : "";
+
+        paragraphs.push(
             new Paragraph({
-                spacing: { after: 100 },
+                spacing: { after: 110 },
+                keepWithNext: true,
                 children: [
                     new TextRun({
-                        text: numero + titolo,
+                        text: number + title,
                         bold: true,
                         color: "35101D",
-                        size: 22
+                        size: 23
                     })
                 ]
             })
         );
 
-        const partiSelezionate = item.selectedParts || [];
+        const selectedParts = Array.isArray(item.selectedParts)
+            ? item.selectedParts
+            : [];
 
-        if (partiSelezionate.length > 0 && Array.isArray(song.parts)) {
-            partiSelezionate.forEach(index => {
-                const part = song.parts[Number(index)];
+        selectedParts.forEach(partIndex => {
+            const index = Number(partIndex);
 
-                if (!part) return;
+            if (!Array.isArray(song.parts)) return;
 
-                const etichetta =
-                    part.part_label ||
-                    part.part_type ||
-                    part.label ||
-                    `Parte ${Number(index) + 1}`;
+            const part = song.parts[index];
 
-                paragrafi.push(
-                    new Paragraph({
-                        spacing: { before: 60, after: 30 },
-                        children: [
-                            new TextRun({
-                                text: etichetta,
-                                bold: true,
-                                color: "8B6B3F",
-                                size: 19
-                            })
-                        ]
-                    })
-                );
+            if (!part) return;
 
-                const contenuto = testoParte(part);
+            const label = getPartLabel(part, index);
+            const content = String(part.content || part.text || "");
 
-                if (contenuto) {
-                    contenuto.split(/\r?\n/).forEach(riga => {
-                        paragrafi.push(
-                            new Paragraph({
-                                spacing: { after: 30 },
-                                children: [
-                                    new TextRun({
-                                        text: riga,
-                                        size: 19
-                                    })
-                                ]
-                            })
-                        );
-                    });
-                }
-            });
-        }
+            paragraphs.push(
+                new Paragraph({
+                    spacing: { before: 100, after: 40 },
+                    keepWithNext: Boolean(content),
+                    children: [
+                        new TextRun({
+                            text: label,
+                            bold: true,
+                            color: "8B6B3F",
+                            size: 20
+                        })
+                    ]
+                })
+            );
 
-        return paragrafi;
+            if (content) {
+                content.split(/\r?\n/).forEach(line => {
+                    paragraphs.push(
+                        new Paragraph({
+                            spacing: { after: 25 },
+                            children: [
+                                new TextRun({
+                                    text: line,
+                                    size: 20
+                                })
+                            ]
+                        })
+                    );
+                });
+            }
+        });
+
+        return paragraphs;
     }
 
-    async function esportaWord() {
+    async function exportWord() {
+        const originalText = exportButton.textContent;
+
         try {
             if (!window.docx) {
-                throw new Error("Libreria Word non caricata. Controlla il collegamento a docx.");
+                throw new Error(
+                    "Libreria Word non caricata. Controlla la connessione Internet."
+                );
             }
 
-            const docx = window.docx;
+            if (typeof window.getCurrentSchedule !== "function") {
+                throw new Error(
+                    "La scaletta non è ancora pronta."
+                );
+            }
 
-            const { Document, Packer, Paragraph, TextRun, AlignmentType } = docx;
+            const schedule = window.getCurrentSchedule();
 
-            const scaletta = leggiScaletta();
+            const selectedMoments = schedule.moments.filter(
+                item => item.songId || item.showEmpty
+            );
 
-            if (!scaletta.length) {
-                alert("La scaletta è vuota. Seleziona almeno un canto.");
+            if (!selectedMoments.length) {
+                alert("Seleziona almeno un canto prima di esportare.");
                 return;
             }
 
-            const dati = await caricaCanti();
+            exportButton.disabled = true;
+            exportButton.textContent = "Preparazione Word...";
 
-            const contenuto = [];
+            const data = await loadSongs();
 
-            contenuto.push(
+            const {
+                Document,
+                Packer,
+                Paragraph,
+                TextRun,
+                AlignmentType
+            } = window.docx;
+
+            const content = [];
+
+            content.push(
                 new Paragraph({
                     alignment: AlignmentType.CENTER,
-                    spacing: { after: 80 },
+                    spacing: { after: 100 },
                     children: [
                         new TextRun({
                             text: "SCALETTA DELLA MESSA",
@@ -243,36 +277,69 @@ document.addEventListener("DOMContentLoaded", function () {
                 })
             );
 
-            contenuto.push(
+            if (schedule.title) {
+                content.push(
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 80 },
+                        children: [
+                            new TextRun({
+                                text: schedule.title,
+                                bold: true,
+                                color: "35101D",
+                                size: 27
+                            })
+                        ]
+                    })
+                );
+            }
+
+            if (schedule.date) {
+                content.push(
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 180 },
+                        children: [
+                            new TextRun({
+                                text: formatDate(schedule.date),
+                                color: "777777",
+                                size: 21
+                            })
+                        ]
+                    })
+                );
+            }
+
+            content.push(
                 new Paragraph({
                     alignment: AlignmentType.CENTER,
-                    spacing: { after: 300 },
+                    spacing: { after: 250 },
                     children: [
                         new TextRun({
-                            text: "ARCHIVIO CANTI LITURGICI",
+                            text: "SACRED MUSIC LIBRARY",
                             color: "8B6B3F",
-                            size: 20,
-                            characterSpacing: 3
+                            size: 19
                         })
                     ]
                 })
             );
 
-            scaletta
+            selectedMoments
                 .sort((a, b) => a.index - b.index)
                 .forEach(item => {
-                    const haCanto = Boolean(item.songId);
-                    const mostraVuoto = item.showEmpty;
-
-                    if (haCanto || mostraVuoto) {
-                        contenuto.push(...creaParagrafi(item, dati, docx));
-                    }
+                    content.push(
+                        ...createMomentParagraphs(
+                            item,
+                            data,
+                            window.docx
+                        )
+                    );
                 });
 
-            const documento = new Document({
-                creator: "Archivio Canti Liturgici",
-                title: "Scaletta della Messa",
-                description: "Scaletta liturgica",
+            const documentWord = new Document({
+                creator: "Sacred Music Library",
+                title: schedule.title || "Scaletta della Messa",
+                description: "Scaletta musicale della celebrazione",
                 sections: [
                     {
                         properties: {
@@ -289,29 +356,46 @@ document.addEventListener("DOMContentLoaded", function () {
                                 }
                             }
                         },
-                        children: contenuto
+                        children: content
                     }
                 ]
             });
 
-            const blob = await Packer.toBlob(documento);
+            const blob = await Packer.toBlob(documentWord);
             const url = URL.createObjectURL(blob);
 
             const link = document.createElement("a");
             link.href = url;
-            link.download = "Scaletta_Messa.docx";
+
+            const filename = (schedule.title || "Scaletta_Messa")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-zA-Z0-9_-]+/g, "_")
+                .replace(/^_+|_+$/g, "")
+                .slice(0, 70);
+
+            link.download = `${filename || "Scaletta_Messa"}.docx`;
 
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
+            link.remove();
 
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
 
         } catch (error) {
             console.error("Errore esportazione Word:", error);
-            alert("Errore durante la creazione del documento Word: " + error.message);
+
+            alert(
+                "Errore durante l'esportazione Word: " +
+                error.message
+            );
+
+        } finally {
+            exportButton.disabled = false;
+            exportButton.textContent = originalText;
         }
     }
 
-    exportButton.addEventListener("click", esportaWord);
+    exportButton.addEventListener("click", exportWord);
+
 });
