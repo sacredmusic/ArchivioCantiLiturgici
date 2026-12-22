@@ -1,0 +1,1607 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turni animazione · Sacred Music Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine:#511629;
+    --gold:#c6a36a;
+    --cream:#f8f5ef;
+    --border:#e8dfd3;
+    --muted:#777;
+    --red:#a02035;
+    --green:#276749;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--cream);
+    color:#333;
+    font-family:Montserrat,sans-serif;
+    font-size:13px;
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+[hidden] { display:none!important; }
+
+header {
+    background:var(--wine);
+    color:white;
+    padding:15px 25px;
+}
+
+.header-inner {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.brand {
+    color:white;
+    text-decoration:none;
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+}
+
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header-actions a {
+    color:white;
+    text-decoration:none;
+    font-size:11px;
+}
+
+main {
+    max-width:1200px;
+    margin:35px auto;
+    padding:0 18px;
+}
+
+.heading {
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+h1,h2,h3 {
+    font-family:'Cormorant Garamond',serif;
+    color:var(--wine);
+}
+
+h1 { font-size:46px; margin:5px 0; }
+h2 { font-size:29px; margin:0 0 15px; }
+h3 { font-size:23px; margin:0; }
+
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    padding:23px;
+    margin-bottom:20px;
+}
+
+.panel-intro {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.btn {
+    padding:10px 15px;
+    border:1px solid var(--wine);
+    border-radius:6px;
+    background:white;
+    color:var(--wine);
+    font-size:11px;
+    font-weight:700;
+}
+
+.btn.primary {
+    background:var(--wine);
+    color:white;
+}
+
+.btn.danger {
+    border-color:var(--red);
+    color:var(--red);
+}
+
+.btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.actions {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+/* PARROCCHIE */
+
+.parishes-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin-top:25px;
+}
+
+.parish-card {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    min-height:185px;
+    padding:25px 18px;
+    background:white;
+    border:1px solid var(--border);
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    text-align:center;
+    color:var(--wine);
+    transition:transform .2s,box-shadow .2s;
+}
+
+.parish-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 22px #51162912;
+}
+
+.parish-icon {
+    font-size:35px;
+}
+
+.parish-card-name {
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    font-weight:600;
+}
+
+.parish-card-description {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.parish-card-count {
+    color:var(--gold);
+    font-size:10px;
+    font-weight:700;
+}
+
+/* CALENDARIO */
+
+.top-navigation {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.back-button {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.year-bar {
+    display:flex;
+    align-items:end;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.year-bar .field {
+    flex:1;
+    min-width:150px;
+    max-width:250px;
+}
+
+.calendar-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+
+.month {
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    background:white;
+}
+
+.month-title {
+    background:var(--wine);
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    font-weight:600;
+}
+
+.month-days {
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    padding:7px;
+    gap:3px;
+}
+
+.weekday {
+    text-align:center;
+    color:var(--muted);
+    font-size:9px;
+    font-weight:700;
+    padding:5px 0;
+}
+
+.day {
+    position:relative;
+    min-width:0;
+    min-height:34px;
+    padding:5px 1px;
+    border:1px solid transparent;
+    border-radius:5px;
+    background:#faf8f4;
+    color:#333;
+    font-size:10px;
+}
+
+.day:hover { border-color:var(--gold); }
+
+.day.selected {
+    background:var(--wine);
+    color:white;
+}
+
+.day.has-turns {
+    border-color:var(--gold);
+    font-weight:700;
+}
+
+.day.today {
+    box-shadow:inset 0 0 0 1px var(--green);
+}
+
+.day.empty { visibility:hidden; }
+
+.day-dot {
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--gold);
+    bottom:3px;
+    left:calc(50% - 2px);
+}
+
+.day.selected .day-dot { background:white; }
+
+.selected-date {
+    color:var(--wine);
+    font-weight:700;
+    font-size:13px;
+    margin:15px 0;
+}
+
+/* GESTIONE MESSE */
+
+.celebration-box {
+    background:#faf7f2;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:16px;
+    margin-bottom:22px;
+}
+
+.celebration-box label {
+    display:block;
+    color:var(--wine);
+    font-weight:700;
+    font-size:11px;
+    margin-bottom:7px;
+}
+
+.hint,.field-note {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+    margin-top:7px;
+}
+
+.turn-card {
+    background:#faf7f2;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px;
+    margin-bottom:10px;
+}
+
+.turn-card:last-child { margin-bottom:0; }
+
+.turn-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.turn-time {
+    color:var(--wine);
+    font-size:19px;
+    font-weight:700;
+}
+
+.turn-person {
+    font-weight:700;
+    margin-top:8px;
+}
+
+.turn-description {
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.6;
+}
+
+.turn-meta {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:6px;
+}
+
+.turn-actions {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.empty-message {
+    padding:18px;
+    text-align:center;
+    color:var(--muted);
+    background:#faf8f4;
+    border-radius:7px;
+    line-height:1.6;
+}
+
+.form-panel {
+    background:#faf7f2;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:19px;
+    margin-top:20px;
+}
+
+.form-panel h3 { margin-bottom:5px; }
+
+.form-parish-label {
+    color:var(--wine);
+    font-size:12px;
+    font-weight:700;
+    margin:12px 0 18px;
+    padding:9px 12px;
+    background:#eee5d7;
+    border-radius:6px;
+    display:inline-block;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.field { margin-bottom:14px; }
+
+.field label {
+    display:block;
+    color:var(--wine);
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+input,select,textarea {
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:white;
+    color:#333;
+}
+
+textarea {
+    min-height:75px;
+    resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus {
+    outline:2px solid #c6a36a55;
+    border-color:var(--gold);
+}
+
+.status {
+    padding:13px 15px;
+    border-radius:7px;
+    background:white;
+    border:1px solid var(--border);
+    margin:18px 0;
+    color:var(--green);
+    white-space:pre-line;
+    font-weight:600;
+    min-height:42px;
+}
+
+.login-required {
+    max-width:430px;
+    margin:80px auto;
+    padding:30px;
+    background:white;
+    border:1px solid var(--border);
+    border-top:4px solid var(--gold);
+    border-radius:10px;
+    text-align:center;
+}
+
+.login-required p {
+    color:var(--muted);
+    line-height:1.7;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* SMARTPHONE: UNA PARROCCHIA PER RIGA */
+
+@media(max-width:550px) {
+    main { margin:20px auto; }
+    .panel { padding:16px; }
+
+    .parishes-grid,
+    .calendar-grid,
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    h1 { font-size:38px; }
+
+    .header-inner { justify-content:center; }
+
+    .top-navigation {
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="brand" href="admin.html">♫ Sacred Music Library</a>
+
+        <div class="header-actions">
+            <a href="admin.html">Pannello amministratore</a>
+            <a href="index.html">Sito pubblico</a>
+            <button class="btn" id="logout">ESCI</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section id="login-required" class="login-required" hidden>
+        <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+        <h2>Accesso richiesto</h2>
+        <p>Devi prima effettuare il login nell'area amministratore.</p>
+        <a class="btn primary" href="admin-canti.html">ACCEDI</a>
+    </section>
+
+    <div id="admin-content" hidden>
+
+        <section class="heading">
+            <p class="eyebrow">GESTIONE CALENDARIO</p>
+            <h1>Turni animazione</h1>
+            <p>Seleziona una parrocchia per gestire il relativo calendario.</p>
+        </section>
+
+        <section id="parishes-screen" class="panel">
+            <h2>Le parrocchie</h2>
+            <p class="panel-intro">
+                Seleziona la parrocchia per aprire il suo calendario
+                e gestire le Messe e i gruppi di animazione.
+            </p>
+
+            <div id="parishes-grid" class="parishes-grid"></div>
+
+            <div id="no-parishes" class="empty-message" hidden>
+                Non hai ancora inserito nessuna parrocchia.
+                Vai nella sezione <strong>Informazioni</strong> per aggiungerne una.
+            </div>
+
+            <div class="actions">
+                <a class="btn" href="admin-informazioni.html">
+                    GESTISCI PARROCCHIE
+                </a>
+            </div>
+        </section>
+
+        <div id="calendar-screen" hidden>
+
+            <section class="panel">
+
+                <div class="top-navigation">
+                    <button class="btn back-button" id="back-parishes">
+                        ← TUTTE LE PARROCCHIE
+                    </button>
+
+                    <div class="form-parish-label">
+                        Parrocchia: <span id="current-parish-name"></span>
+                    </div>
+                </div>
+
+                <div class="heading">
+                    <p class="eyebrow">CALENDARIO DELLA PARROCCHIA</p>
+                    <h1 id="calendar-parish-title"></h1>
+                    <p>Gestisci le celebrazioni e i turni di animazione.</p>
+                </div>
+
+                <h2>Seleziona l'anno</h2>
+
+                <div class="year-bar">
+                    <div class="field">
+                        <label for="year-selector">Anno di gestione</label>
+                        <select id="year-selector"></select>
+                    </div>
+
+                    <button class="btn primary" id="create-year">
+                        + NUOVO ANNO
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="panel">
+                <h2>Calendario</h2>
+                <p class="panel-intro">
+                    Seleziona un giorno. Le date con almeno una Messa
+                    sono evidenziate con un bordo dorato.
+                </p>
+
+                <div id="calendar" class="calendar-grid"></div>
+            </section>
+
+            <section class="panel" id="day-editor">
+                <h2>Gestione delle Messe</h2>
+
+                <p class="selected-date" id="selected-date">
+                    Seleziona un giorno dal calendario.
+                </p>
+
+                <div id="day-content" hidden>
+
+                    <div class="celebration-box">
+                        <label for="celebration-title">
+                            Titolo della celebrazione della giornata
+                        </label>
+
+                        <input
+                            type="text"
+                            id="celebration-title"
+                            placeholder="Es. Solennità, Santa Messa festiva..."
+                        >
+
+                        <p class="hint">
+                            Il titolo è condiviso tra le parrocchie per la stessa data.
+                            È facoltativo.
+                        </p>
+
+                        <div class="actions">
+                            <button class="btn primary" id="save-day-title">
+                                SALVA TITOLO
+                            </button>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom:15px;">Messe della giornata</h3>
+
+                    <div id="turns-list"></div>
+
+                    <div class="actions">
+                        <button class="btn primary" id="add-turn">
+                            + AGGIUNGI MESSA
+                        </button>
+                    </div>
+
+                    <div id="turn-form-panel" class="form-panel" hidden>
+                        <h3 id="form-title">Aggiungi una Messa</h3>
+
+                        <div class="form-parish-label">
+                            Parrocchia: <span id="form-parish-name"></span>
+                        </div>
+
+                        <div class="grid">
+                            <div class="field">
+                                <label for="turn-time">Orario della Messa *</label>
+                                <input type="time" id="turn-time" value="18:00">
+                            </div>
+
+                            <div class="field">
+                                <label for="turn-celebrant">Celebrante (facoltativo)</label>
+                                <select id="turn-celebrant">
+                                    <option value="">Nessun celebrante assegnato</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="turn-group-select">Gruppo di animazione</label>
+                            <select id="turn-group-select">
+                                <option value="">Scegli un gruppo dall'elenco...</option>
+                            </select>
+                            <p class="field-note">
+                                Puoi scegliere un gruppo dall'elenco oppure inserirne uno manualmente.
+                            </p>
+                        </div>
+
+                        <div class="field">
+                            <label for="turn-group-manual">
+                                Oppure inserisci un gruppo manualmente *
+                            </label>
+                            <input
+                                type="text"
+                                id="turn-group-manual"
+                                placeholder="Es. Coro giovani"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="turn-description">
+                                Descrizione o evento (facoltativo)
+                            </label>
+                            <textarea
+                                id="turn-description"
+                                placeholder="Es. Solennità, celebrazione speciale..."
+                            ></textarea>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn primary" id="save-turn">
+                                SALVA MESSA
+                            </button>
+                            <button class="btn" id="cancel-edit">
+                                ANNULLA
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="no-date-selected" class="empty-message">
+                    Seleziona una data dal calendario per gestire le Messe.
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Esportazione calendario</h2>
+
+                <p class="panel-intro">
+                    Il file contiene tutti gli anni e i turni di tutte le parrocchie.
+                    Non viene esportato solamente il calendario attualmente selezionato.
+                </p>
+
+                <div class="actions">
+                    <button class="btn" id="download-json">
+                        SCARICA turni.json
+                    </button>
+
+                    <button class="btn primary" id="download-zip">
+                        CREA PACCHETTO ZIP
+                    </button>
+                </div>
+
+                <p class="panel-intro">
+                    L'integrazione del pacchetto ZIP con il sistema generale
+                    di pubblicazione verrà completata successivamente.
+                </p>
+            </section>
+
+        </div>
+
+        <p id="status" class="status" aria-live="polite">
+            Caricamento...
+        </p>
+
+    </div>
+
+</main>
+
+<footer>Sacred Music Library · Archivio Canti Liturgici</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const $ = id => document.getElementById(id);
+    const LOGIN_KEY = "sml_admin_authenticated";
+
+    if (localStorage.getItem(LOGIN_KEY) !== "true") {
+        $("login-required").hidden = false;
+        $("admin-content").hidden = true;
+        return;
+    }
+
+    $("login-required").hidden = true;
+    $("admin-content").hidden = false;
+
+    const MONTHS = [
+        "Gennaio", "Febbraio", "Marzo", "Aprile",
+        "Maggio", "Giugno", "Luglio", "Agosto",
+        "Settembre", "Ottobre", "Novembre", "Dicembre"
+    ];
+
+    const WEEKDAYS = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+
+    let data = { years: [] };
+
+    let information = {
+        celebrants: [],
+        groups: [],
+        parishes: []
+    };
+
+    let currentYear = new Date().getFullYear();
+    let currentParish = null;
+    let selectedDate = null;
+    let editingId = null;
+
+    function notify(message, error = false) {
+        $("status").textContent = message;
+        $("status").style.color = error ? "#a02035" : "#276749";
+    }
+
+    function localDateString(year, month, day) {
+        return year + "-" +
+            String(month + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+    }
+
+    function getYearData(year = currentYear) {
+        return data.years.find(item => Number(item.year) === Number(year));
+    }
+
+    function getParishTurns(date) {
+        const yearData = getYearData();
+        if (!yearData) return [];
+
+        return yearData.turns
+            .filter(turn =>
+                turn.date === date &&
+                turn.parish === currentParish
+            )
+            .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+    }
+
+    function getExistingDayData(date) {
+        const yearData = getYearData();
+
+        if (!yearData || !Array.isArray(yearData.days)) {
+            return null;
+        }
+
+        return yearData.days.find(item => item.date === date) || null;
+    }
+
+    function showParishes() {
+        resetForm();
+
+        currentParish = null;
+        selectedDate = null;
+
+        $("calendar-screen").hidden = true;
+        $("parishes-screen").hidden = false;
+
+        renderParishes();
+    }
+
+    function openParish(parish) {
+        currentParish = parish;
+        selectedDate = null;
+
+        $("parishes-screen").hidden = true;
+        $("calendar-screen").hidden = false;
+
+        $("current-parish-name").textContent = parish;
+        $("calendar-parish-title").textContent = parish;
+        $("form-parish-name").textContent = parish;
+
+        resetForm();
+        updateYearSelector();
+        renderCalendar();
+        renderDay();
+
+        notify("Calendario di " + parish + " aperto.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderParishes() {
+        const container = $("parishes-grid");
+        container.innerHTML = "";
+
+        const parishes = information.parishes;
+
+        $("no-parishes").hidden = parishes.length > 0;
+
+        parishes.forEach(parish => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "parish-card";
+
+            const icon = document.createElement("span");
+            icon.className = "parish-icon";
+            icon.textContent = "♜";
+
+            const name = document.createElement("span");
+            name.className = "parish-card-name";
+            name.textContent = parish;
+
+            const description = document.createElement("span");
+            description.className = "parish-card-description";
+            description.textContent = "Apri il calendario";
+
+            const count = document.createElement("span");
+            count.className = "parish-card-count";
+
+            const total = data.years.reduce((sum, yearData) => {
+                return sum + yearData.turns.filter(
+                    turn => turn.parish === parish
+                ).length;
+            }, 0);
+
+            count.textContent = total + " MESSE REGISTRATE";
+
+            card.append(icon, name, description, count);
+            card.addEventListener("click", () => openParish(parish));
+
+            container.appendChild(card);
+        });
+    }
+
+    function updateYearSelector() {
+        const select = $("year-selector");
+        select.innerHTML = "";
+
+        [...data.years]
+            .sort((a, b) => Number(a.year) - Number(b.year))
+            .forEach(item => {
+                select.add(new Option(item.year, item.year));
+            });
+
+        if (getYearData()) {
+            select.value = String(currentYear);
+        }
+    }
+
+    function createYear() {
+        const input = prompt(
+            "Quale anno vuoi creare?",
+            String(currentYear + 1)
+        );
+
+        if (input === null) return;
+
+        const year = Number(input);
+
+        if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+            return notify("Inserisci un anno valido tra 2000 e 2100.", true);
+        }
+
+        if (getYearData(year)) {
+            return notify("Questo anno esiste già.", true);
+        }
+
+        data.years.push({
+            year,
+            turns: [],
+            days: []
+        });
+
+        currentYear = year;
+        selectedDate = null;
+
+        resetForm();
+        updateYearSelector();
+        renderCalendar();
+        renderDay();
+        renderParishes();
+
+        notify("Anno " + year + " creato. Il calendario è vuoto.");
+    }
+
+    function renderCalendar() {
+        const container = $("calendar");
+        container.innerHTML = "";
+
+        const yearData = getYearData();
+
+        MONTHS.forEach((monthName, monthIndex) => {
+            const month = document.createElement("section");
+            month.className = "month";
+
+            const title = document.createElement("div");
+            title.className = "month-title";
+            title.textContent = monthName;
+            month.appendChild(title);
+
+            const days = document.createElement("div");
+            days.className = "month-days";
+
+            WEEKDAYS.forEach(day => {
+                const label = document.createElement("div");
+                label.className = "weekday";
+                label.textContent = day;
+                days.appendChild(label);
+            });
+
+            const firstDay = new Date(currentYear, monthIndex, 1, 12);
+            const offset = (firstDay.getDay() + 6) % 7;
+            const totalDays = new Date(
+                currentYear,
+                monthIndex + 1,
+                0
+            ).getDate();
+
+            for (let i = 0; i < offset; i++) {
+                const empty = document.createElement("div");
+                empty.className = "day empty";
+                days.appendChild(empty);
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const date = localDateString(currentYear, monthIndex, day);
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "day";
+                button.textContent = day;
+
+                const turns = yearData
+                    ? yearData.turns.filter(turn =>
+                        turn.date === date &&
+                        turn.parish === currentParish
+                    )
+                    : [];
+
+                if (turns.length) {
+                    button.classList.add("has-turns");
+
+                    const dot = document.createElement("span");
+                    dot.className = "day-dot";
+                    button.appendChild(dot);
+                }
+
+                if (selectedDate === date) {
+                    button.classList.add("selected");
+                }
+
+                const today = new Date();
+
+                if (
+                    date === localDateString(
+                        today.getFullYear(),
+                        today.getMonth(),
+                        today.getDate()
+                    )
+                ) {
+                    button.classList.add("today");
+                }
+
+                button.title = turns.length
+                    ? turns.length + " Messa/e inserita/e"
+                    : "Nessuna Messa inserita";
+
+                button.addEventListener("click", () => {
+                    selectedDate = date;
+                    resetForm();
+                    renderCalendar();
+                    renderDay();
+                });
+
+                days.appendChild(button);
+            }
+
+            month.appendChild(days);
+            container.appendChild(month);
+        });
+    }
+
+    function formatDate(dateString) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        const date = new Date(year, month - 1, day, 12);
+
+        return new Intl.DateTimeFormat("it-IT", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+    }
+
+    function renderDay() {
+        if (!selectedDate) {
+            $("selected-date").textContent =
+                "Seleziona un giorno dal calendario.";
+
+            $("day-content").hidden = true;
+            $("no-date-selected").hidden = false;
+            return;
+        }
+
+        $("selected-date").textContent =
+            formatDate(selectedDate).replace(/^./, c => c.toUpperCase());
+
+        $("day-content").hidden = false;
+        $("no-date-selected").hidden = true;
+
+        const dayData = getExistingDayData(selectedDate);
+
+        $("celebration-title").value =
+            dayData ? dayData.title || "" : "";
+
+        renderTurns();
+    }
+
+    function renderTurns() {
+        const container = $("turns-list");
+        container.innerHTML = "";
+
+        const turns = getParishTurns(selectedDate);
+
+        if (!turns.length) {
+            const empty = document.createElement("div");
+            empty.className = "empty-message";
+            empty.textContent =
+                "Nessuna Messa inserita per questa parrocchia in questa giornata.";
+
+            container.appendChild(empty);
+            return;
+        }
+
+        turns.forEach(turn => {
+            container.appendChild(createTurnCard(turn));
+        });
+    }
+
+    function createTurnCard(turn) {
+        const card = document.createElement("div");
+        card.className = "turn-card";
+
+        const head = document.createElement("div");
+        head.className = "turn-head";
+
+        const time = document.createElement("div");
+        time.className = "turn-time";
+        time.textContent = turn.time || "Orario non indicato";
+
+        const actions = document.createElement("div");
+        actions.className = "turn-actions";
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "btn";
+        edit.textContent = "MODIFICA";
+        edit.addEventListener("click", () => editTurn(turn.id));
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn danger";
+        remove.textContent = "ELIMINA";
+        remove.addEventListener("click", () => deleteTurn(turn.id));
+
+        actions.append(edit, remove);
+        head.append(time, actions);
+        card.appendChild(head);
+
+        const celebrant = document.createElement("div");
+        celebrant.className = "turn-meta";
+        celebrant.textContent =
+            "Celebrante: " + (turn.celebrant || "Non assegnato");
+
+        card.appendChild(celebrant);
+
+        const group = document.createElement("div");
+        group.className = "turn-person";
+        group.textContent =
+            turn.group || turn.person || "Gruppo non indicato";
+
+        card.appendChild(group);
+
+        if (turn.description) {
+            const description = document.createElement("div");
+            description.className = "turn-description";
+            description.textContent = turn.description;
+            card.appendChild(description);
+        }
+
+        return card;
+    }
+
+    function populateInformationLists() {
+        const celebrantSelect = $("turn-celebrant");
+        const groupSelect = $("turn-group-select");
+
+        celebrantSelect.innerHTML = "";
+        celebrantSelect.add(
+            new Option("Nessun celebrante assegnato", "")
+        );
+
+        information.celebrants.forEach(name => {
+            celebrantSelect.add(new Option(name, name));
+        });
+
+        groupSelect.innerHTML = "";
+        groupSelect.add(
+            new Option("Scegli un gruppo dall'elenco...", "")
+        );
+
+        information.groups.forEach(name => {
+            groupSelect.add(new Option(name, name));
+        });
+    }
+
+    function openNewTurnForm() {
+        resetForm();
+
+        editingId = null;
+
+        $("form-title").textContent = "Aggiungi una Messa";
+        $("form-parish-name").textContent = currentParish;
+        $("turn-form-panel").hidden = false;
+
+        $("turn-form-panel").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    function resetForm() {
+        editingId = null;
+
+        $("turn-form-panel").hidden = true;
+        $("form-title").textContent = "Aggiungi una Messa";
+
+        $("turn-time").value = "18:00";
+        $("turn-celebrant").value = "";
+        $("turn-group-select").value = "";
+        $("turn-group-manual").value = "";
+        $("turn-description").value = "";
+    }
+
+    function editTurn(id) {
+        const yearData = getYearData();
+        if (!yearData) return;
+
+        const turn = yearData.turns.find(item => item.id === id);
+        if (!turn) return;
+
+        editingId = id;
+
+        $("form-title").textContent = "Modifica Messa";
+        $("form-parish-name").textContent = currentParish;
+
+        $("turn-time").value = turn.time || "";
+        $("turn-celebrant").value = turn.celebrant || "";
+        $("turn-description").value = turn.description || "";
+
+        const group = turn.group || turn.person || "";
+        const groupExists = information.groups.includes(group);
+
+        $("turn-group-select").value = groupExists ? group : "";
+        $("turn-group-manual").value = groupExists ? "" : group;
+
+        $("turn-form-panel").hidden = false;
+
+        $("turn-form-panel").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    function saveDayTitle() {
+        if (!selectedDate) {
+            return notify("Seleziona prima una data.", true);
+        }
+
+        const title = $("celebration-title").value.trim();
+        const yearData = getYearData();
+
+        if (!yearData) {
+            return notify("Anno non disponibile.", true);
+        }
+
+        if (!Array.isArray(yearData.days)) {
+            yearData.days = [];
+        }
+
+        const existing = yearData.days.find(
+            item => item.date === selectedDate
+        );
+
+        if (existing) {
+            existing.title = title;
+
+            if (!title) {
+                yearData.days = yearData.days.filter(
+                    item => item.date !== selectedDate
+                );
+            }
+        } else if (title) {
+            yearData.days.push({
+                date: selectedDate,
+                title
+            });
+        }
+
+        notify(
+            title
+                ? "Titolo della celebrazione salvato."
+                : "Titolo della celebrazione rimosso."
+        );
+    }
+
+    function saveTurn() {
+        const time = $("turn-time").value;
+        const celebrant = $("turn-celebrant").value;
+        const selectedGroup = $("turn-group-select").value;
+        const manualGroup = $("turn-group-manual").value.trim();
+        const description = $("turn-description").value.trim();
+
+        const group = manualGroup || selectedGroup;
+
+        if (!selectedDate || !currentParish) {
+            return notify("Seleziona prima una parrocchia e una data.", true);
+        }
+
+        if (!time) {
+            return notify("Inserisci l'orario della Messa.", true);
+        }
+
+        if (!group) {
+            return notify(
+                "Scegli un gruppo dall'elenco oppure inseriscilo manualmente.",
+                true
+            );
+        }
+
+        const yearData = getYearData();
+
+        if (!yearData) {
+            return notify("Anno non disponibile.", true);
+        }
+
+        if (editingId) {
+            const turn = yearData.turns.find(
+                item => item.id === editingId
+            );
+
+            if (!turn) return;
+
+            turn.parish = currentParish;
+            turn.time = time;
+            turn.celebrant = celebrant;
+            turn.group = group;
+            turn.person = group;
+            turn.description = description;
+
+        } else {
+            yearData.turns.push({
+                id: crypto.randomUUID(),
+                date: selectedDate,
+                parish: currentParish,
+                time,
+                celebrant,
+                group,
+                person: group,
+                description
+            });
+        }
+
+        resetForm();
+        renderCalendar();
+        renderTurns();
+        renderParishes();
+
+        notify("Messa salvata correttamente per " + currentParish + ".");
+    }
+
+    function deleteTurn(id) {
+        const yearData = getYearData();
+        if (!yearData) return;
+
+        if (!confirm("Vuoi eliminare questa Messa?")) return;
+
+        yearData.turns = yearData.turns.filter(
+            turn => turn.id !== id
+        );
+
+        if (editingId === id) {
+            resetForm();
+        }
+
+        renderCalendar();
+        renderTurns();
+        renderParishes();
+
+        notify("Messa eliminata.");
+    }
+
+    function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    function exportJSON() {
+        const blob = new Blob(
+            [JSON.stringify(data, null, 2)],
+            { type: "application/json;charset=utf-8" }
+        );
+
+        downloadBlob(blob, "turni.json");
+        notify("File turni.json scaricato.");
+    }
+
+    async function exportZIP() {
+        if (typeof JSZip === "undefined") {
+            return notify(
+                "Libreria ZIP non disponibile. Controlla la connessione.",
+                true
+            );
+        }
+
+        const button = $("download-zip");
+        button.disabled = true;
+        button.textContent = "CREAZIONE IN CORSO...";
+
+        try {
+            const zip = new JSZip();
+
+            zip.file(
+                "data/turni.json",
+                JSON.stringify(data, null, 2)
+            );
+
+            const blob = await zip.generateAsync({
+                type: "blob",
+                compression: "DEFLATE",
+                compressionOptions: { level: 6 }
+            });
+
+            downloadBlob(blob, "pacchetto.zip");
+
+            notify(
+                "Pacchetto ZIP creato.\n" +
+                "Contiene data/turni.json.\n" +
+                "Non caricarlo ancora nel sistema generale di pubblicazione."
+            );
+
+        } catch (error) {
+            console.error(error);
+            notify(
+                "Errore durante la creazione del pacchetto ZIP.",
+                true
+            );
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "CREA PACCHETTO ZIP";
+        }
+    }
+
+    async function loadInformation() {
+        try {
+            const response = await fetch(
+                "./data/informazioni.json",
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("File informazioni.json non disponibile.");
+            }
+
+            const loaded = await response.json();
+
+            information = {
+                celebrants: Array.isArray(loaded.celebrants)
+                    ? loaded.celebrants
+                    : [],
+
+                groups: Array.isArray(loaded.groups)
+                    ? loaded.groups
+                    : [],
+
+                parishes: Array.isArray(loaded.parishes)
+                    ? loaded.parishes
+                    : []
+            };
+
+        } catch (error) {
+            console.info(
+                "File Informazioni non disponibile:",
+                error
+            );
+
+            information = {
+                celebrants: [],
+                groups: [],
+                parishes: []
+            };
+        }
+
+        populateInformationLists();
+    }
+
+    async function loadData() {
+        try {
+            const response = await fetch(
+                "./data/turni.json",
+                { cache: "no-store" }
+            );
+
+            if (response.ok) {
+                const loaded = await response.json();
+
+                if (!loaded || !Array.isArray(loaded.years)) {
+                    throw new Error(
+                        "Formato del file turni.json non valido."
+                    );
+                }
+
+                data = loaded;
+            }
+
+        } catch (error) {
+            console.warn(
+                "Archivio turni non ancora disponibile:",
+                error
+            );
+
+            data = { years: [] };
+        }
+
+        data.years.forEach(yearData => {
+            if (!Array.isArray(yearData.turns)) {
+                yearData.turns = [];
+            }
+
+            if (!Array.isArray(yearData.days)) {
+                yearData.days = [];
+            }
+
+            yearData.turns.forEach(turn => {
+                if (!turn.group && turn.person) {
+                    turn.group = turn.person;
+                }
+
+                if (!turn.celebrant) {
+                    turn.celebrant = "";
+                }
+
+                if (!turn.parish) {
+                    turn.parish = "";
+                }
+            });
+        });
+
+        if (data.years.length) {
+            const available = data.years.map(
+                item => Number(item.year)
+            );
+
+            currentYear = available.includes(currentYear)
+                ? currentYear
+                : Math.max(...available);
+        }
+
+        updateYearSelector();
+        renderParishes();
+        renderCalendar();
+        renderDay();
+
+        notify(
+            "Archivio caricato. Seleziona una parrocchia per iniziare."
+        );
+    }
+
+    $("back-parishes").addEventListener("click", showParishes);
+
+    $("year-selector").addEventListener("change", event => {
+        currentYear = Number(event.target.value);
+        selectedDate = null;
+
+        resetForm();
+        renderCalendar();
+        renderDay();
+
+        notify("Anno " + currentYear + " selezionato.");
+    });
+
+    $("create-year").addEventListener("click", createYear);
+    $("add-turn").addEventListener("click", openNewTurnForm);
+    $("save-day-title").addEventListener("click", saveDayTitle);
+    $("save-turn").addEventListener("click", saveTurn);
+    $("cancel-edit").addEventListener("click", resetForm);
+    $("download-json").addEventListener("click", exportJSON);
+    $("download-zip").addEventListener("click", exportZIP);
+
+    $("turn-group-select").addEventListener("change", () => {
+        if ($("turn-group-select").value) {
+            $("turn-group-manual").value = "";
+        }
+    });
+
+    $("turn-group-manual").addEventListener("input", () => {
+        if ($("turn-group-manual").value.trim()) {
+            $("turn-group-select").value = "";
+        }
+    });
+
+    $("logout").addEventListener("click", () => {
+        if (confirm("Vuoi uscire dall'area amministrativa?")) {
+            localStorage.removeItem(LOGIN_KEY);
+            location.href = "admin.html";
+        }
+    });
+
+    await loadInformation();
+    await loadData();
+
+});
+</script>
+
+</body>
+</html>

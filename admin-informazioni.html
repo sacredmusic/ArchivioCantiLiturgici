@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informazioni · Sacred Music Library</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .info-dashboard {
+            max-width: 1050px;
+            margin: 35px auto;
+        }
+
+        .info-intro {
+            margin-bottom: 30px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .info-card {
+            background: #fff;
+            border: 1px solid #e8dfd3;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .info-card h2 {
+            color: #6d2638;
+            margin: 0 0 8px;
+        }
+
+        .info-card-description {
+            color: #777;
+            font-size: .95rem;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .info-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .info-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 14px;
+            border: 1px solid #d8cfc4;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .info-button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .info-button-primary {
+            background: #70283b;
+            color: white;
+        }
+
+        .info-button-primary:hover {
+            background: #54202f;
+        }
+
+        .info-button-secondary {
+            background: #eee7dc;
+            color: #513b32;
+        }
+
+        .info-button-danger {
+            background: #f7e8e7;
+            color: #9b3434;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 15px;
+            background: #faf8f4;
+            border: 1px solid #eee6dc;
+            border-radius: 8px;
+        }
+
+        .info-item-name {
+            font-weight: 600;
+            color: #40332e;
+            overflow-wrap: anywhere;
+        }
+
+        .info-item-actions {
+            display: flex;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .info-item-actions button {
+            padding: 7px 11px;
+            font-size: .85rem;
+        }
+
+        .info-empty {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            background: #faf8f4;
+            border-radius: 8px;
+        }
+
+        .info-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            padding: 22px;
+            background: #f7f2eb;
+            border-radius: 10px;
+        }
+
+        .info-status {
+            margin-top: 15px;
+            color: #6d2638;
+            font-size: .92rem;
+        }
+
+        .info-note {
+            margin-top: 18px;
+            padding: 14px 16px;
+            background: #fff8e9;
+            border-left: 3px solid #c69b48;
+            color: #65543c;
+            line-height: 1.5;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 600px) {
+            .info-card {
+                padding: 18px;
+            }
+
+            .info-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .info-item-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="admin.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="admin.html">Pannello</a>
+            <a href="admin-canti.html">Canti</a>
+            <a href="admin-turni.html">Turni</a>
+            <a href="admin-informazioni.html" aria-current="page">Informazioni</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <p class="eyebrow">AREA AMMINISTRATORE</p>
+        <h1>Informazioni</h1>
+        <p>
+            Gestisci le persone, i gruppi e le parrocchie
+            utilizzati nell'organizzazione delle celebrazioni.
+        </p>
+    </section>
+
+    <section class="info-dashboard">
+
+        <p class="info-intro">
+            Le informazioni inserite in questa pagina saranno disponibili
+            automaticamente nelle altre sezioni del pannello amministratore.
+        </p>
+
+        <div class="info-card">
+            <h2>Celebranti</h2>
+
+            <p class="info-card-description">
+                Gestisci l'elenco dei sacerdoti e dei celebranti.
+            </p>
+
+            <form class="info-form" id="celebrant-form">
+                <input type="text" id="celebrant-name"
+                       placeholder="Nome e cognome del celebrante"
+                       autocomplete="off" required>
+
+                <button type="submit" class="info-button info-button-primary"
+                        id="celebrant-submit">Aggiungi celebrante</button>
+
+                <button type="button" class="info-button info-button-secondary"
+                        id="celebrant-cancel" hidden>Annulla</button>
+            </form>
+
+            <div class="info-list" id="celebrants-list"></div>
+        </div>
+
+        <div class="info-card">
+            <h2>Gruppi di animazione</h2>
+
+            <p class="info-card-description">
+                Gestisci cori, gruppi musicali e singole persone
+                incaricate dell'animazione.
+            </p>
+
+            <form class="info-form" id="group-form">
+                <input type="text" id="group-name"
+                       placeholder="Nome del gruppo o della persona"
+                       autocomplete="off" required>
+
+                <button type="submit" class="info-button info-button-primary"
+                        id="group-submit">Aggiungi gruppo</button>
+
+                <button type="button" class="info-button info-button-secondary"
+                        id="group-cancel" hidden>Annulla</button>
+            </form>
+
+            <div class="info-list" id="groups-list"></div>
+        </div>
+
+        <div class="info-card">
+            <h2>Parrocchie</h2>
+
+            <p class="info-card-description">
+                Gestisci l'elenco delle parrocchie disponibili
+                per l'organizzazione delle celebrazioni.
+            </p>
+
+            <form class="info-form" id="parish-form">
+                <input type="text" id="parish-name"
+                       placeholder="Nome della parrocchia"
+                       autocomplete="off" required>
+
+                <button type="submit" class="info-button info-button-primary"
+                        id="parish-submit">Aggiungi parrocchia</button>
+
+                <button type="button" class="info-button info-button-secondary"
+                        id="parish-cancel" hidden>Annulla</button>
+            </form>
+
+            <div class="info-list" id="parishes-list"></div>
+        </div>
+
+        <div class="info-actions">
+            <button type="button" class="info-button info-button-primary"
+                    id="download-json">Scarica informazioni.json</button>
+
+            <button type="button" class="info-button info-button-secondary"
+                    id="reload-data">Ricarica dati</button>
+        </div>
+
+        <p class="info-status" id="status-message"></p>
+
+        <div class="info-note">
+            <strong>Come pubblicare le modifiche:</strong>
+            scarica il file <strong>informazioni.json</strong> e sostituiscilo
+            nella cartella <strong>data</strong> del progetto in PyCharm.
+            Successivamente potrai pubblicare le modifiche con GitHub Desktop.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>Sacred Music Library · Archivio Canti Liturgici</p>
+</footer>
+
+<script>
+    const DATA_URL = "./data/informazioni.json";
+
+    let information = {
+        celebrants: [],
+        groups: [],
+        parishes: []
+    };
+
+    let editing = {
+        celebrants: null,
+        groups: null,
+        parishes: null
+    };
+
+    const configurations = {
+        celebrants: {
+            form: "celebrant-form",
+            input: "celebrant-name",
+            submit: "celebrant-submit",
+            cancel: "celebrant-cancel",
+            list: "celebrants-list",
+            addLabel: "Aggiungi celebrante",
+            editLabel: "Salva modifica",
+            empty: "Nessun celebrante inserito.",
+            singular: "celebrante"
+        },
+        groups: {
+            form: "group-form",
+            input: "group-name",
+            submit: "group-submit",
+            cancel: "group-cancel",
+            list: "groups-list",
+            addLabel: "Aggiungi gruppo",
+            editLabel: "Salva modifica",
+            empty: "Nessun gruppo di animazione inserito.",
+            singular: "gruppo"
+        },
+        parishes: {
+            form: "parish-form",
+            input: "parish-name",
+            submit: "parish-submit",
+            cancel: "parish-cancel",
+            list: "parishes-list",
+            addLabel: "Aggiungi parrocchia",
+            editLabel: "Salva modifica",
+            empty: "Nessuna parrocchia inserita.",
+            singular: "parrocchia"
+        }
+    };
+
+    const statusMessage = document.getElementById("status-message");
+
+    function showStatus(message) {
+        statusMessage.textContent = message;
+    }
+
+    async function loadInformation() {
+        try {
+            const response = await fetch(DATA_URL + "?t=" + Date.now());
+
+            if (!response.ok) {
+                throw new Error("File non trovato");
+            }
+
+            const data = await response.json();
+
+            information = {
+                celebrants: Array.isArray(data.celebrants) ? data.celebrants : [],
+                groups: Array.isArray(data.groups) ? data.groups : [],
+                parishes: Array.isArray(data.parishes) ? data.parishes : []
+            };
+
+            renderAll();
+            showStatus("Informazioni caricate correttamente.");
+
+        } catch (error) {
+            information = {
+                celebrants: [],
+                groups: [],
+                parishes: []
+            };
+
+            renderAll();
+            showStatus("Impossibile caricare il file. Puoi comunque creare gli elenchi e scaricare il JSON.");
+        }
+    }
+
+    function renderList(type) {
+        const config = configurations[type];
+        const container = document.getElementById(config.list);
+
+        container.innerHTML = "";
+
+        if (information[type].length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "info-empty";
+            empty.textContent = config.empty;
+            container.appendChild(empty);
+            return;
+        }
+
+        information[type].forEach((name, index) => {
+            const item = document.createElement("div");
+            item.className = "info-item";
+
+            const label = document.createElement("span");
+            label.className = "info-item-name";
+            label.textContent = name;
+
+            const actions = document.createElement("div");
+            actions.className = "info-item-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "info-button info-button-secondary";
+            editButton.textContent = "Modifica";
+            editButton.addEventListener("click", () => editItem(type, index));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "info-button info-button-danger";
+            deleteButton.textContent = "Elimina";
+            deleteButton.addEventListener("click", () => deleteItem(type, index));
+
+            actions.appendChild(editButton);
+            actions.appendChild(deleteButton);
+
+            item.appendChild(label);
+            item.appendChild(actions);
+
+            container.appendChild(item);
+        });
+    }
+
+    function renderAll() {
+        Object.keys(configurations).forEach(renderList);
+    }
+
+    function resetForm(type) {
+        const config = configurations[type];
+
+        editing[type] = null;
+        document.getElementById(config.form).reset();
+        document.getElementById(config.submit).textContent = config.addLabel;
+        document.getElementById(config.cancel).hidden = true;
+    }
+
+    function editItem(type, index) {
+        const config = configurations[type];
+
+        editing[type] = index;
+        document.getElementById(config.input).value = information[type][index];
+        document.getElementById(config.submit).textContent = config.editLabel;
+        document.getElementById(config.cancel).hidden = false;
+        document.getElementById(config.input).focus();
+    }
+
+    function deleteItem(type, index) {
+        const name = information[type][index];
+
+        if (!confirm("Vuoi eliminare \"" + name + "\" dall'elenco?")) {
+            return;
+        }
+
+        information[type].splice(index, 1);
+        resetForm(type);
+        renderAll();
+
+        showStatus("Elemento eliminato. Ricorda di scaricare il JSON.");
+    }
+
+    function saveItem(type, event) {
+        event.preventDefault();
+
+        const config = configurations[type];
+        const input = document.getElementById(config.input);
+        const name = input.value.trim();
+
+        if (!name) return;
+
+        const duplicate = information[type].some((item, index) =>
+            item.toLowerCase() === name.toLowerCase() &&
+            index !== editing[type]
+        );
+
+        if (duplicate) {
+            showStatus("Questo elemento è già presente nell'elenco.");
+            return;
+        }
+
+        if (editing[type] !== null) {
+            information[type][editing[type]] = name;
+            showStatus(config.singular + " modificato. Ricorda di scaricare il JSON.");
+        } else {
+            information[type].push(name);
+            showStatus(config.singular + " aggiunto. Ricorda di scaricare il JSON.");
+        }
+
+        resetForm(type);
+        renderAll();
+    }
+
+    Object.keys(configurations).forEach(type => {
+        const config = configurations[type];
+
+        document.getElementById(config.form).addEventListener(
+            "submit",
+            event => saveItem(type, event)
+        );
+
+        document.getElementById(config.cancel).addEventListener(
+            "click",
+            () => resetForm(type)
+        );
+    });
+
+    document.getElementById("download-json").addEventListener("click", function() {
+        const json = JSON.stringify(information, null, 2);
+
+        const blob = new Blob([json], {
+            type: "application/json"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "informazioni.json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showStatus("File informazioni.json scaricato. Sostituiscilo nella cartella data del progetto.");
+    });
+
+    document.getElementById("reload-data").addEventListener("click", function() {
+        if (!confirm("Ricaricare il file dal progetto? Le modifiche non ancora scaricate andranno perse.")) {
+            return;
+        }
+
+        Object.keys(configurations).forEach(resetForm);
+        loadInformation();
+    });
+
+    loadInformation();
+</script>
+
+</body>
+</html>

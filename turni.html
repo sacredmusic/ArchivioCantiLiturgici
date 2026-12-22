@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turni animazione · Sacred Music Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">♫</span>
+                <span class="brand-text"><strong>SML</strong></span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="archivio.html">Archivio canti</a>
+                <a href="cantemus.html">Cantemus Domino</a>
+                <a href="scalette.html">Scalette della Messa</a>
+                <a href="turni.html" aria-current="page">Turni animazione</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+            <h1>Turni animazione</h1>
+
+            <p>
+                Consulta il calendario dei turni di animazione
+                delle celebrazioni.
+            </p>
+        </section>
+
+        <section class="archive-section">
+
+            <div class="turni-year-container">
+                <label for="year-selector">Anno</label>
+
+                <select id="year-selector">
+                    <option value="">Caricamento...</option>
+                </select>
+            </div>
+
+            <div id="turni-list">
+                <p>Caricamento dei turni...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Sacred Music Library · Archivio Canti Liturgici</p>
+    </footer>
+
+    <script src="js/turni.js"></script>
+
+</body>
+</html>
