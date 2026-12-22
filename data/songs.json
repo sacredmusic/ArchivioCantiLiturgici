@@ -1,4 +1,3 @@
-
 [
   {
     "id": 4,
@@ -61,6 +60,3566 @@
         "part_type": "ritornello",
         "content": "Benedetto nei secoli il Signore\ninfinita sorgente della vita.\nBenedetto nei secoli\nBenedetto nei secoli. ",
         "position": 3
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Abbà Misericordia",
+    "description": "Inquadramento e pubblicazioni\n\n• Autori: Alessandra De Luca e Pier Aguila.\n• Edizioni / album: compare come traccia n. 3 nel CD Buon Samaritano (La Tenda di Davide, 2003) ed è riportato anche nel catalogo RnS legato all'album Io scelgo Te (2004).\n• Contesto d'uso: impiegato in momenti di preghiera, adorazione, celebrazioni penitenziali e Quaresima, oltre che nell'animazione liturgica.\n\nTemi e stile\n\n• Ispirazione biblica: è una preghiera di pentimento e ritorno a Dio che richiama apertamente la parabola del figlio prodigo («Non sono degno di essere qui, ho abbandonato la tua casa, ho dissipato i tuoi beni...»).\n• Registro musicale: ha un andamento meditativo e raccolto, costruito attorno all'invocazione corale «Abbà, misericordia» e a passaggi pensati per la partecipazione assembleare (con varianti di accordi e modulazioni nelle trascrizioni più diffuse).",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL abbà misericordia.pdf",
+        "stored_name": "805454bd49a64f07a955e24f7a37a2b6.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Non sono degno di essere qui,\nho abbandonato la tua casa,\nho dissipato i tuoi beni,\nPadre ho peccato contro il cielo\ne contro di Te ",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Abbà, misericordia Abbà,\nmisericordia Abbà, Ab - bà.   \nAbbà, misericordia Abbà,\nmisericordia Abbà, Ab - bà,    Ab - bà",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Non sono degno di esser tuo figlio,\nin Gesù Cristo rialzami\ne in lui ridammi la vita,\nPadre ho peccato contro il cielo\ne contro di Te. ",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Non sono degno del tuo amore,\nriempi il mio cuore del tuo Spirito,\ninsieme a te farò festa per sempre,\nPadre ho peccato contro il cielo\ne contro di Te.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "A Betlemme di Giudea",
+    "description": "Il canto natalizio\n\n• Origine e forma: in ambito liturgico italiano è legato al repertorio del brano francese Les anges dans nos campagnes (noto anche come Gli angeli delle campagne), con adattamenti testuali e armonizzazioni corali.\n• Tema: rievoca l'annuncio degli angeli ai pastori e il giubilo del Gloria in excelsis Deo, spesso valorizzato da scritture a più voci.\n• Uso: ricorre soprattutto nelle veglie, nelle messe di Natale e nelle rassegne di canti natalizi.",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL A-Betlemme-Preludio-La-Ciacera.pdf",
+        "stored_name": "dca9d4e3253e42d3bfbc4719822c2ce8.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "A Betlemme di Giudea\nuna gran luce si levò:\nnella notte, sui pastori,\nscese l’annuncio e si cantò.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Gloria in excelsis Deo! (2v)",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Cristo nasce sulla paglia,\nfiglio del Padre, Dio-con-noi.\nVerbo eterno, Re di pace,\npone la tenda in mezzo ai suoi.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Tornerà nella sua gloria,\nquando quel Giorno arriverà;\nse lo accogli nel tuo cuore,\ntutto il suo Regno ti darà.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Acclamate al Signore",
+    "description": "Acclamate al Signore è un canto liturgico composto (testo e musica) da Marco Frisina, pensato per celebrazioni ecclesiali e momenti di lode comunitaria. È inserito nella raccolta/opera Benedici il Signore (edita da Paoline Editoriale Audiovisivi) e compare anche in pubblicazioni legate ai canti per la liturgia come Chiesa del Signore.",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL acclamate al signore.pdf",
+        "stored_name": "bc03f34b4e4d46dba4c9464ef0a5b807.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "ACCLAMATE AL SIGNORE,\nVOI TUTTI DELLA TERRA\nE SERVITELO CON GIOIA\nANDATE A LUI CON ESULTANZA\nACCLAMATE VOI TUTTI AL SIGNORE.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Riconoscete che il Signore,\nche il Signore è Dio,\nEgli ci ha fatti siamo suoi,\nsuo popolo e gregge del suo pascolo.\nRIT.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Entrate nelle sue porte\ncon degli inni di grazie,\ni suoi atri nella lode,\nbenedite, lodate il suo nome.\nRIT.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Poiché buono è il Signore,\neterna è la sua misericordia,\nla sua fedeltà si estende\nsopra ogni generazione.\nRIT.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Adeste fideles",
+    "description": "Origini e paternità\n\n• Attribuzione incerta: non ci sono prove definitive su un unico autore originale; in diverse tradizioni il nome è stato accostato a figure come san Bonaventura o John of Reading.\n• Il ruolo di John Francis Wade: la certezza documentaria più solida riguarda il copista cattolico inglese John Francis Wade, che trascrisse testo e melodia intorno al 1743–1744 a Douai (nel nord della Francia), centro di riferimento per i cattolici in esilio dalle Isole Britanniche.\n• Stratificazione del testo: alle parti più antiche si sono aggiunte nel tempo altre strofe (tra cui contributi attribuiti a Étienne-Jean-François Borderies) e adattamenti in varie lingue.\n\nContenuto e significato\n\n• Il nucleo: è un invito corale e gioioso a lasciare tutto per andare a Betlemme e contemplare il Bambino come Re degli angeli e Dio fatto carne, culminando nel ritornello Venite, adoremus Dominum.\n• Registro teologico: mescola l'immagine concreta del presepio e dei pastori con formule vicine alla professione di fede (come i richiami alla luce e alla filiazione divina).\n\nMusica e diffusione\n\n• Carattere: ha un impianto processionale e maestoso; nella sua evoluzione storica è passato da forme più antiche a rese armonizzate molto note (tra cui l'armonizzazione a quattro parti associata a Samuel Webbe nel Settecento).\n• Uso oggi: compare sia nelle celebrazioni natalizie e nei repertori liturgici (anche in Italia, in latino o in traduzione) sia in incisioni corali, orchestrali e pop.",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Adeste_fideles-Pipe_Organ.pdf",
+        "stored_name": "a763bc290b3b45bf8b74825b83c84c9f.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Adeste, fideles, laeti triumphantes,\nvenite, venite in Bethlehem.\nNatum videte Regem angelorum.\nVenite adoremus, venite adoremus,\nvenite adoremus Dominum.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "En grege relicto, humiles ad cunas\nvocati pastores adproperant,\net nos ovanti gradu festinemus.\nVenite adoremus, venite adoremus,\nvenite adoremus Dominum.\n",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Aeterni Parentis splendorem aeternum\nvelatum sub carne videbimus,\nDeum infantem, pannis involutum.\nVenite adoremus, venite adoremus,\nvenite adoremus Dominum.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Pro nobis egenum et foeno cubantem\npiis foveamus amplexibus:\nsic nos amantem quis non redamaret?\nVenite adoremus, venite adoremus,\nvenite adoremus Dominum.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Alleluia e poi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL alleluia e poi -pl. blu.pdf",
+        "stored_name": "b6a0367f94204ea1bf7fd3fab25eda47.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, alleluia, alleluia, alleluia, alleluia,\nalleluia, alleluia, alleluia, alleluia, alleluia.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Chiama, ed io verrò da te:\nFiglio, nel silenzio, mi accoglierai.\nVoce e poi la libertà,\nnella tua Parola camminerò. Rit.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Danza, ed io verrò con te:\nFiglio, la tua strada Comprenderò.\nLuce, e poi, nel tempo tuo\noltre il desiderio riposerò. Rit.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Alleluia le tue parole",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL alleluia le tue parole -pl. trasp..pdf",
+        "stored_name": "b604cf62ba86487d9c8a50ebff9fecf3.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, alleluia, alleluia, alleluia.\nAlleluia, alleluia, alleluia, alleluia.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Le tue parole, Signore, sono spirito e vita:\ntu hai parole di vita eterna.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Chi osserva la mia parole,\nin lui l'amore di Dio è veramente perfetto",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Alleluia dello spirito",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL alleluia nello spirito -pl. rosa.pdf",
+        "stored_name": "9939c90dbe954b4fab99eb27c27741bc.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, alleluia, alleluia, alleluia!\nNello Spirito c’è vera libertà!\nAlleluia, alleluia!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Se farete quello che vi dico\ndiverrete tutti miei amici\nscoprirete che la verità\nvi fa uomini più liberi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "La paura della liberà\ntiene l’uomo nella schiavitù\nma lo Spirito che ti ci dai\nveramente ci fa liberi",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "In un mondo pieno d’ansietà\nci minaccia la fatalità\nma con la speranza che ci dai\ndiverremo responsabili",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Alleluia rendete grazie",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL alleluia rendete grazie -giallo.pdf",
+        "stored_name": "aff088d015cb40ce9daa53274f62002b.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, alleluia, alleluia\nAlleluia, alleluia\nAlleluia, alleluia, alleluia\nAlleluia, alleluia",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Rendete grazie a Dio, Egli è buono\nEterno e fedele è il suo amore\nSì, è così: lo dica Israele\nDica che il suo amore è per sempre",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "La destra del Signore si è innalzata\nA compiere grandiose meraviglie\nNon morirò, ma resterò in vita\nE annuncerò i prodigi del Signore",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "La pietra che avevano scartato\nè divenuta pietra angolare\nQuesto prodigio ha fatto il Signore\nUna meraviglia ai nostri occhi",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Alleluia una luce splendida",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL alleluia una luce splendida -racc. rosso.pdf",
+        "stored_name": "eb209ca2128c44c097131ba9e159caab.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, alleluia, alleluia\nUna luce splendida illumina la terra\nAlleluia, alleluia, alleluia\nDio si è fatto uomo, è venuto in mezzo a noi",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "È spuntato per il mondo un giorno santo\nAdoriamo il signore, il dio bambino\nAscoltiamo la sua voce, accogliamo la sua pace\nDentro il cuore di ogni uomo il suo amore resterà",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "È venuta sulla terra la sua parola\nE per noi la sua sapienza si è fatta carne\nLui ci dona la sua luce che risplende nella notte\nE ci guida nella vita camminando insieme a noi",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Amare questa vita",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL amare questa vita -pl. blu.pdf",
+        "stored_name": "c918b0b9fbb44454bcd2b76acc7776ab.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Erano uomini senza paura di solcare il mare pensando alla riva;\nbarche sotto il cielo tra montagne e silenzio\ndavano le reti al mare, vita dalle mani di Dio.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Venne nell’ora più lenta del giorno, quando le reti si sdraiano a riva.\nL’aria senza vento si riempì di una voce...\nmani cariche di sale, sale nelle mani di Dio.",
+        "position": 1
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Lo seguimmo fidandoci degli occhi, gli credemmo amando le parole:\nfu il sole caldo a riva o fu il vento sulla vela\no il gusto e la fatica di rischiare e accettare quella sfida ?\n",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Prima che un sole più alto vi insidi, prima che il giorno vi lasci delusi,\nriprendete il largo e gettate le reti:\nbarche cariche di pesci, vita dalle mani di Dio. RIT",
+        "position": 3
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "Erano uomini senza paura di solcare il mare pensando alla riva\nAnche quella sera, senza dire parole,\nmisero le barche in mare: vita dalle mani di Dio.\nMisero le barche in mare: vita dalle mani di Dio.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Annunceremo che tu",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL annunceremo che tu -giallo.pdf",
+        "stored_name": "85bfc1917d8b46b8b4d25b14bb8e0511.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Annunceremo che tu sei verità\nLo grideremo dai tetti della nostra città\nSenza paura, anche tu, lo puoi cantare",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "E non temere dai, che non ci vuole poi tanto\nQuello che non si sa, non resterà nascosto\nSe ti parlo nel buio, lo dirai nella luce\nOgni giorno è il momento di credere in me",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Con il coraggio tu porterai la parola che salva\nAnche se ci sarà chi non vuole accogliere il dono\nTu non devi fermarti, ma continua a lottare\nIl mio Spirito sempre ti accompagnerà",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Non ti abbandono mai, io sono il Dio fedele\nConosco il cuore tuo, ogni tuo pensiero mi è noto\nLa tua vita è preziosa, vale più di ogni cosa\nÈ il segno più grande del mio amore per te",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Antica eterna danza",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL antica eterna danza -giallo.pdf",
+        "stored_name": "02210cdeb78b4d5c94052100886c0cf7.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Spighe d’oro al vento\nAntica, eterna danza\nPer fare un solo pane\nSpezzato sulla mensa\nGrappoli dei colli\nProfumo di letizia\nPer fare un solo vino\nBevanda della grazia",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Con il pane e il vino\nSignore ti doniamo\nLe nostre gioie pure\nLe attese e le paure\nFrutti del lavoro\nE fede nel futuro\nLa voglia di cambiare\nE di ricominciare",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Dio della speranza\nSorgente d’ogni dono\nAccogli questa offerta\nChe insieme ti portiamo\nDio dell’universo\nRaccogli chi è disperso\nE facci tutti Chiesa\nUna cosa in te",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Aprite le porte a Cristo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL aprite le porte a cristo -giallo.pdf",
+        "stored_name": "85014f769c2742f7bbcfc01b0dfc62c1.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Aprite le porte a Cristo, non abbiate paura\nSpalancate il vostro cuore all'amore di Dio\nAprite le porte a Cristo, non abbiate paura\nSpalancate il vostro cuore all'amore di Dio",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Testimone di speranza\nPer chi attende la salvezza\nPellegrino per amore\nSulle strade del mondo",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Vero padre per i giovani\nChe inviasti per il mondo\nSentinelle del mattino\nSegno vivo di speranza",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Testimone della fede\nChe annunciasti con la vita\nSaldo e forte nella prova\nConfermasti i tuoi fratelli",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Padre di misericordia\nFiglio, nostro Redentore\nSanto spirito d'amore\nA te, Trinità, sia gloria",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Astro del ciel",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL astro del ciel -racc. rosso.pdf",
+        "stored_name": "42009436ed3a4b41962e3f83e0067d7b.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Astro del ciel, Pargol Divin\nMite Agnello Redentor\nTu che i vati da lungi sognar\nTu che angeliche voci annunziar",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Luce dona alle menti\nPace infondi nei cuor\nLuce dona alle menti\nPace infondi nei cuor",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Astro del ciel, Pargol Divin\nMite Agnello Redentor\nTu di stirpe regale decor\nTu virgineo, mistico fior",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Astro del ciel, Pargol Divin\nMite Agnello, Redentor\nTu disceso a scontare l'error\nTu sol nato a parlare d'amor",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Ave Maria di Fatima",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL ave maria di fatima -pl. blu.pdf",
+        "stored_name": "35f84236250749be83bd412bad596747.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Il tredici maggio\napparve Maria\na tre pastorelli\nin Cova d'Iria.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ave ave ave Maria,\nave ave ave Maria.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Splendente di luce\nveniva Maria\nil volto suo bello\nun sole apparia.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Dal cielo è discesa\na chieder preghiera\npei gran peccatori\ncon fede sincera.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "In mano portava\nun rosario Maria;\nche addita ai fedeli\ndel cielo la via.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Ave Maria ora pro nobis",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL ave maria ora pro nobis -pl. rosa.pdf",
+        "stored_name": "083510d7a0d644e3b0671b2c24d52baa.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "AVE MARIA, AVE!\nAVE MARIA, AVE!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Donna dell’attesa e madre di speranza, ora pro nobis.\nDonna del sorriso e madre del silenzio, ora pro nobis.\nDonna di frontiera e madre dell’ardore, ora pro nobis.\nDonna del riposo e madre del silenzio, ora pro nobis. RIT",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Donna del deserto e madre del respiro, ora pro nobis.\nDonna della sera e madre del ricordo, ora pro nobis.\nDonna del presente e madre del ritorno, ora pro nobis.\nDonna della terra e madre dell’amore, ora pro nobis",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Ave Maria",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL ave maria s. -pl. rosa.pdf",
+        "stored_name": "84e02fda4d984359ab71fa754227ddaa.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Ave Maria piena di grazia\nIl Signore è con te\nTu sei benedetta fra tutte le donne\nE benedetto il figlio tuo Gesù\nSanta Maria, madre di Dio Prega per noi peccatori\nAdesso e nell’ora\ndella nostra morte\nAdesso e nell’ora\ndella nostra morte\nAmen!\n",
+        "position": 0
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Benedici o Signore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL benedici o signore -pl. blu.pdf",
+        "stored_name": "394d0f7d53734b42b18db7e5b894d114.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Nebbia e freddo, giorni lunghi e amari\nmentre il seme muore. Poi il prodigio\nantico e sempre nuovo del primo filo d’erba\ne nel vento dell’estate ondeggiano le spighe:\navremo ancora pane",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Benedici, o Signore, questa offerta che portiamo a te\nFacci uno come il pane che anche oggi hai dato a noi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Nei filari, dopo il lungo inverno fremono le viti\nLa rugiada avvolge nel silenzio i primi tralci verdi,\npoi i colori dell’autunno coi grappoli maturi:\navremo ancora vino",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Benedici, o Signore, questa offerta che portiamo a te\nFacci uno come il pane che anche oggi hai dato a noi",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Camminerò",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL camminerò -giallo.pdf",
+        "stored_name": "8ea7528b174946a3a128f6c2bdd64866.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Camminerò, camminerò\nnella tua strada, Signor.\nDammi la mano, voglio restar\nper sempre insieme a te.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Quando ero solo, solo e stanco del mondo,\nquando non c'era l'Amor,\ntante persone vidi intorno a me,\nsentivo cantare così:",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Io non capivo, ma rimasi a sentire\nquando il Signor mi parlò:\nlui mi chiamava, chiamava anche me\ne la mia risposta si alzò:",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Or non m'importa se uno ride di me,\nlui certamente non sa\ndel gran regalo che ebbi quel dì;\nche dissi al Signore così:",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "A volte sono triste, ma mi guardo intorno,\nscopro il mondo e l'amor;\nson questi i doni che lui fa a me;\nfelice ritorno a cantar:",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Camminiamo incontro al Signore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL CamminiamoIncontroAlSignore_Rimoldi_dasostituire.pdf",
+        "stored_name": "1858f91f806d4b8da6fdfa39a26982b7.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Camminiamo incontro al Signore\ncamminiamo con gioia\nEgli viene non tarderà\nEgli viene ci salverà",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Egli viene io giorno è vicino\ne la notte va verso l’aurora\nEleviamo a lui l’anima nostra\nnon saremo delusi\nnon saremo delusi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Egli viene vegliamo in attesa\nRicordando la sua parola\nRivestiamo la forza di Dio\nPer resistere al male\nPer resistere al male",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Egli viene andiamogli incontro\nRitornando sui retti sentieri\nMostrerà la sua misericordia\nCi darà la sua grazia\nCi darà la sua grazia\n",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Egli viene è il Dio fedele\nChe ci chiama alla sua comunione\nIl Signore sarà il nostro bene\nNoi la terra feconda\nNoi la terra feconda.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Cantano gli angeli",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Cantano gli angeli.pdf",
+        "stored_name": "0d32b4f9515346cf8bf13d31b675c820.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Cantano gli angeli: gloria al Signore,\npace in terra agli uomini!\nNasce per noi Cristo Signore,\ndono di Dio agli uomini!",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Tutti cantiamo: alleluia!\nAl Figlio di Dio! Alleluia!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Cristo Signore, noi ti accogliamo\ncome fratello che viene a noi.\nFiglio di Dio, noi ti adoriamo:\nresta per sempre in mezzo a noi! Rit.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Cristo amore, luce da luce,\nsplenda nel mondo la verità.\nTu sei la via che ci conduce\nverso la patria, l’eternità! Rit.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Cristo, parola di Dio Padre\nsveli il suo volto, la sua bontà.\nNato da donna vergine e madre,\nviene a salvare l’umanità.  Rit.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Cantate al Signore un canto nuovo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Cantate-al-Signore.Meneghello.pdf",
+        "stored_name": "f5b78bf354274bc0b649db19069f5527.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "    Cantate al Signore un canto nuovo, perché ha compiuto prodigi.\n    Ha manifestato la sua salvezza, su tutti i popoli la sua bontà.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Egli si è ricordato della sua fedeltà.\nI confini della terra hanno veduto la salvezza del Signor.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Esultiamo di gioia acclamiamo al Signor.\nCon un suono melodioso: cantiamo insieme lode e gloria al nostro Re.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Frema il mare e la terra, il Signore verrà!\nCon giudizio di giustizia, con rettitudine nel mondo porterà.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Cantate al Signore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Cantate-al-Signore.pdf",
+        "stored_name": "d3da7b022f6d4d9aab4a3b656db8c609.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "RIT. CANTATE AL SIGNORE, ALLELUIA,\n       BENEDITE IL SUO NOME, ALLELUIA.\n       CANTATE AL SIGNORE, ALLELUIA,\n       CON INNI DI LODE, ALLELUIA.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "\nCantate al Signore un canto nuovo,\nda tutta la terra cantate a lui,\nbenedite per sempre il suo nome,\nnarrate alle genti la sua gloria.\nRIT.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Dio regna glorioso sulla terra,\nterribile e degno di ogni lode,\ndate a lui la gloria del suo nome,\nprostratevi alla sua maestà.\nRIT.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Gioiscano i cieli e la terra\ndavanti al Signore che viene,\negli giudica il mondo con giustizia\ne con verità tutte le genti.\nRIT.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Cantiamo te",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL cantiamo te -giallo.pdf",
+        "stored_name": "a984cd7f10f549f4842f86640bff6025.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "CANTIAMO TE, SIGNORE DELLA VITA\nIL NOME TUO È GRANDE SULLA TERRA,\nTUTTO PARLA DI TE E CANTA LA TUA GLORIA,\nGRANDE TU SEI E COMPI MERAVIGLIE: TU SEI DIO.\n",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "CANTIAMO TE, SIGNORE GESÙ CRISTO\nFIGLIO DI DIO VENUTO SULLA TERRA,\nFATTO UOMO PER NOI NEL GREMBO DI MARIA,\nDOLCE GESÙ RISORTO DALLA MORTE SEI CON NOI.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "CANTIAMO TE, AMORE SENZA FINE:\nTU CHE SEI DIO LO SPIRITO DEL PADRE\nVIVI DENTRO DI NOI E GUIDA I NOSTRI PASSI,\nACCENDI IN NOI IL FUOCO DELL’ETERNA CARITÀ.\n",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Cantico dei redenti",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Cantico-dei-redenti.pdf",
+        "stored_name": "e4aaa480dde648348a5205dfeee656fb.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Il Signore è la mia salvezza\ne con lui non temo più\nperché ho nel cuore la certezza:\nla salvezza è qui con me.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Ti lodo Signore perché\nun giorno eri lontano da me,\nora invece sei tornato\ne mi hai preso con te.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Berrete con gioia alle fonti,\nalle fonti della salvezza\ne quel giorno voi direte:\nlodate il Signore, invocate il suo Nome.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Fate conoscere ai popoli\ntutto quello che lui ha compiuto,\ne ricordino per sempre,\nricordino sempre che il suo Nome è grande.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Cantate a chi ha fatto grandezze\ne sia fatto sapere nel mondo;\ngrida forte la tua gioia, abitante di Sion,\nperché grande con te è il Signore.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Chiamati per nome",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL chiamati per nome -pl. trasp..pdf",
+        "stored_name": "6896cb788d1948a2b9a5a6aff5739c44.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Veniamo da te\nChiamati per nome\nChe festa, Signore, tu cammini con noi\nCi parli di te\nPer noi spezzi il pane\nTi riconosciamo e il cuore arde, sei tu\nE noi tuo popolo\nSiamo qui",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Siamo come terra ed argilla\nE la tua parola ci plasmerà\nBrace pronta per la scintilla\nE il tuo spirito soffierà\nC'infiammerà",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Siamo come semi nel solco\nCome vigna che il suo frutto darà\nGrano del Signore risorto\nLa tua messe che fiorirà d'eternità\n",
+        "position": 2
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "E noi tuo popolo\nSiamo qui\nSiamo qui",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Chi ci separerà",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Chi-ci-separera.pdf",
+        "stored_name": "584d246c23ee485bb2d7dfdd073ae4e4.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Chi ci separerà\nDal suo amore?\nLa tribolazione\nForse la spada?\nNé morte o vita\nCi separerà\nDall'amore in Cristo\nSignore",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Chi ci separerà\nDalla sua pace?\nLa persecuzione\nForse il dolore\nNessun potere\nCi separerà\nDa colui che è morto\nPer noi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Chi ci separerà\nDalla sua gioia?\nChi potrà strapparci\nIl suo perdono?\nNessuno al mondo\nCi allontanerà\nDalla vita in Cristo\nSignore",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Come Maria",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL come maria -pl. blu.pdf",
+        "stored_name": "28f5dd5ec01b4b93b1d4035702d44902.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Vogliamo vivere, Signore,\noffrendo a Te la nostra vita,\ncon questo pane e questo vino\naccetta quello che noi siamo.\nVogliamo vivere, Signore,\nabbandonati alla Tua voce,\nstaccati dalle cose vane,\nfissati nella vita vera.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Vogliamo vivere come Maria,\nl'irraggiungibile,\nla madre amata\nche vince il mondo con l'Amore\ne offrire sempre la tua vita\nche viene dal Cielo.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Accetta dalle nostre mani\ncome un'offerta a Te gradita\ni desideri di ogni cuore,\nle ansie della nostra vita.\nVogliamo vivere, Signore,\naccesi dalle Tue parole\nper riportare in ogni uomo\nla fiamma viva del Tuo amore.",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Vogliamo vivere come Maria,\nl'irraggiungibile,\nla madre amata\nche vince il mondo con l'Amore\ne offrire sempre la tua vita\nche viene dal Cielo.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Come tu mi vuoi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL come tu mi vuoi -pl. trasp..pdf",
+        "stored_name": "b59b83a9957647f18586f1b20d964f4d.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Eccomi Signor, vengo a te mio Re\nChe si compia in me la tua volontà\nEccomi Signor vengo a te mio Dio\nPlasma il cuore mio e di te vivrò\nSe tu lo vuoi Signore manda me e il tuo nome annuncerò",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Come tu mi vuoi, io sarò\nDove tu mi vuoi, io andrò\nQuesta vita io voglio donarla a te\nPer dar gloria al tuo nome mio Re\nCome tu mi vuoi, io sarò\nDove tu mi vuoi, io andrò\nSe mi guida il tuo amore paura non ho\nPer sempre io sarò, come tu mi vuoi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Eccomi Signor, vengo a te mio Re\nChe si compia in me la tua volontà\nEccomi Signor, vengo a te mio Dio\nPlasma il cuore mio e di te vivrò\nTra le tue mani mai più vacillerò\nE strumento tuo sarò",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Come tu mi vuoi, io sarò\nDove tu mi vuoi, io andrò\nQuesta vita io voglio donarla a te\nPer dar gloria al tuo nome mio Re\nCome tu mi vuoi, io sarò\nDove tu mi vuoi, io andrò\nSe mi guida il tuo amore paura non ho\nPer sempre io sarò, come tu mi vuoi",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Davanti a questo amore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL davanti a questo amore -pl. trasp..pdf",
+        "stored_name": "c3f323263cb14015b13d6fba92a852dd.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Hai disteso le tue braccia anche per me, Gesù\nDal tuo cuore, come fonte, hai versato pace in me\nCerco ancora il mio peccato, ma non c'è\nTu da sempre vinci il mondo dal tuo trono di dolore\nDio, mia grazia, mia speranza\nRicco e grande Redentore\nTu, Re umile e potente, risorto per amore\nRisorgi per la vita\nVero agnello senza macchia\nMite e forte Salvatore sei\nTu, Re povero e glorioso, risorgi con potenza\nDavanti a questo amore, la morte fuggirà",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Hai disteso le tue braccia anche per me, Gesù\nDal tuo cuore, come fonte, hai versato pace in me\nCerco ancora il mio peccato, ma non c'è\nTu da sempre vinci il mondo dal tuo trono di dolore\nDio, mia grazia, mia speranza\nRicco e grande Redentore\nTu, Re umile e potente, risorto per amore\nRisorgi per la vita\nVero agnello senza macchia\nMite e forte Salvatore sei\nTu, Re povero e glorioso, risorgi con potenza\nDavanti a questo amore, la morte fuggirà",
+        "position": 1
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Dell'aurora tu sorgi più bella",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Dellaurora.pdf",
+        "stored_name": "2211f9c75df647a29c39363d3a375507.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Dell'aurora tu sorgi più bella,\ncoi tuoi raggi fai lieta la terra,\ne fra gli astri che il cielo rinserra\nnon v'è stella più bella di te",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Bella tu sei qual sole,\nbianca più della luna,\ne le stelle più belle,\nnon son belle al par di te. (2 volte)",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Gli occhi tuoi son più belli del mare,\nla tua fronte ha il candore del giglio,\nle tue gote baciate dal Figlio\nson due rose e le labbra son fior.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "T'incoronano dodici stelle,\nai tuoi piedi hai l'ali del vento\ne la luna si curva d'argento:\nil tuo manto ha il colore del ciel.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Disccendi o Re del cielo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Discendi-o-re-del-cielo.pdf",
+        "stored_name": "76783626f6ca4f56b324ac880cb94e52.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Discendi o Re del cielo,\nSignore non tardare più!\nSei tu la nostra vita,\nSignore vieni tra noi!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Cantiamo a te, Marànatha! \n    La nostra angoscia svanirà\n    e gioia piena ci donerài!\n    Rinnova i nostri cuori\n    di quell'amore che ci plasmò\n    e guida i passi incerti.\n    Signore vieni tra noi!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Cantiamo a te, Marànatha! \n    Tu, Gloria eterna e Maestà,\n    hai preso un corpo simile a noi!\n    Rinnova la tua Chiesa\n    perché risplenda questa umiltà, \n    e venga a noi il tuo regno.\n    Signore vieni tra noi!",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "E sono solo un uomo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL e sono solo un uomo -giallo.pdf",
+        "stored_name": "2ea1c914c79a4425abfdbd970baae0bd.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Io lo so, Signore, che vengo da lontano\nPrima del pensiero e poi nella tua mano\nIo mi rendo conto che tu sei la mia vita\nE non mi sembra vero di pregarti così\n\"Padre d'ogni uomo\" e non t'ho visto mai\n\"Spirito di vita\" e nacqui da una donna\n\"Figlio mio fratello\" e sono solo un uomo\nEppure io capisco che tu sei verità",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "E imparerò a guardare tutto il mondo\nCon gli occhi trasparenti di un bambino\nE insegnerò a chiamarti \"Padre nostro\"\nAd ogni figlio che diventa uomo (2 volte)",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Io lo so, Signore, che tu mi sei vicino\nLuce alla mia mente, guida al mio cammino\nMano che sorregge, sguardo che perdona\nE non mi sembra vero che tu esista così\nDove nasce amore Tu sei la sorgente\nDove c'è una croce Tu sei la speranza\nDove il tempo ha fine Tu sei vita eterna\nE so che posso sempre contare su di Te",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "E accoglierò la vita come un dono\nE avrò il coraggio di morire anch'io\nE incontro a te verrò col mio fratello\nChe non si sente amato da nessuno (2 volte)",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Ecco quel che abbiamo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL ecco quel che abbiamo -giallo.pdf",
+        "stored_name": "1ea69baeddd54171b559b4ee25971d8d.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ecco quel che abbiamo,\nnulla ci appartiene, ormai.\nEcco i frutti della terra\nche tu moltiplicherai.\nEcco queste mani,\npuoi usarle, se lo vuoi,\nper dividere nel mondo\nil pane che tu hai dato a noi.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Solo una goccia hai messo fra le mani mie,\nsolo una goccia che tu ora chiedi a me,\nuna goccia che, in mano a te,\nuna pioggia diventerà\ne la terra feconderà.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Le nostre gocce, pioggia fra le mani tue,\nsaranno linfa di una nuova civiltà\ne la terra preparerà\nla festa del pane che\nogni uomo condividerà.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Sulle strade, il vento\nda lontano porterà\nil profumo del frumento,\nche tutti avvolgerà.\nE sarà l’amore\nche il raccolto spartirà\ne il miracolo del pane in terra\nsi ripeterà.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Eccomi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL eccomi -pl. blu.pdf",
+        "stored_name": "9aaf620571b34dc2ab5244b895a25f01.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Eccomi, eccomi, Signore io vengo\nEccomi, eccomi, si compia in me la tua volontà",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Nel mio Signore ho sperato\nE su di me s'è chinato\nHa dato ascolto al mio grido\nM'ha liberato dalla morte",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "I miei piedi ha reso saldi\nSicuri ha reso i miei passi\nHa messo sulla mia bocca\nUn nuovo canto di lod",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Il sacrificio non gradisci\nMa mi hai aperto l'orecchio\nNon hai voluto olocausti\nAllora ho detto, io vengo",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Frutto della nostra terra",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL frutto della nostra terra -pl. rosa.pdf",
+        "stored_name": "313419c6eb024e87b2dae6d9e566978c.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Frutto della nostra terra\nDel lavoro di ogni uomo\nPane della nostra vita\nCibo della quotidianità\nTu che lo prendevi un giorno\nLo spezzavi per i tuoi\nOggi vieni in questo pane\nCibo vero dell'umanità",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "E sarò pane, e sarò vino\nNella mia vita, nelle tue mani\nTi accoglierò dentro di me\nFarò di me un'offerta viva\nUn sacrificio gradito a te",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Frutto della nostra terra\nDel lavoro di ogni uomo\nVino delle nostre vigne\nSulla mensa dei fratelli tuoi\nTu che lo prendevi un giorno\nLo bevevi con i tuoi\nOggi vieni in questo vino\nE ti doni per la vita mia",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "E sarò pane, e sarò vino\nNella mia vita, nelle tue mani\nTi accoglierò dentro di me\nFarò di me un'offerta viva\nUn sacrificio gradito a te\nUn sacrificio gradito a te\n",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Giorno di festa",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL giorno di festa -giallo.pdf",
+        "stored_name": "fc64771d072a41afb7d50d25d11e0ec7.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "E' giorno di festa torniamo all'amore\nè giorno di gioia è Dio fra noi.\nNella tua casa ogni attimo è pace\nincotrare te.\nE' dono è vita per me.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Come un fiume torna al mare\nCome un fiore guarda il cielo\nI nostri occhi le nostre mani\ns'alzano a te ritrovano te\nche sei Amore.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Riconoscerti presente\nTu parola Tu in quel pane\nArdente fuoco brucia nei cuori\nche cercano te ritrovano te\nche sei Amore.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Gli angeli delle campagne",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL gli angeli nelle campagne -racc. rosso.pdf",
+        "stored_name": "571e28daddc04f46bb2bc94203f521ee.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Gli angeli delle campagne\ncantano l’inno “Gloria in ciel”\ne l’eco alle montagne\nripete il canto dei fedel.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Gloria in excelsis deo (2 volte)\n",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "O pastori che cantate\ndite il perché di tanto onor\nqual Signore, qual Profeta\nmerita questo gran splendor?\n",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Oggi è nato in una stalla\nnella notturna oscurità\nBrilla nel cielo la sua Stella\npace e amore porterà",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Gloria a te, Cristo Gesù",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL gloria a te cristo gesù -racc. rosso.pdf",
+        "stored_name": "291b4251350c4318b16d7ff1a66a0cad.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Gloria a te, Cristo Gesù,\noggi e sempre tu regnerai!\nGloria a te! Presto verrai:\nsei speranza solo tu!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Cristo Signore,\noffri perdono, chiedi giustizia:\nl'anno di grazia apre le porte.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Cuore di Dio,\ncon il tuo sangue lavi ogni colpa:\ntorna a sperare l'uomo che muore.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Vita del mondo,\numile servo fino alla morte,\ndoni alla storia nuovo futuro.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Verbo del Padre,\nFiglio dell'uomo, nato a Betlemme,\nti riconoscono magi e pastori.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Pietra angolare,\nseme nascosto, stella nel buio:\nin nessun altro il mondo si salva.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 5
+      },
+      {
+        "part_label": "STROFA 6",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Grande pastore,\nguidi il tuo gregge alle sorgenti\ne lo ristori con l'acqua viva.\nSolo in te pace e unità! Amen! Alleluia",
+        "position": 6
+      },
+      {
+        "part_label": "STROFA 7",
+        "part_type": "strofa",
+        "content": "Sia lode a te! La benedetta,\nVergine Madre prega con noi:\ntu l'esaudisci, tu la coroni.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 7
+      },
+      {
+        "part_label": "STROFA 8",
+        "part_type": "strofa",
+        "content": "Sia lode a te! Tutta la Chiesa,\ncelebra il Padre con la tua voce\ne nello Spirito canta di gioia.\nSolo in te pace e unità! Amen! Alleluia!",
+        "position": 8
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Il canto degli umili",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL il canto degli umili -giallo.pdf",
+        "stored_name": "695a958770dc44059d56a7875c9da3f8.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "L'arco dei forti s'è spezzato,\ngli umili si vestono della tua forza.\nGrande è il nostro Dio!",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Non potrò tacere mio Signore,\ni benefici del tuo amore.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Dio solleva il misero dal fango,\nlibera il povero dall'ingiustizia.\nGrande è il nostro Dio!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Dio tiene i cardini del mondo,\nveglia sui giusti, guida i loro passi.\nGrande è il nostro Dio!",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Il canto dell'amore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL il canto dell'amore -pl. trasp..pdf",
+        "stored_name": "9ca029c8f32042d29551224ab351facf.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Se dovrai attraversare il deserto\nNon temere io sarò con te\nSe dovrai camminare nel fuoco\nLa sua fiamma non ti brucerà\nSeguirai la mia luce nella notte\nSentirai la mia forza nel cammino\nIo sono il tuo Dio, il Signore\nSono io che ti ho fatto e plasmato\nTi ho chiamato per nome\nIo da sempre ti ho conosciuto\nE ti ho dato il mio amore\nPerché tu sei prezioso ai miei occhi\nVali più del più grande dei tesori\nIo sarò con te dovunque andrai",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Non pensare alle cose di ieri\nCose nuove fioriscono già\nAprirò nel deserto sentieri\nDarò acqua nell'aridità\nPerché tu sei prezioso ai miei occhi\nVali più del più grande dei tesori\nIo sarò con te dovunque andrai\nDovunque andrai\nPerché tu sei prezioso ai miei occhi\nVali più del più grande dei tesori\nIo sarò con te dovunque andrai",
+        "position": 1
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "Io ti sarò accanto sarò con te\nPer tutto il tuo viaggio sarò con te\nIo ti sarò accanto sarò con te\nPer tutto il tuo viaggio sarò con te",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Il tuo amore per me",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL il tuo amore per me -pl. trasp..pdf",
+        "stored_name": "c581d910e40e49dc8d0439b204bd320e.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Il tuo amore per me è grande più del cielo\nL'Emmanuele sei tu\nEterno re Gesù\nConforto e gioia mi dai\nE pace in fondo al cuore\nMisericordia e amor glorioso redento",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Dalle tenebre signore mi hai salvato\nE per mano come un figlio mi hai guidato\nNon ti conoscevo e ancora già mi amavi\nSul sentiero della vita mi hai portato",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Giunga a te la mia preghiera e la mia lode\nPer il dono di salvezza o mio signore\nLa tua luce possa splendere nel mondo\nE guarir le piaghe dell'umanità",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Immacolata Vergine Bella",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Immacolata vergine bella.pdf",
+        "stored_name": "bb3e11de9c1d470e9094b2c0dda1a7ca.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Immacolata, Vergine bella,\ndi nostra vita Tu sei la stella.\nFra le tempeste deh! guida il cuore,\ndi chi t'invoca Madre d'Amore.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Siam peccatori, ma figli tuoi:\nImmacolata prega per noi.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "La tua preghiera onnipotente,\no dolce mamma, tutta clemente;\na Gesù buono deh! tu ci guida,\naccogli il cuore che in te confida.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Tu che nel cielo siedi Regina\na noi pietosa lo sguardo inchina:\npel divin Figlio che stringi al petto\nrendici degni del tuo affetto.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Inno alla carità",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL inno alla carità -pl. trasp..pdf",
+        "stored_name": "66d7e8c35646496a98a416a877d042b4.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Se anche io parlassi tutte le lingue\ne conoscessi i misteri, la scienza.\nSe avessi il dono della profezia,\nma non avessi la carità,\nnon sarei nulla, nulla.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "La carità è paziente,\nla carità è benigna\ne si compiace della verità.\nTutto essa tollera,\ntutto crede e spera,\nnon finirà la carità.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Se avessi fede da spostar le montagne,\ne offrissi ai poveri tutti i miei beni.\nSe avessi il corpo per essere arso,\nma non avessi la carità,\nnon sarei nulla, nulla.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Jesus Christ you are my life",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL jesus christ -giallo.pdf",
+        "stored_name": "91e8920f011240578375152f2081fc5b.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Jesus Christ, you are my life\nHalleluja, Halleluja\nJesus Christ, you are my life\nYou are my life, Halleluja\nJesus Christ, you are my life\nHalleluja, Halleluja\nJesus Christ, you are my life\nYou are my life, Halleluja",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Tu sei via, sei verità\nTu sei la nostra vita\nCamminando insieme a te\nVivremo in te per sempre",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Ci accogli nell'unità\nRiuniti nell'amore\nNella gioia dinanzi a te\nCantando la tua gloria",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Nella gioia camminerem\nPortando il tuo Vangelo\nTestimoni di carità\nFigli di Dio nel mondo",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "title": "La forza del tuo amore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL la forza del tuo amore -pl. trasp..pdf",
+        "stored_name": "dbbb119831734d829510bc69e6205c24.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "O Signore, guariscimi\nCon la forza del tuo amore\nIl mio cuore io offro a te\nRisanalo e rivivrò",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Mio Signore io credo in te\nStendi la tua mano\nI miei occhi riaprirai\nE il tuo volto io vedrò\nAi tuoi piedi ripongo, o Dio\nTutta la mia vita\nOggi voglio rinascere\nDalla fonte del tuo amore",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Mio Signore io spero in te\nVolgi a me il tuo sguardo\nNella luce del volto tuo\nIo per sempre splenderò\nSolo se io camminerò\nNella tua parola\nNiente mai più mi colpirà\nAl riparo tuo vivrò",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "title": "La mia anima canta",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL la mia anima canta -giallo.pdf",
+        "stored_name": "c3a84e6f81f54ee78b2bd5cf84d188f2.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "La mia anima canta\nLa grandezza del Signore\nIl mio spirito esulta\nNel mio salvatore\nNella mia povertà\nL’Infinito mi ha guardata\nIn eterno ogni creatura\nMi chiamerà beata",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "La mia gioia è nel Signore\nChe ha compiuto grandi cose in me\nLa mia lode al Dio fedele\nChe ha soccorso il suo popolo\nE non ha dimenticato\nLe sue promesse d’amore",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Ha disperso i superbi\nNei pensieri inconfessabili\nHa deposto i potenti\nHa risollevato gli umili\nHa saziato gli affamati\nE aperto ai ricchi le mani",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Ha disperso i superbi\nNei pensieri inconfessabili\nHa deposto i potenti\nHa risollevato gli umili\nHa saziato gli affamati\nE aperto ai ricchi le mani",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "title": "La tua gloria illumina il cammino",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL la tua gloria illumina il cammino -giallo.pdf",
+        "stored_name": "20e30ae8198945caa51cfa4cb6b9bf84.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "La tua gloria illumina il cammino\nDi chi cerca te, Signore\nSei colonna di fuoco nella notte\nCi sostieni con la tua bontà",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Padre, Santo tu sei\nNel tuo amore ci hai creato\nHai guidato Israele nel deserto\nCon il pane del cielo lo hai nutrito\nCome ombra hai vegliato sui suoi passi (su suoi passi)\nDalla goccia lo hai dissetato",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Cristo misericordioso (Cristo misericordioso)\nPer amore offerto al mondo (offerto al mondo)\nSei venuto, buon samaritano\nE con noi ti sei fatto pellegrino (e con noi pellegrino)\nIl tuo Corpo e il tuo Sangue ci hai donato (ci hai donato)\nPer restare per sempre con noi",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Spirito Santo, Signore (Spirito Santo)\nSei datore della vita\nSei consolatore di ogni uomo\nCi riveli, Cristo Gesù\nTu proteggi e rinnovi la tua Chiesa\nE la guidi alla santità",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "title": "La vera vite",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL La-vera-vite.pdf",
+        "stored_name": "37268122e716445fa5f7580564810404.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Io son la vite, voi siete i tralci\nRestate in me, porterete frutto",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Come il Padre ha amato me\nCosì io ho amato voi\nRestate nel mio amore\nPerché la gioia sia piena",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Voi come tralci innestati in me\nVivete tutti nell'unità\nUnica in voi è la vita\nUnico in voi è l'amore",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Il tralcio buono che porterà\nFrutti d'amore vivendo in me\nIl Padre mio lo poterà\nPerché migliore sia il frutto",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Lo spirito di Cristo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL lo spirito di cristo -pl. blu.pdf",
+        "stored_name": "1539e191ce84468aaa8c3db1033078db.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Lo Spirito di Cristo\nfa fiorire il deserto,\ntorna la vita\nnoi diventiamo\ntestimoni di luce.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Non abbiamo ricevuto\nuno Spirito di schiavitù,\nma uno spirito d’amore,\nuno Spirito di pace,\nnel quale gridiamo:\nAbbà Padre! Abbà Padre!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Lo Spirito che\nCristo resuscitò,\ndarà vita ai nostri corpi,\ncorpi mortali\ne li renderà\nstrumenti di salvezza,\nstrumenti di salvezza.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Non siamo più divisi\ne chiusi in noi stessi,\nnon siamo più sterili\ne fuori dalla storia;\nlo Spirito invade\nil cuore e ci rende\nnuova creatura!\nNuova creatura!",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Sono venuto a portare\nil fuoco sulla terra\ne come desidero\nche divampi nel mondo\ne porti amore\ned entusiasmo\nin tutti i cuori!\nIn tutti i cuori.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Madonna nera",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Madonna Nera.pdf",
+        "stored_name": "22c8c1e398db41f2ab1d3ccbe79d2dcd.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "C'è una terra silenziosa dove ognuno vuol tornare,\nuna terra, un dolce volto con due segni di violenza.\nSguardo intenso e premuroso che ti chiede di affidare\nla tua vita e il tuo mondo in mano a Lei.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Madonna, Madonna Nera,\nè dolce esser tuo figlio!\nOh, lascia, Madonna Nera,\nch'io viva vicino a te.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Lei ti calma e rasserena, lei ti libera dal male,\nperché sempre ha un cuore grande per ciascuno dei suoi figli.\nLei t'illumina il cammino se le offri un po' d'amore\nse ogni giorno parlerai a lei cosi':",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Questo mondo in subbuglio cosa all'uomo potrà offrire?\nSolo il volto di una madre pace vera può donare.\nNel tuo sguardo noi cerchiamo quel sorriso del Signore\nche ridesta un po' di bene in fondo al cuor.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Manda il tuo spirito Signore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL manda il tuo spirito signore -pl. blu.pdf",
+        "stored_name": "3451d37ca78141b8b19a9727322ccf57.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Manda il Tuo Spirito Signore\na rinnovare la terra.\nManda il tuo Spirito Signore\nsu di noi.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Benedici il Signore, anima mia:\nSignore, mio Dio, quanto sei grande!\nTutto hai fatto con saggezza\ne amore per noi.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Manda il Tuo Spirito Creatore:\nrinnovi la faccia della terra.\nGrande, Signore, è il Tuo nome\ne le opere Tue.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Voglio cantare finché ho vita,\ncantare al mio Dio finché esisto;\nGli sia gradito il mio canto,\nla gioia che è in me.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Misericordias domini in aeternum cantabo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL misericordia domini in aeternum cantabo -pl. rosa.pdf",
+        "stored_name": "6c7bf4343b8d46cd8e6a046153760ca6.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Misericordias domini in aeternum cantabo\nMisericordias domini in aeternum cantabo",
+        "position": 0
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Noi apriamo il nostro cuore a te",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL noi apriamo il nostro cuore a te -racc. rosso.pdf",
+        "stored_name": "18c5744558f247ff982f4a92a8fb46ce.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "L’uomo che cerca la pace\nsegure con fede una stella\nche porta a te, Cristo Gesù,\nvenuto tra noi in umiltà.\nL’uomo che cerca l’amore\nascolta la voce del cuore,\nche parla di Te, Cristo Gesù,\nvenuto per darci la vita.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Noi apriamo il nostro cuore a te,\nGesù, e trasformerai la nostra vita.\nTu che sei venuto a vivere con noi\nchiami tutti a vivere con te. (2 volte)",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Noi ti portiamo il pane,\nsegno del nostro lavoro:\nnelle tue mani diventerà\ncibo di vita eterna per noi.\nNoi ti portiamo il vino,\nsegno di gioia e di festa:\nnel tuo sacrificio diventerà\nsalvezza per l’umanità.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Pace sia pace a voi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL pace sia pace a voi -pl. blu.pdf",
+        "stored_name": "a75d679952ad47e3ac0642da9b06e4b7.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "“Pace sia, pace a voi”: \nla tua pace sarà \nsulla terra com’è nei cieli. \n“Pace sia, pace a voi”: \nla tua pace sarà \ngioia nei nostri occhi, nei cuori. \n“Pace sia, pace a voi”: \nla tua pace sarà \nluce limpida nei pensieri. \n“Pace sia, pace a voi”: \nla tua pace sarà \nuna casa per tutti. ",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "“Pace a voi”: \nsia il tuo dono visibile. \n“Pace a voi”: \nla tua eredità. \n“Pace a voi”: \ncome un canto all’unisono \nche sale dalle nostre città. ",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "“Pace a voi”: \nsia un’impronta nei secoli. \n“Pace a voi”: \nsegno d’unità. \n“Pace a voi”: \nsia l’abbraccio tra i popoli, \nla Tua promessa all’umanità. ",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "title": "Pane di vita nuova",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Marco-Frisina-Pane-di-vita-nuova-1-voce-e-organo.pdf",
+        "stored_name": "71df7e963abc4adda49defc9a664a9ca.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Pane di vita nuova\nVero cibo dato agli uomini\nNutrimento che sostiene il mondo\nDono splendido di grazia\nTu sei sublime frutto\nDi quell'albero di vita\nChe Adamo non potè toccare\nOra è in Cristo a noi donato",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Pane della vita\nSangue di salvezza\nVero corpo, vera bevanda\nCibo di grazia per il mondo",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Sei l'agnello immolato\nNel cui sangue è la salvezza\nMemoriale della vera Pasqua\nDella nuova alleanza\nManna che nel deserto\nNutri il popolo in cammino\nSei sostegno e forza nella prova\nPer la Chiesa in mezzo al mondo",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Vino che ci dà gioia\nChe riscalda il nostro cuore\nSei per noi il prezioso frutto\nDella vigna del Signore\nDalla vite ai tralci\nScorre la vitale linfa\nChe ci dona la vita divina\nScorre il sangue dell'amore",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Perchè tu sei con me",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL perchè tu sei con me -pl. trasp..pdf",
+        "stored_name": "41ca8363357b490e93d7af431e28e54e.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Solo tu sei il mio pastore\nNiente mai mi mancherà\nSolo tu sei il mio pastore, o Signore",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Mi conduci dietro te sulle verdi alture\nAi ruscelli tranquilli lassù\nDov'è più limpida l'acqua per me\nDove mi fai riposare",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Anche fra le tenebre d'un abisso oscuro\nIo non temo alcun male perché\nTu mi sostieni, sei sempre con me\nRendi il sentiero sicuro",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Siedo alla tua tavola che mi hai preparato\nEd il calice è colmo per me\nDi quella linfa di felicità\nChe per amore hai versato",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Sempre mi accompagnano\nLungo estati e inverni\nLa tua grazia, la tua fedeltà\nNella tua casa io abiterò\nFino alla fine dei giorni",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "title": "Prodigio d'amore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL prodigio d'amore -pl. blu.pdf",
+        "stored_name": "5cfe5e2b49b14fc6b19555d2803c6104.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Spirito Santo\nChe hai generato in una vergine\nLa carne umile e santissima del Figlio di Dio\nTi ringraziamo perché\nDa allora ogni giorno visiti\nLa vita povera e ferita\nDi questa nostra umanità\nNoi ti lodiamo Signore\nTi esaltiamo Creatore\nFonte d'amore infinito\nVita che dona la vita\nQuesto miracolo incredibile\nQuesto prodigio indescrivibile\nSi compie ancora una volta\nOra qui per noi",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Spirito Santo\nChe hai reso vivo oltre ogni limite\nIl corpo fragile e santissimo del Figlio di Dio\nTi ringraziamo perché\nDa allora offri a tutti gli uomini\nLa vita vera e incorruttibile\nChe dura per l'eternità\nNoi ti lodiamo Signore\nTi esaltiamo Creatore\nFonte d'amore infinito\nVita che dona la vita\nQuesto miracolo incredibile\nQuesto prodigio indescrivibile\nSi compie ancora una volta\nOra qui per noi\nPer noi\nNoi ti lodiamo Signore\nTi esaltiamo Creatore\nFonte d'amore infinito\nVita che dona la vita\nQuesto miracolo incredibile\nQuesto prodigio indescrivibile\nSi compie ancora una volta\nOra qui per noi\nPer noi\nQuesto miracolo incredibile\nQuesto prodigio indescrivibile\nSi compie ancora una volta\nOra qui per noi",
+        "position": 1
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "title": "Re dei re",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL re dei re  -pl. rosa.pdf",
+        "stored_name": "0f71e3dcc7aa4888a9b811dffa31ee3d.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Hai sollevato il nostri volti dalla polvere\nLe nostre colpe hai portato su di Te\nSignore, Ti sei fatto uomo in tutto come noi per amore",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Figlio dell'Altissimo, povero tra i poveri\nVieni a dimorare tra noi\nDio dell'impossibile, re di tutti i secoli\nVieni nella Tua maestà\nRe dei re, i popoli Ti acclamano\nI cieli Ti proclamano re dei re\nLuce degli uomini, regna col Tuo amore tra noi, noi, noi, noi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Ci hai riscattati dalla stretta delle tenebre\nPerché potessimo glorificare Te\nHai riversato in noi la vita del Tuo Spirito per amore",
+        "position": 2
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "Tua è la gloria per sempre\nTua è la gloria per sempre\nGloria, gloria\nGloria, gloria",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "title": "Regina della famiglia",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL regina della famiglia -pl. blu.pdf",
+        "stored_name": "7e6c10886b5140eab19c297c2c3dbcca.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Regina della famiglia,\na te chiediamo le grazie del Signore,\nSostieni la nostra vita,\nla nostra casa sia tempio di unità",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Dal tuo cuore di madre amorosa\ntu ricolmi d'amore i tui figli.\nnoi ti preghiamo per ogni madre:\nche doni amore con gioia e bontà",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Dal tuo cuore di sposa fedele\na Giuseppe affidavi Gesù.\nNoi ti preghiamo per ogni padre:\nin lui risplenda la luce di Dio.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Del tuo Figlio discepola e madre,\nhai vissuto ogni giorno il tuo si.\nNoi ti preghiamo per ogni figlio:\ncon il tuo aiuto conosca Gesù",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "title": "Resta accanto a me",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL resta accanto a me -giallo.pdf",
+        "stored_name": "83ed2368ec8d465998ff16fe3ff5c746.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ora vado sulla mia strada\ncon l'amore tuo che mi guida\no Signore, ovunque io vada\nresta accanto a me\nIo ti prego, stammi vicino\nogni passo del mio cammino\nogni notte, ogni mattino\nresta accanto a me.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Il tuo sguardo puro sia luce per me\ne la tua parola sia voce per me.\nChe io trovi il senso del mio andare\nsolo in te,\nnel tuo fedele amare il mio perché.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Fa' che chi mi guarda non veda che te\nfa' che chi mi ascolta non senta che te\ne chi pensa a me, fa' che nel cuore\npensi a te e trovi quell'amore\nche hai dato a me.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "title": "Resta qui con noi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL resta qui con noi -pl. blu.pdf",
+        "stored_name": "938e26869d9346c0aece8f2fbf3700f5.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Le ombre si distendono\nScende ormai la sera\nE si allontanano\nDietro i monti I riflessi di un giorno che\nNon finirà\nDi un giorno che ora correrà Sempre\nPerché sappiamo\nChe una nuova vita\nDa qui è partita\nE mai più si fermerà",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Resta qui con noi\nIl sole scende già\nResta qui con noi\nSignore è sera ormai\nResta qui con noi\nIl sole scende già\nSe Tu sei fra noi\nLa notte non verrà",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Si allarga verso il mare\nIl tuo cerchio d'onda\nChe il vento spingerà\nFino a quando giungerà\nAi confini di ogni cuore\nAlle porte dell'amore vero\nCome una fiamma\nChe dove passa brucia\nCosì il tuo amore\nTutto il mondo invaderà",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Davanti a noi l'umanità\nLotta, soffre e spera\nCome una terra che\nNell'arsura chiede l'acqua\nDa un cielo senza nuvole\nMa che sempre le può dare vita\nCon Te saremo\nSorgente d'acqua pura\nCon Te fra noi\nIl deserto fiorirà",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "title": "Resto con te",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Resto-con-Te.pdf",
+        "stored_name": "e7e1dcb903964812b00042fd38295ab7.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Seme gettato nel mondo, Figlio donato alla terra,\nil tuo silenzio custodirò\nIn ciò che vive e che muore\nvedo il tuo volto d'amore:\nsei il mio Signore e sei il mio Dio.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Io lo so che Tu sfidi la mia morte io\nlo so che Tu abiti il mio buio\nnell'attesa del giorno che verrà\nResto con Te.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Nube di mandorlo in fiore dentro gli inverni del cuore\nè questo pane che Tu ci dai.\nVena di cielo profondo dentro le notti del mondo\nè questo vino che Tu ci dai.",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Tu sei Re di stellate immensità\ne sei Tu il future che verrà\nsei l'amore che muove ogni realtà\ne Tu sei qui\nResto con Te",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "title": "Rimanete in me",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL rimanete in me -pl. rosa.pdf",
+        "stored_name": "8da3a415ebf44befb086da9fe9012593.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Rimanete in me ed io in voi\nPerché senza di me non potete far nulla\nChi rimane in me ed io in lui\nMolto frutto farà\nRimanete in me ed io in voi\nPerché senza di me non potete far nulla\nChi rimane in me ed io in lui\nMolto frutto farà",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Io sono la vite, voi siete i tralci\nRimanete in me\nSe le mie parole resteranno in voi\nCiò che chiedete vi sarà dato",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Rimanete in me ed io in voi\nQuesto ho detto perché la mia gioia sia in voi\nChi rimane in me ed io in lui\nMolto frutto farà\nRimanete in me ed io in voi\nQuesto ho detto perché la mia gioia sia in voi\nChi rimane in me ed io in lui\nMolto frutto farà",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Risplenda la vostra luce",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Risplenda-la-vostra-luce.pdf",
+        "stored_name": "e1c6b1336b864110a9bf05e86fc31a1e.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "“Voi siete la luce del mondo, voi siete il sale della terra.”\nAndiamo, annunciamo la gioia del Regno,\nsole per l’umanità. ",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Risplenda la vostra luce davanti agli uomini,\nvedano sempre le vostre opere buone;\nrisplenda la vostra luce davanti agli uomini,\nrendano gloria al Padre vostro nei cieli ",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "“Beati i puri di cuore, beato chi ama il suo nome”\nAndiamo, annunciamo la certa Speranza,\nvita per l’eternità. Rit.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "“Amate il Padre dei cieli, amate i vostri fratelli”\nAndiamo, annunciamo l’amore di Dio,\ndono per l’umanità.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "title": "Roccia di fedeltà",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL roccia di fedeltà -pl. rosa.pdf",
+        "stored_name": "b5ee8d19fe44451ea1830cd5a938240b.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Hai ascoltato o Dio, il grido di chi soffre e spera.\nFonte di ogni bene, hai liberato il cuore.\nTu l'acqua viva sei, quando il deserto è intorno a noi.\nSempre noi loderemo il Tuo nome.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "GRANDE SEI TU SIGNOR. ROCCIA DI FEDELTÀ.\nTU SEI CON NOI NON CI ABBANDONI MAI.\nALL'OMBRA DEL TUO AMOR\nSU QUESTA TERRA CAMMINIAM.\nFORTI CON TE VERSO L'ETERNITÀ.\nROCCIA DI FEDELTÀ",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Hai riscattato o Dio. la vita di chi te in Te confida.\nDifesa da ogni male. Tu sciogli le catene.\nNella tempesta sei la mano che ci salverà.\nsempre noi loderemo il Tuo nome.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "title": "Santa Maria del cammino",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Santa_Maria_del_cammino.pdf",
+        "stored_name": "44d28260bbf146258bdd95fa1623bbe6.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Mentre trascorre la vita\nsolo tu non sei mai;\nSanta Maria del cammino\nsempre sarà con te.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Vieni, o Madre, in mezzo a noi, vieni Maria quaggiù.\nCammineremo insieme a te verso la libertà.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Quando qualcuno ti dice:\n\"Nulla mai cambierà\",\nlotta per un mondo nuovo,\nlotta per la verità!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Lungo la strada la gente\nchiusa in se stessa va;\noffri per primo la mano\na chi è vicino a te.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Quando ti senti ormai stanco\ne sembra inutile andar,\ntu vai tracciando un cammino:\nun altro ti seguirà.",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Tu sei la luce a chi crede\nnel Figlio tuo Gesù.\nTu sei speranza e certezza\nche Lui ci cambierà.",
+        "position": 5
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "title": "Se m'accogli",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL se m'accogli -pl. blu.pdf",
+        "stored_name": "986d36e9390f441d877149a5cf2e6042.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Tra le mani non ho niente\nspero che mi accoglierai\nchiedo solo di restare accanto a te.\nSono ricco solamente\ndell'amore che mi dai:\nè per quelli che\nnon l'hanno avuto mai.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Se m'accogli, mio Signore\naltro non ti chiederò\ne per sempre la tua strada\nla mia strada resterà\nnella gioia e nel dolore\nfino a quando tu vorrai\ncon la mano nella Tua\ncamminerò.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "\nIo ti prego con il cuore,\nso che tu mi ascolterai\nrendi forte la mia fede più che mai.\nTieni accesa la mia luce\nfino al giorno che tu sai,\ncon i miei fratelli\nincontro a te verrò.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "title": "Sei fuoco e vento",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL sei fuoco e vento -giallo.pdf",
+        "stored_name": "96fe2ecf10b34f7aa67c46744d83acac.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "In un mare calmo e immobile, con un cielo senza nuvole,\nnon si riesce a navigare, proseguire non si può.\nUna brezza lieve e debole, poi diventa un vento a raffiche,\nsoffia forte sulle barche e ci spinge via di qua.\nCome il vento da la forza per viaggiare in un oceano\ncosì Tu ci dai lo Spirito che ci guiderà da Te!",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Sei come vento che gonfia le vele,\nSei come fuoco che accende l'amore,\nSei come l'aria che si respira libera\nChiara luce che il cammino indica.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Nella notte impenetrabile, ogni cosa è irraggiungibile,\nnon puoi scegliere la strada se non vedi avanti a te.\nUna luce fioca e debole, sembra sorgere e poi crescere,\ncome fiamma che rigenera e che illumina la via.\nCome il fuoco scioglie il gelo e rischiara ogni sentiero\nCosì Tu riscaldi il cuore di chi il Verbo annuncerà!",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "title": "Servire è regnare",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL servire è regnare -giallo.pdf",
+        "stored_name": "757f871f18ce4b639315433a58b6a1f9.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Guardiamo a te che sei\nMaestro e Signore:\nChinato a terra stai,\nCi mostri che l’amore\nÈ cingersi il grembiule,\nSapersi inginocchiare,\nC’insegni che amare è servire.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Fa’ che impariamo, Signore, da Te,\nChe il più grande è chi più sa servire,\nChi s’abbassa e chi si sa piegare,\nPerché grande è soltanto l’amore.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "E ti vediamo poi,\nMaestro e Signore,\nChe lavi i piedi a noi\nChe siamo tue creature\nE cinto del grembiule,\nChe è il manto tuo regale,\nC’insegni che servire è regnare.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Servo per amore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL servo per amore -pl. blu.pdf",
+        "stored_name": "e1501bd273c54f9d827a64cfd99f64f0.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Una notte di sudore\nsulla barca in mezzo al mare\ne mentre il cielo si imbianca già,\ntu guardi le tue reti vuote.\nMa la voce che ti chiama\nun altro mare ti mostrerà\ne sulle rive di ogni cuore,\nle tue reti getterai.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Offri la vita tua come Maria\nai piedi della croce\ne sarai servo di ogni uomo,\nservo per amore,\nsacerdote dell'umanità.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Avanzavi nel silenzio\nfra le lacrime e speravi\nche il seme sparso davanti a Te\ncadesse sulla buona terra.\nOra il cuore tuo è in festa\nperché il grano biondeggia ormai,\nè maturato sotto il sole,\npuoi riporlo nei granai.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Sono qui a lodarti",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL sono qui a lodarti -pl. rosa.pdf",
+        "stored_name": "3705faa5a3af4748a1ee9ff33654d4ed.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Luce del mondo nel buio del cuore\nVieni ed illuminami\nTu mia sola speranza di vita\nResta per sempre con me",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Sono qui a lodarti, qui per adorarti\nQui per dirti che tu sei il mio Dio\nE solo tu sei Santo, sei meraviglioso\nDegno e glorioso sei per me",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Re della storia e Re della gloria\nSei sceso in terra fra noi\nCon umiltà il tuo trono hai lasciato\nPer dimostrarci il tuo amor",
+        "position": 2
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "Io mai saprò quanto ti costò\nLì sulla croce morir per me\nIo mai saprò quanto ti costò\nLì sulla croce morir per me\nIo mai saprò quanto ti costò\nLì sulla croce morir per me\nIo mai saprò quanto ti costò\nLì sulla croce morir per me",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "title": "Sorgente di salvezza",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL sorgente di salvezza -pl. rosa.pdf",
+        "stored_name": "162f9976395f48eea06bd304aeb6ccd4.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Tu sei per noi sorgente di salvezza\nA te veniamo, Signore nostra vita\nTu sei la fonte che sgorga nel deserto\nSei tu il pane di vita eterna",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Pane spezzato per un mondo nuovo\nA noi donato per l'eternità",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Pane di vita, Corpo risorto\nTu Dio fedele per l'umanità",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Luce tu sei che brilla nella notte\nSei tu la via che conduce al Regno",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Forza più forte della nostra morte\nSei tu Signore la risurrezione",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Resta con noi, tu sei gioia vera\nNoi canteremo questo tuo mistero",
+        "position": 5
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Sotto la tua protezione",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL sotto la tua protezione -giallo.pdf",
+        "stored_name": "345177f56bb74a01a77ad290260effe0.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Sotto la tua protezione cerchiamo rifugio,\nSanta Madre di Dio:\nnon disprezzare le suppliche\ndi noi che siamo nella prova,\nma liberaci da ogni pericolo,\no Vergine gloriosa e benedetta.",
+        "position": 0
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "title": "Su ali d'aquila",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL su ali d'acquila -pl. rosa.pdf",
+        "stored_name": "658c5fb560bb46ea8e16bb06bc262173.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Tu che abiti al riparo del Signore\nE che dimori alla sua ombra\nE al Signore mio Rifugio\nMia roccia in cui confido",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ti rialzerà, ti solleverà\nSu ali d'aquila ti reggerà\nSulla brezza dell'alba ti farà brillar\nCome il sole, così nelle sue mani vivrai",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Dal laccio del cacciatore ti libererà\nE dalla carestia che distrugge\nPoi ti coprirà con le sue ali\nE rifugio troverai",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Non devi temere i terrori della notte\nNé freccia che vola di giorno\nMille cadranno al tuo fianco\nMa nulla ti colpirà",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "title": "Ti ringrazio mio Signore",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "tiringraziomiosignore.pdf",
+        "stored_name": "2fad7c38617b4bd2b01606c60b3fac09.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Amatevi l'un l'altro come lui ha amato voi\nE siate per sempre suoi amici\nE quello che farete al più piccolo tra voi\nCredete, l'avete fatto a lui",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ti ringrazio, mio signore, non ho più paura, perché\nCon la mia mano nella mano degli amici miei\nCammino tra la gente della mia città\nE non mi sento più solo\nNon sento la stanchezza e guardo dritto avanti a me\nPerché sulla mia strada ci sei tu",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Se amate veramente perdonatevi tra voi,\nnel cuore di ognuno ci sia pace;\nil Padre che è nei cieli vede tutti i figli Suoi \ncon gioia a voi perdonerà.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Sarete suoi amici se vi amate tra di voi \ne questo è tutto il Suo Vangelo;\nl'amore non ha prezzo, non misura ciò che dà,\nl'amore confini non ne ha",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "title": "Ti preghiam con viva fede",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Ti-preghiamo-con-viva-fede-Miolo.pdf",
+        "stored_name": "93e011d8e2964cd4ada497d0167e86a0.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Ti preghiam con viva fede,\nassetati siam di Te.\nNella gioia di chi crede vieni\namato re dei re",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "O Signore, Redentore, vieni,\nvieni non tardar. O Bambino,\nRe divino, dona pace\nad ogni cuor.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "O Maria, dolce aurora,\nTu che annunzi il Salvator,\nrendi il cuore Sua dimora.\nCresca l'uomo nell'amor.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "T'invochiamo, Sol d'Oriente,\ntrepidanti d'ansietà.\nVieni, o luce della mente,\ntutto il mondo attende già.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "title": "Tu scendi dalle stelle",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL tu scendi dalle stelle -racc. rosso.pdf",
+        "stored_name": "fbe32c705db54328944f2ddfad75d5f6.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Tu scendi dalle stelle\nO Re del Cielo\nE vieni in una grotta\nAl freddo al gelo\nE vieni in una grotta\nAl freddo al gelo ",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "O Bambino mio Divino\nIo ti vedo qui a tremar\nO Dio Beato\nAhi, quanto ti costò\nL'avermi amato!\nAhi, quanto ti costò\nL'avermi amato!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "A te, che sei del mondo\nIl Creatore\nMancano panni e fuoco\nO mio Signore!\nMancano panni e fuoco\nO mio Signore!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Caro eletto Pargoletto\nQuanto questa povertà\nPiù mi innamora!\nGiacché ti fece amor\nPovero ancora!\nGiacché ti fece amor\nPovero ancora!",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "O Bambino mio Divino\nIo ti vedo qui a tremar\nO Dio Beato\nAhi, quanto ti costò\nL'avermi amato!\nAhi, quanto ti costò\nL'avermi amato!",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "title": "Io vedo la tua luce",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL tu sei prima di ogni cosa.pdf",
+        "stored_name": "c84b92e253eb46299288912245509916.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Tu sei prima di ogni cosa, prima di ogni tempo, di ogni mio pensiero, prima della vita.\nUna voce udimmo che gridava nel deserto:preparate la venuta del Signore.\n\nTu sei la parola eterna della quale vivo che mi pronunciò soltanto per amore.\nE ti abbiamo udito predicare sulle strade della nostra incomprensione senza fine.\n",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Io ora so chi sei, io sento la tua voce,\nio vedo la tua luce, io so che tu sei qui. E sulla tua parola, io credo nell’amore, io vivo nella pace, io so che tornerai.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Tu sei l’apparire dell’immensa tenerezza di un amore che nessuno ha visto mai.\nCi fu dato il lieto annuncio della tua venuta: noi abbiamo visto un uomo come noi.\n\nTu sei verità che non tramonta, sei la vita che non muore, sei la via di un mondo nuovo. \nE ti abbiamo visto stabilire la tua tenda fra la nostra indifferenza di ogni giorno. ",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "title": "Vi annuncio la gioia",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL vi annuncio la gioia -racc. rosso.pdf",
+        "stored_name": "e043edf7c6be4711a18db40da85f18c3.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Gloria a Dio nell’alto dei cieli e pace in terra agli uomini;\noggi nasce per noi il Signore, il Messia, il “Dio con noi”.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Vi annuncio la gioia più grande:\nGesù Cristo oggi è nato per voi.\nUna umile grotta a Betlemme\nè la casa del Rè dei rè.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Su coraggio, seguite la stella,\nalla grotta vi guiderà\ne potrete adorare il bambino,\nl’Unigenito Figlio di Dio.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Alla soglia son giunti i Rè Magi,\ni sapienti venuti dall’Est;\nscrigni d’oro, di mirra e d’incenso\nsono i doni al Rè dei rè.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "title": "Vieni speranza degli umili",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL Vieni speranza degli umili.pdf.pdf",
+        "stored_name": "4a8498e5274146fe8ad98d6da08819db.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Vieni, speranza degli umili,\nvieni salvezza dei poveri.\nVieni, vieni, non tardare più!",
+        "position": 0
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "title": "Vivere la vita",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "OL vivere la vita -giallo.pdf",
+        "stored_name": "1ff3da0022d5415683cee9c9a9c6c70a.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Vivere la vita,  \ncon le gioie e coi dolori di ogni giorno, \nè quello che Dio vuole da te. \nVivere la vita \ne inabissarti nell’amore è il tuo destino, \nè quello che Dio vuole da te. \nFare insieme agli altri la tua strada verso Lui, \ncorrere con i fratelli tuoi… \nScoprirai allora il cielo dentro di te, \nuna scia di luce lascerai. ",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Vivere la vita \nè l’avventura più stupenda dell’amore, \nè quello che Dio vuole da te. \nVivere la vita \ne generare ogni momento il Paradiso, \nè quello che Dio vuole da te. \nVivere perchè ritorni al mondo l’unità, \nperchè Dio sta nei fratelli tuoi… \nScoprirai allora il cielo dentro di te, \nuna scia di luce lascerai. ",
+        "position": 1
+      },
+      {
+        "part_label": "FINALE",
+        "part_type": "strofa",
+        "content": "Vivere perchè ritorni al mondo l’unità, \nperchè Dio sta nei fratelli tuoi… \nScoprirai allora il cielo dentro di te, \nuna scia di luce lascerai, \nuna scia di luce lascerai.",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "title": "Pane vivo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Pane vivo.pdf",
+        "stored_name": "bd714e9e888e4b67bdfb5d7c5d8a23c6.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Pane vivo, spezzato per noi, a te gloria, Gesù!\nPane nuovo, vivente per noi, tu ci salvi da morte!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Ti sei donato a tutti, corpo crocifisso;\nhai dato la tua vita, pace per il mondo.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Hai condiviso il pane che rinnova l'uomo;\na quelli che hanno fame tu prometti il Regno.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Tu sei fermento vivo per la vita eterna.\nTu semini il Vangelo nelle nostre mani.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Venuta la tua ora di passare al Padre,\ntu apri le tue braccia per morire in croce.",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Per chi ha vera sete cambi l’acqua in vino.\nPer chi si è fatto schiavo spezzi le catene.",
+        "position": 5
+      },
+      {
+        "part_label": "STROFA 6",
+        "part_type": "strofa",
+        "content": "A chi non ha più nulla offri il vero amore:\nil cuore può cambiare se rimani in noi.",
+        "position": 6
+      },
+      {
+        "part_label": "STROFA 7",
+        "part_type": "strofa",
+        "content": "In te riconciliati cielo e terra cantano!\nMistero della fede: Cristo, ti annunciamo!",
+        "position": 7
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "title": "Pane del cielo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "pane-del-cielo-spartito.pdf",
+        "stored_name": "572cc9fdd1a8477abf237a43dba8a8ce.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Pane del cielo\nSei tu, Gesù\nVia d'amore\nTu ci fai come te",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "No, non è rimasta fredda la terra\nTu sei rimasto con noi\nPer nutrirci di te\nPane di vita\nEd infiammare col tuo amore\nTutta l'umanità",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Sì, il cielo è qui su questa terra\nTu sei rimasto con noi\nMa ci porti con te\nNella tua casa\nDove vivremo insieme a te\nTutta l'eternità",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "No, la morte non può farci paura\nTu sei rimasto con noi\nE chi vive in te\nVive per sempre\nSei Dio per noi, sei Dio con noi\nDio in mezzo a noi",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "title": "Popoli tutti acclamate",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "popoli_tutti.pdf",
+        "stored_name": "3a511b8c4ad54570b5a111e48ba74136.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Mio Dio, Signore, nulla è pari a te.\nOra e per sempre voglio lodare\nil tuo grande amore per noi.\nMia roccia tu sei, pace e conforto mi dai.\nCon tutto il cuore e le mie forze\nsempre io ti adorerò.\n",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Popoli tutti acclamate al Signore,\ngloria e potenza cantiamo al Re,\nmari e monti si prostrino a Te,\nal tuo nome, o Signore.\nCanto di gioia per quello che fai,\nper sempre Signore con Te resterò,\nnon c’è promessa non c’è fedeltà che in Te.",
+        "position": 1
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Se qualcuno ha dei beni",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "sequalcunihadeibeni.pdf",
+        "stored_name": "1b1f8eed6ce14465bb678de4f16ea877.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Se qualcuno ha dei beni in questo mondo\ne chiudesse il cuore agli altri nel dolor,\ncome potrebbe la carità di Dio\nrimanere in lui?",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Insegnaci, Signore\na mettere la nostra vita\na servizio di tutto il mondo.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Il pane e il vino\nche noi presentiamo\nsiano il segno dell'unione tra noi.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "La nostra Messa\nsia l'incontro con Cristo,\nla comunione con quelli che soffrono.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Signore santifica\nquesti umili doni,\ne concedi la pienezza della tua grazia.",
+        "position": 4
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "title": "Laudate Dominum",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Laudate-Dominum.pdf",
+        "stored_name": "60b6dc7909844d7184bd8fe70622e652.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Laudate Dominum\nlaudate Dominum\nomnes gentes Alleluia (2 volte)",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Date lode al Signor nel suo tempio santo\ncantate a lui che ha compiuto prodigi\nper l'immensa sua grandezza date lode a Dio\nora e sempre risuoni Alleluia",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Date gloria a Dio o voi genti\ncol salterio e con la cetra Alleluia\nil suo amore per noi non si può misurar \nè per sempre la sua fedeltà Alleluia",
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "title": "Christus vincit",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "ChristusVincit_SGH310_alt.pdf",
+        "stored_name": "04c7da2838aa4892828fbb610bc08021.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Christus vincit,\nChristus regnat,\nChristus imperat.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Laudate Dominum, omnes gentes\nlaudate eum, omnes populi.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Quoniam confirmata est super nos misericordia ejus,\net veritas Domini manet in aeternum.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Gloria Patri et Filio,\net Spiritui Sancto.\nSicut erat in principio et nunc, et semper,\net in saecula saeculorum. Amen.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "title": "Alleluia di Lourdes",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Alleluia-di-Lourdes.pdf",
+        "stored_name": "dfd9335bd7294211b591622318231491.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia! Alleluia!\nAlleluia! Alleluia!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Cantate al Signore con inni,\nperché egli fa meraviglie,\ncantate al Signore con gioia!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "E' lui la vita dell'uomo,\nè lui la salvezza del mondo:\nfratelli cantiamo al risorto!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "E' lui il volto del padre,\nparola che dona coraggio:\nfratelli cantiamo al Signore!",
+        "position": 3
+      },
+      {
+        "part_label": "I AVVENTO",
+        "part_type": "strofa",
+        "content": "Hai detto: «Vegliate e pregate,\nperché non sapete in qual giorno\na voi tornerò con potenza!».\n\nIddio verrà nella gloria:\na noi porterà la salvezza!\nCantiamo e lodiamo il suo amore.",
+        "position": 4
+      },
+      {
+        "part_label": "II AVVENTO",
+        "part_type": "strofa",
+        "content": "Andiamo incontro al Signore:\na lui prepariamo la via.\nVedremo la sua salvezza!\n\nSignore di misericordia,\ndisperdi le tenebre umane\nrisplenda la luce che salva.",
+        "position": 5
+      },
+      {
+        "part_label": "III AVVENTO",
+        "part_type": "strofa",
+        "content": "La Legge e i Profeti ascoltiamo:\nGiovanni annuncia il Signore,\nil Cristo, parola di vita.\n\nIl Cristo viene a salvarci,\nsi compie il giudizio di Dio,\nsperanza per tutte le genti.",
+        "position": 6
+      },
+      {
+        "part_label": "IV AVVENTO",
+        "part_type": "strofa",
+        "content": "Osanna al figlio di David!\nOsanna nell’alto dei cieli!\nOsanna al Cristo che viene!\n\nO Figlia di Sion gioisci,\nesulta, o Gerusalemme,\na te viene l’Emmanuele.",
+        "position": 7
+      },
+      {
+        "part_label": "V AVVENTO",
+        "part_type": "strofa",
+        "content": "Giovanni è voce che grida:\n«Aprite la strada al Signore!».\nAndiamogli incontro con gioia.\n\nO Figlia di Sion gioisci,\nesulta, o Gerusalemme,\na te viene l’Emmanuele.",
+        "position": 8
+      },
+      {
+        "part_label": "VI AVVENTO",
+        "part_type": "strofa",
+        "content": "All’angelo disse Maria:\n«Io sono la serva di Dio,\navvenga di me quel che hai detto».\n\nDal cielo è disceso il Signore\nnel grembo di Vergine madre\nè il re della terra e del cielo.",
+        "position": 9
+      },
+      {
+        "part_label": "IMMACOLATA",
+        "part_type": "strofa",
+        "content": "Maria, sei piena di grazia,\nsei madre di Cristo Signore:\nBeata fra tutte le donne!\n\nTu sei la gloria di Sion,\nla gioia di tutta la terra,\nl’onore del popolo eletto.",
+        "position": 10
+      },
+      {
+        "part_label": "NATALE",
+        "part_type": "strofa",
+        "content": "Sia gloria a Dio nei cieli,\nsia pace su tutta la terra!\nÈ nato Gesù, il Salvatore!\n\nVi annuncio una gioia immensa:\nè nato a voi un Salvatore\nper gli uomini che egli ama!",
+        "position": 11
+      },
+      {
+        "part_label": "TRA L'OTTAVA DEL NATALE",
+        "part_type": "strofa",
+        "content": "Per noi è nato un bambino,\na noi è donato un Figlio:\ndivina Parola del Padre.",
+        "position": 12
+      },
+      {
+        "part_label": "OTTAVA NATALE",
+        "part_type": "strofa",
+        "content": "O Padre ci hai dato tuo Figlio,\nla tua eterna Parola:\nparola di vita e di pace!\n\nÈ nato a Betlemme il Signore,\nparola del Dio vivente:\nannuncio di pace al mondo.",
+        "position": 13
+      },
+      {
+        "part_label": "DOPO L'OTTAVA",
+        "part_type": "strofa",
+        "content": "In te è lo Spirito santo,\nSignore, Parola di pace:\ntu, lieto annuncio ai poveri!\n\nSia lode e gloria a Cristo,\nparola di vita e di pace,\nsperanza di tutte le genti.",
+        "position": 14
+      },
+      {
+        "part_label": "EPIFANIA",
+        "part_type": "strofa",
+        "content": "La stella che i Magi guidava\nè Cristo, parola di vita:\nla luce che illumina il mondo.\n\nLa stella è sorta in oriente,\nannuncio di Cristo Signore:\nvenite alla Luce del mondo!",
+        "position": 15
+      },
+      {
+        "part_label": "2 FEBBRAIO",
+        "part_type": "strofa",
+        "content": "Sia lode e gloria a Cristo,\nparola di vita e di pace,\nsperanza di tutte le genti.\n\nÈ Cristo, parola di vita:\nannuncio di pace alle genti,\nla luce che illumina il mondo.\n\nGesù, sei parola di vita,\nai poveri annuncio festoso:\ntu doni speranza e pace.",
+        "position": 16
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "title": "O del cielo gran Regina",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "117-02-o-del-cielo-gran-regina-organo-voce-signed.pdf",
+        "stored_name": "8221ffe534e74947832136f8987e0508.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "O del Cielo gran Regina tutti corrono a' tuoi piè;\ne alla grazia tua divina, dan tributo di lor fè.",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "O Maria, Madre pia,\no Regina tu del Ciel, stendi il manto\ntutto santo, sul tuo popolo fedel.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Sei Regina di clemenza e il tuo popolo fedel\nsa i prodigi di potenza che fai piovere dal Ciel.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Par che un mistico linguaggio parli il labbro celestial;\nè il tuo sguardo un vivo raggio che conforta ogni mortal.",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Tu ci attiri verso il cielo con quell'occhio tuo divin,\ne ci additi senza velo un più fulgido confin.",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Ai tuoi piè corre, s'attarda della prece nel fervor\ned a lungo ti riguarda abbagliato al tuo splendor.",
+        "position": 5
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "title": "O tu che dormi destati",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "59-o-tu-che-dormi-destati.pdf",
+        "stored_name": "f1776bd400054815b1fbdd19bd54d142.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "O tu che dormi, déstati|!\nAll’uomo s’apre il cielo:\nl’albero di vita fiorisce dalla Vergine.\nGermoglia nel suo seno il frutto della pace,\ncibo che ridona l’immortalità.",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "O tu che gemi, accóstati!\nLa sete ha la sorgente:\nl’anno della grazia trabocca dallo Spirito.\nInonda d’acqua viva le terre desolate,\nfiume che alimenta la fecondità.",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "O tu che temi, àlzati!\nIl gregge ha il suo Pastore:\nl’ora del raduno risuona per i popoli.\nLi attende un solo ovile, il luogo dell’incontro,\ncasa che protegge la fraternità.",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "O tu che speri, giubila!\nLa notte ha voce e luce:\nl’alba del futuro s’irradia dal presepio.\nRisplende il nuovo giorno, la festa d’alleanza,\ncanto di Vangelo, di felicità.",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "title": "Dio si è fatto come noi",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "69.pdf",
+        "stored_name": "c0b516a8ab644d768dd1b62411324598.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Dio s'è fatto come noi\nPer farci come Lui\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Viene dal grembo di una donna\nLa Vergine Maria\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Tutta la storia lo aspettava\nIl nostro Salvatore\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 4",
+        "part_type": "strofa",
+        "content": "Egli era un uomo come noi\nE ci ha chiamato amici\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 3
+      },
+      {
+        "part_label": "STROFA 5",
+        "part_type": "strofa",
+        "content": "Egli ci ha dato la Sua vita\nInsieme a questo pane\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 4
+      },
+      {
+        "part_label": "STROFA 6",
+        "part_type": "strofa",
+        "content": "Noi che mangiamo questo pane\nSaremo tutti amici\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 5
+      },
+      {
+        "part_label": "STROFA 7",
+        "part_type": "strofa",
+        "content": "Noi che crediamo nel suo amore\nVedremo la Sua Gloria\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 6
+      },
+      {
+        "part_label": "STROFA 8",
+        "part_type": "strofa",
+        "content": "Vieni, Signore, in mezzo a noi\nResta con noi per sempre\nVieni Gesù\nResta con noi\nResta con noi",
+        "position": 7
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Alleluia canto per Cristo",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "446S.pdf",
+        "stored_name": "f2d3a99f655344048a54d1e694ee652c.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia, Alleluia, Alleluia, Alleluia,\nAlleluia, (2 volte)",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Canto per Cristo che mi libererà\nquando verrà nella gloria,\nquando la vita con lui rinascerà,\nalleluia, alleluia!",
+        "position": 1
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "Canto per Cristo: in lui rifiorirà\nogni speranza perduta,\nogni creatura con lui rinascerà,\nalleluia, alleluia!",
+        "position": 2
+      },
+      {
+        "part_label": "STROFA 3",
+        "part_type": "strofa",
+        "content": "Canto per Cristo: un giorno tornerà!\nFesta per tutti gli amici,\nfesta di un mondo che più non morirà,\nalleluia, alleluia!\n",
+        "position": 3
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "title": "Alleluia ed oggi ancora",
+    "description": "",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "20.pdf",
+        "stored_name": "9ae269094ff54fe1b17e485c2f8c1373.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Alleluia. Alleluia. Alleluia. Alleluia.\nAlleluia. Alleluia. Alleluia. Alleluia!",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Ed oggi ancora, mio Signore, ascolterò la tua Parola\nche mi guida nel cammino della vita.",
+        "position": 1
       }
     ]
   }
