@@ -1,5 +1,4 @@
-```javascript
-(function () {
+ (function () {
 
     function initArchive() {
 
@@ -34,10 +33,7 @@
             songsList.replaceChildren();
 
             if (list.length === 0) {
-                showMessage(
-                    "Nessun canto trovato",
-                    "Prova a modificare la ricerca."
-                );
+                showMessage("Nessun canto trovato", "Prova a modificare la ricerca.");
                 return;
             }
 
@@ -59,7 +55,6 @@
 
                 content.appendChild(title);
                 content.appendChild(description);
-
                 link.appendChild(content);
                 link.appendChild(action);
 
@@ -68,15 +63,11 @@
         }
 
         function filterSongs() {
-            const query = searchInput
-                ? searchInput.value.trim().toLowerCase()
-                : "";
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
             const filteredSongs = songs.filter(function (song) {
-                const title = String(song.title || "").toLowerCase();
-                const description = String(song.description || "").toLowerCase();
-
-                return title.includes(query) || description.includes(query);
+                return String(song.title || "").toLowerCase().includes(query) ||
+                    String(song.description || "").toLowerCase().includes(query);
             });
 
             renderSongs(filteredSongs);
@@ -86,10 +77,9 @@
             showMessage("Caricamento dei canti...", "Attendere prego.");
 
             try {
-                const response = await fetch(
-                    "./data/songs.json?version=" + Date.now(),
-                    { cache: "no-store" }
-                );
+                const response = await fetch("./data/songs.json?version=" + Date.now(), {
+                    cache: "no-store"
+                });
 
                 if (!response.ok) {
                     throw new Error("Errore HTTP: " + response.status);
@@ -108,11 +98,7 @@
 
             } catch (error) {
                 console.error("Errore caricamento archivio:", error);
-
-                showMessage(
-                    "Errore di caricamento",
-                    "Impossibile caricare i canti. Riprova più tardi."
-                );
+                showMessage("Errore di caricamento", "Impossibile caricare i canti. Riprova più tardi.");
             }
         }
 
@@ -130,4 +116,3 @@
     }
 
 })();
-```
