@@ -1,4 +1,4 @@
- (function () {
+(function () {
 
     function initArchive() {
 
@@ -98,7 +98,6 @@
                 return;
             }
 
-            // Ordinamento alfabetico
             const sortedSongs = [...list].sort(function (a, b) {
                 return String(a.title || "").localeCompare(
                     String(b.title || ""),
@@ -107,7 +106,6 @@
                 );
             });
 
-            // Raggruppamento per lettera iniziale
             const groups = {};
 
             sortedSongs.forEach(function (song) {
@@ -158,7 +156,6 @@
 
                     content.appendChild(title);
                     content.appendChild(description);
-
                     link.appendChild(content);
                     link.appendChild(action);
 
