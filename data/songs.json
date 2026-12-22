@@ -1,18 +1,70 @@
 [
-    {
-        "id": 1,
-        "title": "Prova",
-        "description": "prova",
-        "liturgical_time": "Avvento",
-        "celebration": "",
-        "mass_moment": "Prova",
-        "materials": [
-            {
-                "category": "spartiti",
-                "original_name": "01 introduzione.pdf",
-                "stored_name": "bc23940a1989488ea6988680da300948.pdf"
-            }
-        ],
-        "parts": []
-    }
+  {
+    "id": 1,
+    "title": "Prova",
+    "description": "prova",
+    "liturgical_time": "Avvento",
+    "celebration": "",
+    "mass_moment": "Prova",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "01 introduzione.pdf",
+        "stored_name": "bc23940a1989488ea6988680da300948.pdf"
+      }
+    ],
+    "parts": []
+  },
+  {
+    "id": 2,
+    "title": "Primo canto",
+    "description": "questa p la descrizione",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "Domande teoriche per le prove di esame - seconda parte.pdf",
+        "stored_name": "a3be6a4135264dc0b5ff104cbea5adef.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "Strofa 1 abla sabsdankslmfòdasfas",
+        "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Ritornello ashdahsdhausijfknkla",
+        "position": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Secondo canto",
+    "description": "descrizionaeaskjfaslkòd",
+    "materials": [
+      {
+        "category": "spartiti",
+        "original_name": "LIUC_Electromagnetism_Solved_Exercises.pdf",
+        "stored_name": "bec048458a084cbc9482f88107a8859b.pdf"
+      }
+    ],
+    "parts": [
+      {
+        "part_label": "STROFA 1",
+        "part_type": "strofa",
+        "content": "strifa",
+        "position": 0
+      },
+      {
+        "part_label": "STROFA 2",
+        "part_type": "strofa",
+        "content": "strikfa",
+        "position": 1
+      }
+    ]
+  }
 ]
