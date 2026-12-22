@@ -1,23 +1,20 @@
+
 document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
 
     const exportButton = document.getElementById("export-word");
 
     if (!exportButton) return;
 
-    const moments = [
-        "Ingresso",
-        "Kyrie",
-        "Gloria",
-        "Salmo",
-        "Alleluia",
-        "Dopo il Vangelo",
-        "Offertorio",
-        "Santo",
-        "Spezzare del pane",
-        "Padre nostro",
-        "Comunione",
-        "Fine"
-    ];
+    function formatDate(value) {
+        if (!value) return "";
+
+        const parts = value.split("-");
+
+        if (parts.length !== 3) return value;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
 
     function normalizeSongs(data) {
         if (Array.isArray(data)) return data;
@@ -32,30 +29,30 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? data.sections
                 : [];
 
-        if (sections.length) {
-            return sections.flatMap(section => {
-                if (Array.isArray(section.songs)) {
-                    return section.songs.map(song => ({
-                        ...song,
-                        sectionTitle: section.title || ""
-                    }));
-                }
+        return sections.flatMap(section => {
+            if (Array.isArray(section.songs)) {
+                return section.songs.map(song => ({
+                    ...song,
+                    sectionTitle: section.title || ""
+                }));
+            }
 
-                return section.id !== undefined ? [section] : [];
-            });
-        }
-
-        return normalizeSongs(data);
+            return section.id !== undefined ? [section] : [];
+        });
     }
 
     async function loadSongs() {
         const responses = await Promise.all([
-            fetch("./data/songs.json"),
-            fetch("./data/cantemus.json")
+            fetch("./data/songs.json?t=" + Date.now(), {
+                cache: "no-store"
+            }),
+            fetch("./data/cantemus.json?t=" + Date.now(), {
+                cache: "no-store"
+            })
         ]);
 
         if (responses.some(response => !response.ok)) {
-            throw new Error("Impossibile caricare gli archivi.");
+            throw new Error("Impossibile caricare gli archivi dei canti.");
         }
 
         const [archiveData, cantemusData] = await Promise.all(
@@ -69,13 +66,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function findSong(item, data) {
-        const list = item.source === "cantemus"
-            ? data.cantemusSongs
-            : data.archiveSongs;
+        let list = [];
+
+        if (item.source === "cantemus") {
+            list = data.cantemusSongs;
+        } else if (item.source === "all") {
+            list = data.archiveSongs;
+        } else if (String(item.source).startsWith("collection-")) {
+            list = data.archiveSongs;
+        }
 
         return list.find(song =>
             String(song.id) === String(item.songId)
-        );
+        ) || null;
     }
 
     function getPartLabel(part, index) {
@@ -85,87 +88,101 @@ document.addEventListener("DOMContentLoaded", function () {
             `Parte ${index + 1}`;
     }
 
-    function formatDate(value) {
-        if (!value) return "";
+    function isRefrain(part) {
+        const label = [
+            part.part_label,
+            part.part_type,
+            part.label,
+            part.type
+        ].filter(Boolean).join(" ").toLowerCase();
 
-        const parts = value.split("-");
-
-        if (parts.length !== 3) return value;
-
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        return (
+            label.includes("ritornello") ||
+            label.includes("refrain") ||
+            label.includes("chorus") ||
+            label.includes("rit.")
+        );
     }
 
-    function createMomentParagraphs(item, data, docx) {
-        const { Paragraph, TextRun } = docx;
+    function createParagraph(text, docx, options = {}) {
+        const { Paragraph, TextRun, AlignmentType } = docx;
+
+        return new Paragraph({
+            alignment: options.center
+                ? AlignmentType.CENTER
+                : AlignmentType.LEFT,
+
+            indent: options.indent
+                ? { left: 360 }
+                : undefined,
+
+            spacing: {
+                before: options.before ?? 0,
+                after: options.after ?? 45,
+                line: 240
+            },
+
+            keepWithNext: Boolean(options.keepWithNext),
+
+            children: [
+                new TextRun({
+                    text: String(text),
+                    bold: Boolean(options.bold),
+                    italics: Boolean(options.italics),
+                    color: options.color || "352A2B",
+                    size: options.size || 19,
+                    font: "Arial"
+                })
+            ]
+        });
+    }
+
+    function createMomentContent(item, data, docx) {
         const paragraphs = [];
 
-        const momentTitle = moments[item.index] || item.moment || "Momento";
+        const song = item.songId
+            ? findSong(item, data)
+            : null;
 
-        paragraphs.push(
-            new Paragraph({
-                spacing: { before: 220, after: 90 },
-                keepWithNext: true,
-                children: [
-                    new TextRun({
-                        text: momentTitle.toUpperCase(),
+        // Titolo del momento: solo se la spunta è attiva.
+        if (item.includeTitle !== false) {
+            paragraphs.push(
+                createParagraph(
+                    String(item.moment || "Momento").toUpperCase(),
+                    docx,
+                    {
                         bold: true,
                         color: "511629",
-                        size: 25
-                    })
-                ]
-            })
-        );
-
-        if (!item.songId) {
-            paragraphs.push(
-                new Paragraph({
-                    children: [
-                        new TextRun({
-                            text: "Momento senza canto",
-                            italics: true,
-                            color: "777777",
-                            size: 19
-                        })
-                    ]
-                })
+                        size: 25,
+                        before: 180,
+                        after: song ? 65 : 100,
+                        keepWithNext: Boolean(song)
+                    }
+                )
             );
-
-            return paragraphs;
         }
 
-        const song = findSong(item, data);
-
+        // Se non c'è un canto, il solo titolo è sufficiente.
         if (!song) {
-            paragraphs.push(
-                new Paragraph({
-                    children: [
-                        new TextRun({
-                            text: "Canto non trovato nell'archivio.",
-                            color: "B00020",
-                            italics: true
-                        })
-                    ]
-                })
-            );
-
             return paragraphs;
         }
 
-        const title = song.title || song.titolo || "Canto senza titolo";
-        const number = song.number ? `${song.number} · ` : "";
+        const title = song.title ||
+            song.titolo ||
+            "Canto senza titolo";
+
+        const number = song.number
+            ? `${song.number} · `
+            : "";
 
         paragraphs.push(
-            new Paragraph({
-                spacing: { after: 110 },
-                keepWithNext: true,
-                children: [
-                    new TextRun({
-                        text: number + title,
-                        bold: true,
-                        color: "35101D",
-                        size: 23
-                    })
-                ]
+            createParagraph(number + title, docx, {
+                bold: true,
+                color: "35101D",
+                size: 21,
+                after: 75,
+                keepWithNext: Array.isArray(item.selectedParts) &&
+                    item.selectedParts.length > 0
             })
         );
 
@@ -183,34 +200,29 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!part) return;
 
             const label = getPartLabel(part, index);
-            const content = String(part.content || part.text || "");
+            const content = String(part.content || part.text || "").trim();
 
-            paragraphs.push(
-                new Paragraph({
-                    spacing: { before: 100, after: 40 },
-                    keepWithNext: Boolean(content),
-                    children: [
-                        new TextRun({
-                            text: label,
-                            bold: true,
-                            color: "8B6B3F",
-                            size: 20
-                        })
-                    ]
-                })
-            );
+            if (label) {
+                paragraphs.push(
+                    createParagraph(label, docx, {
+                        bold: true,
+                        color: isRefrain(part) ? "511629" : "8B6B3F",
+                        size: 19,
+                        before: 65,
+                        after: 35,
+                        keepWithNext: Boolean(content)
+                    })
+                );
+            }
 
             if (content) {
                 content.split(/\r?\n/).forEach(line => {
                     paragraphs.push(
-                        new Paragraph({
-                            spacing: { after: 25 },
-                            children: [
-                                new TextRun({
-                                    text: line,
-                                    size: 20
-                                })
-                            ]
+                        createParagraph(line, docx, {
+                            indent: true,
+                            bold: isRefrain(part),
+                            size: 19,
+                            after: 20
                         })
                     );
                 });
@@ -231,19 +243,21 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (typeof window.getCurrentSchedule !== "function") {
-                throw new Error(
-                    "La scaletta non è ancora pronta."
-                );
+                throw new Error("La scaletta non è ancora pronta.");
             }
 
             const schedule = window.getCurrentSchedule();
 
-            const selectedMoments = schedule.moments.filter(
-                item => item.songId || item.showEmpty
+            if (!Array.isArray(schedule.moments)) {
+                throw new Error("I dati della scaletta non sono validi.");
+            }
+
+            const selectedMoments = schedule.moments.filter(item =>
+                item.songId || item.includeTitle !== false
             );
 
             if (!selectedMoments.length) {
-                alert("Seleziona almeno un canto prima di esportare.");
+                alert("Seleziona almeno un momento da inserire nella scaletta.");
                 return;
             }
 
@@ -271,7 +285,8 @@ document.addEventListener("DOMContentLoaded", function () {
                             text: "SCALETTA DELLA MESSA",
                             bold: true,
                             color: "511629",
-                            size: 34
+                            size: 34,
+                            font: "Arial"
                         })
                     ]
                 })
@@ -279,86 +294,71 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (schedule.title) {
                 content.push(
-                    new Paragraph({
-                        alignment: AlignmentType.CENTER,
-                        spacing: { after: 80 },
-                        children: [
-                            new TextRun({
-                                text: schedule.title,
-                                bold: true,
-                                color: "35101D",
-                                size: 27
-                            })
-                        ]
+                    createParagraph(schedule.title, window.docx, {
+                        center: true,
+                        bold: true,
+                        color: "35101D",
+                        size: 27,
+                        after: 80
                     })
                 );
             }
 
             if (schedule.date) {
                 content.push(
-                    new Paragraph({
-                        alignment: AlignmentType.CENTER,
-                        spacing: { after: 180 },
-                        children: [
-                            new TextRun({
-                                text: formatDate(schedule.date),
-                                color: "777777",
-                                size: 21
-                            })
-                        ]
+                    createParagraph(formatDate(schedule.date), window.docx, {
+                        center: true,
+                        color: "777777",
+                        size: 20,
+                        after: 180
                     })
                 );
             }
 
             content.push(
-                new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { after: 250 },
-                    children: [
-                        new TextRun({
-                            text: "SACRED MUSIC LIBRARY",
-                            color: "8B6B3F",
-                            size: 19
-                        })
-                    ]
+                createParagraph("SACRED MUSIC LIBRARY", window.docx, {
+                    center: true,
+                    color: "8B6B3F",
+                    size: 18,
+                    after: 230
                 })
             );
 
-            selectedMoments
-                .sort((a, b) => a.index - b.index)
-                .forEach(item => {
-                    content.push(
-                        ...createMomentParagraphs(
-                            item,
-                            data,
-                            window.docx
-                        )
-                    );
-                });
+            selectedMoments.forEach(item => {
+                content.push(
+                    ...createMomentContent(item, data, window.docx)
+                );
+            });
 
             const documentWord = new Document({
                 creator: "Sacred Music Library",
                 title: schedule.title || "Scaletta della Messa",
                 description: "Scaletta musicale della celebrazione",
-                sections: [
-                    {
-                        properties: {
-                            page: {
-                                size: {
-                                    width: 11906,
-                                    height: 16838
-                                },
-                                margin: {
-                                    top: 900,
-                                    bottom: 900,
-                                    left: 1000,
-                                    right: 1000
-                                }
+
+                sections: [{
+                    properties: {
+                        page: {
+                            size: {
+                                width: 11906,
+                                height: 16838
+                            },
+                            margin: {
+                                top: 650,
+                                bottom: 650,
+                                left: 750,
+                                right: 750
                             }
                         },
-                        children: content
-                    }
-                ]
+
+                        column: {
+                            count: 2,
+                            space: 400,
+                            equalWidth: true
+                        }
+                    },
+
+                    children: content
+                }]
             });
 
             const blob = await Packer.toBlob(documentWord);
@@ -397,5 +397,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     exportButton.addEventListener("click", exportWord);
-
 });
