@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -9,6 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -96,9 +96,7 @@
             letter-spacing: 3px;
         }
 
-        h1,
-        h2,
-        h3 {
+        h1, h2, h3 {
             font-family: 'Cormorant Garamond', serif;
             color: var(--wine);
         }
@@ -127,6 +125,7 @@
         .dashboard-card {
             display: flex;
             flex-direction: column;
+            min-width: 0;
             min-height: 225px;
             padding: 27px;
             background: white;
@@ -242,7 +241,21 @@
             }
 
             .dashboard-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .dashboard-card {
+                min-height: 190px;
+                padding: 16px 12px;
+            }
+
+            .dashboard-card h3 {
+                font-size: 22px;
+            }
+
+            .dashboard-card p {
+                font-size: 11px;
             }
 
             h1 {
@@ -258,149 +271,210 @@
 
 <body>
 
-    <header>
-        <div class="header-inner">
-            <a class="brand" href="index.html">
-                ♫ Sacred Music Library
-            </a>
+<header>
+    <div class="header-inner">
 
-            <div class="header-actions">
-                <a href="index.html">Sito pubblico</a>
-                <button class="logout" id="admin-logout" hidden>
-                    ESCI
-                </button>
-            </div>
+        <a class="brand" href="index.html">
+            ♫ Sacred Music Library
+        </a>
+
+        <div class="header-actions">
+            <a href="index.html">Sito pubblico</a>
+
+            <button
+                type="button"
+                class="logout"
+                id="admin-logout"
+                hidden
+            >
+                ESCI
+            </button>
         </div>
-    </header>
 
-    <main>
+    </div>
+</header>
 
-        <section id="login-required" class="login-required" hidden>
+<main>
+
+    <!-- ACCESSO NON ATTIVO -->
+
+    <section id="login-required" class="login-required" hidden>
+
+        <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+        <h2>Area amministrativa</h2>
+
+        <p>
+            L'accesso amministrativo deve essere configurato
+            prima di utilizzare il pannello come area riservata.
+        </p>
+
+        <a class="login-button" href="admin-canti.html">
+            APRI GESTIONE CANTI
+        </a>
+
+    </section>
+
+    <!-- PANNELLO -->
+
+    <div id="dashboard" hidden>
+
+        <section class="heading">
             <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-            <h2>Area riservata</h2>
+
+            <h1>Amministrazione</h1>
+
             <p>
-                Per accedere al pannello amministrativo
-                devi prima effettuare il login.
+                Benvenuto nel pannello di gestione.
+                Seleziona l'area che desideri amministrare.
             </p>
-            <a class="login-button" href="admin-canti.html">
-                ACCEDI ALL'AMMINISTRAZIONE
-            </a>
         </section>
 
-        <div id="dashboard" hidden>
+        <h2 class="section-title">
+            Strumenti di amministrazione
+        </h2>
 
-            <section class="heading">
-                <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-                <h1>Amministrazione</h1>
+        <section class="dashboard-grid">
+
+            <!-- ARCHIVIO CANTI -->
+
+            <a href="admin-canti.html" class="dashboard-card">
+                <div class="card-icon">♫</div>
+
+                <h3>Archivio canti</h3>
+
                 <p>
-                    Benvenuto nel pannello di gestione.
-                    Seleziona l'area che desideri amministrare.
+                    Gestisci i canti dell'archivio,
+                    gli spartiti, i materiali audio,
+                    le strofe e i ritornelli.
                 </p>
-            </section>
 
-            <h2 class="section-title">Strumenti di amministrazione</h2>
+                <span class="card-link">
+                    APRI GESTIONE CANTI →
+                </span>
+            </a>
 
-            <section class="dashboard-grid">
+            <!-- TURNI -->
 
-                <a href="admin-canti.html" class="dashboard-card">
-                    <div class="card-icon">♫</div>
-                    <h3>Archivio canti</h3>
-                    <p>
-                        Gestisci l'Archivio canti e Cantemus Domino,
-                        le sezioni, gli spartiti, gli audio e i testi.
-                    </p>
-                    <span class="card-link">APRI GESTIONE CANTI →</span>
-                </a>
+            <a href="admin-turni.html" class="dashboard-card">
+                <div class="card-icon">♟</div>
 
-                <a href="admin-turni.html" class="dashboard-card">
-                    <div class="card-icon">♟</div>
-                    <h3>Turni animazione</h3>
-                    <p>
-                        Organizza il calendario annuale,
-                        assegna le persone e gestisci gli orari
-                        delle celebrazioni.
-                    </p>
-                    <span class="card-link">APRI GESTIONE TURNI →</span>
-                </a>
+                <h3>Turni animazione</h3>
 
-                <a href="admin-informazioni.html" class="dashboard-card">
-                    <div class="card-icon">✚</div>
-                    <h3>Informazioni</h3>
-                    <p>
-                        Gestisci gli elenchi dei celebranti,
-                        dei gruppi di animazione e delle parrocchie.
-                    </p>
-                    <span class="card-link">APRI GESTIONE INFORMAZIONI →</span>
-                </a>
-
-                <div class="dashboard-card card-disabled">
-                    <div class="card-icon">☷</div>
-                    <h3>Scalette</h3>
-                    <p>
-                        In futuro potrai gestire da qui
-                        le scalette delle celebrazioni.
-                    </p>
-                    <span class="card-link">PROSSIMAMENTE</span>
-                </div>
-
-                <div class="dashboard-card card-disabled">
-                    <div class="card-icon">✧</div>
-                    <h3>Altri strumenti</h3>
-                    <p>
-                        Lo spazio è predisposto per aggiungere
-                        nuove funzioni amministrative.
-                    </p>
-                    <span class="card-link">PROSSIMAMENTE</span>
-                </div>
-
-            </section>
-
-            <section class="info-panel">
-                <h2>Un unico pannello di controllo</h2>
                 <p>
-                    Ogni strumento ha una propria pagina indipendente.
-                    Le diverse aree potranno essere ampliate e aggiornate
-                    senza dover ricostruire l'intero pannello.
+                    Organizza il calendario annuale,
+                    assegna le persone e gestisci gli orari
+                    delle celebrazioni.
                 </p>
-            </section>
 
-        </div>
+                <span class="card-link">
+                    APRI GESTIONE TURNI →
+                </span>
+            </a>
 
-    </main>
+            <!-- INFORMAZIONI -->
 
-    <footer>
-        Sacred Music Library · Archivio Canti Liturgici
-    </footer>
+            <a href="admin-informazioni.html" class="dashboard-card">
+                <div class="card-icon">✚</div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
+                <h3>Informazioni</h3>
 
-            const LOGIN_KEY = "sml_admin_authenticated";
+                <p>
+                    Gestisci celebranti, gruppi di animazione,
+                    parrocchie e raccolte personalizzate
+                    dell'Archivio canti.
+                </p>
 
-            const dashboard = document.getElementById("dashboard");
-            const loginRequired = document.getElementById("login-required");
-            const logoutButton = document.getElementById("admin-logout");
+                <span class="card-link">
+                    APRI GESTIONE INFORMAZIONI →
+                </span>
+            </a>
 
-            function checkAccess() {
-                const authenticated =
-                    localStorage.getItem(LOGIN_KEY) === "true";
+            <!-- SCALETTE -->
 
-                dashboard.hidden = !authenticated;
-                loginRequired.hidden = authenticated;
-                logoutButton.hidden = !authenticated;
-            }
+            <div class="dashboard-card card-disabled">
+                <div class="card-icon">☷</div>
 
-            logoutButton.addEventListener("click", () => {
-                if (confirm("Vuoi uscire dall'area amministrativa?")) {
-                    localStorage.removeItem(LOGIN_KEY);
-                    checkAccess();
-                }
-            });
+                <h3>Scalette</h3>
 
+                <p>
+                    In futuro potrai gestire da qui
+                    le scalette delle celebrazioni.
+                </p>
+
+                <span class="card-link">
+                    PROSSIMAMENTE
+                </span>
+            </div>
+
+            <!-- ALTRI STRUMENTI -->
+
+            <div class="dashboard-card card-disabled">
+                <div class="card-icon">✧</div>
+
+                <h3>Altri strumenti</h3>
+
+                <p>
+                    Lo spazio è predisposto per aggiungere
+                    nuove funzioni amministrative.
+                </p>
+
+                <span class="card-link">
+                    PROSSIMAMENTE
+                </span>
+            </div>
+
+        </section>
+
+        <section class="info-panel">
+
+            <h2>Un unico pannello di controllo</h2>
+
+            <p>
+                Ogni strumento ha una propria pagina indipendente.
+                Le diverse aree potranno essere ampliate e aggiornate
+                senza dover ricostruire l'intero pannello.
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    Sacred Music Library · Archivio Canti Liturgici
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    "use strict";
+
+    const LOGIN_KEY = "sml_admin_authenticated";
+
+    const dashboard = document.getElementById("dashboard");
+    const loginRequired = document.getElementById("login-required");
+    const logoutButton = document.getElementById("admin-logout");
+
+    function checkAccess() {
+        const authenticated =
+            localStorage.getItem(LOGIN_KEY) === "true";
+
+        dashboard.hidden = !authenticated;
+        loginRequired.hidden = authenticated;
+        logoutButton.hidden = !authenticated;
+    }
+
+    logoutButton.addEventListener("click", function () {
+        if (confirm("Vuoi uscire dall'area amministrativa?")) {
+            localStorage.removeItem(LOGIN_KEY);
             checkAccess();
+        }
+    });
 
-        });
-    </script>
+    checkAccess();
+});
+</script>
 
 </body>
 </html>

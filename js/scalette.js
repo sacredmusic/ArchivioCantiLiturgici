@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", async function () {
+    "use strict";
 
     const container = document.getElementById("schedule-builder");
     const exportButton = document.getElementById("export-word");
@@ -28,13 +29,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     ];
 
     let archiveSongs = [];
-    let cantemusSongs = [];
+    let collections = [];
     let ready = false;
 
     const state = moments.map((moment, index) => ({
         index,
         moment,
-        source: "archivio",
+        source: "all",
         songId: "",
         search: "",
         selectedParts: [],
@@ -68,45 +69,68 @@ document.addEventListener("DOMContentLoaded", async function () {
         return [];
     }
 
-    function normalizeCantemus(data) {
-        const sections = Array.isArray(data)
-            ? data
-            : Array.isArray(data?.sections)
-                ? data.sections
-                : [];
+    function normalizeCollections(data) {
+        if (!Array.isArray(data?.collections)) return [];
 
-        if (sections.length) {
-            return sections.flatMap(section => {
-                if (Array.isArray(section.songs)) {
-                    return section.songs.map(song => ({
-                        ...song,
-                        sectionTitle: section.title || ""
-                    }));
-                }
-
-                return section.id !== undefined ? [section] : [];
-            });
-        }
-
-        return normalizeSongs(data);
+        return data.collections
+            .filter(collection =>
+                collection &&
+                typeof collection === "object" &&
+                String(collection.title || "").trim()
+            )
+            .map(collection => ({
+                title: String(collection.title).trim(),
+                description: String(collection.description || "").trim(),
+                songIds: Array.isArray(collection.songIds)
+                    ? collection.songIds.map(String)
+                    : []
+            }));
     }
 
     async function loadData() {
         const responses = await Promise.all([
-            fetch("./data/songs.json"),
-            fetch("./data/cantemus.json")
+            fetch("./data/songs.json?t=" + Date.now(), {
+                cache: "no-store"
+            }),
+            fetch("./data/informazioni.json?t=" + Date.now(), {
+                cache: "no-store"
+            })
         ]);
 
         if (responses.some(response => !response.ok)) {
-            throw new Error("Impossibile caricare gli archivi JSON.");
+            throw new Error("Impossibile caricare i file JSON.");
         }
 
-        const [archiveData, cantemusData] = await Promise.all(
+        const [songsData, informationData] = await Promise.all(
             responses.map(response => response.json())
         );
 
-        archiveSongs = normalizeSongs(archiveData);
-        cantemusSongs = normalizeCantemus(cantemusData);
+        archiveSongs = normalizeSongs(songsData);
+        collections = normalizeCollections(informationData);
+    }
+
+    function getCollectionSongs(source) {
+        if (source === "all") {
+            return archiveSongs;
+        }
+
+        if (!source.startsWith("collection-")) {
+            return [];
+        }
+
+        const index = Number(source.replace("collection-", ""));
+
+        if (!Number.isSafeInteger(index) ||
+            index < 0 ||
+            index >= collections.length) {
+            return [];
+        }
+
+        const ids = new Set(collections[index].songIds);
+
+        return archiveSongs.filter(song =>
+            ids.has(String(song.id))
+        );
     }
 
     function getSong(source, id) {
@@ -114,13 +138,36 @@ document.addEventListener("DOMContentLoaded", async function () {
             return null;
         }
 
-        const list = source === "cantemus"
-            ? cantemusSongs
-            : archiveSongs;
-
-        return list.find(song =>
+        return getCollectionSongs(source).find(song =>
             String(song.id) === String(id)
         ) || null;
+    }
+
+    // =========================================
+    // RACCOLTE DISPONIBILI
+    // =========================================
+
+    function getCollectionOptions(selectedSource) {
+        let html = `
+            <option value="all" ${selectedSource === "all" ? "selected" : ""}>
+                Tutti i canti
+            </option>
+        `;
+
+        collections.forEach((collection, index) => {
+            const value = "collection-" + index;
+
+            html += `
+                <option
+                    value="${value}"
+                    ${selectedSource === value ? "selected" : ""}
+                >
+                    ${escapeHTML(collection.title)}
+                </option>
+            `;
+        });
+
+        return html;
     }
 
     // =========================================
@@ -136,22 +183,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function getSongOptions(source, search = "", selectedId = "") {
-        const list = source === "cantemus"
-            ? cantemusSongs
-            : archiveSongs;
-
+        const list = getCollectionSongs(source);
         const query = normalizeSearch(search);
 
         const filtered = list.filter(song => {
             const title = song.title || song.titolo || "";
             const number = song.number || "";
-            const section = song.sectionTitle || "";
 
-            const searchableText = normalizeSearch(
-                `${title} ${number} ${section}`
-            );
-
-            return searchableText.includes(query);
+            return normalizeSearch(
+                `${title} ${number}`
+            ).includes(query);
         });
 
         filtered.sort((a, b) =>
@@ -169,11 +210,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             const title = song.title || song.titolo || "Senza titolo";
             const number = song.number ? `${song.number} · ` : "";
 
-            const section =
-                source === "cantemus" && song.sectionTitle
-                    ? ` [${song.sectionTitle}]`
-                    : "";
-
             const selected =
                 String(song.id) === String(selectedId)
                     ? "selected"
@@ -181,7 +217,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             html += `
                 <option value="${escapeHTML(song.id)}" ${selected}>
-                    ${escapeHTML(number + title + section)}
+                    ${escapeHTML(number + title)}
                 </option>
             `;
         });
@@ -384,13 +420,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                         Raccolta
 
                         <select data-role="source">
-                            <option value="archivio">
-                                Archivio Canti Liturgici
-                            </option>
-
-                            <option value="cantemus">
-                                Cantemus Domino
-                            </option>
+                            ${getCollectionOptions(item.source)}
                         </select>
                     </label>
 
@@ -400,7 +430,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                         <input
                             type="search"
                             data-role="search"
-                            placeholder="Scrivi titolo o numero..."
+                            placeholder="Scrivi il titolo..."
                             value="${escapeHTML(item.search)}"
                             autocomplete="off"
                         >
@@ -470,8 +500,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             item.songId
         );
 
-        // Se il canto scelto non compare più tra i risultati,
-        // la selezione viene azzerata.
         if (songSelect.value !== item.songId) {
             item.songId = "";
             item.selectedParts = [];
@@ -670,15 +698,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
             if (!ready) {
-                throw new Error(
-                    "Attendi il caricamento degli archivi."
-                );
+                throw new Error("Attendi il caricamento degli archivi.");
             }
 
             if (!window.docx) {
-                throw new Error(
-                    "Libreria Word non disponibile."
-                );
+                throw new Error("Libreria Word non disponibile.");
             }
 
             const selectedMoments = state.filter(item =>
@@ -795,9 +819,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 }]
             });
 
-            const blob = await window.docx.Packer.toBlob(
-                documentWord
-            );
+            const blob = await window.docx.Packer.toBlob(documentWord);
 
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -849,23 +871,19 @@ document.addEventListener("DOMContentLoaded", async function () {
         ready = true;
         exportButton.disabled = false;
 
-        console.log("Archivio Canti:", archiveSongs.length);
-        console.log("Cantemus Domino:", cantemusSongs.length);
+        console.log("Canti disponibili:", archiveSongs.length);
+        console.log("Raccolte disponibili:", collections.length);
 
     } catch (error) {
         console.error(error);
 
         container.innerHTML = `
             <p class="builder-message">
-                Impossibile caricare gli archivi.
-                Controlla i file JSON nella cartella data.
+                Impossibile caricare i dati.
+                Controlla songs.json e informazioni.json.
             </p>
         `;
 
-        showMessage(
-            "Errore nel caricamento degli archivi.",
-            true
-        );
+        showMessage("Errore nel caricamento dei dati.", true);
     }
-
 });

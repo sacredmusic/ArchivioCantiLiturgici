@@ -14,9 +14,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* =========================================
-           PAGINA SCALETTE
-        ========================================= */
+        /* PAGINA SCALETTE */
 
         .schedule-page {
             max-width: 1250px;
@@ -40,9 +38,7 @@
             font-size: 14px;
         }
 
-        /* =========================================
-           BLOCCHI PRINCIPALI
-        ========================================= */
+        /* BLOCCHI PRINCIPALI */
 
         .schedule-panel {
             background: white;
@@ -66,9 +62,7 @@
             margin-bottom: 22px;
         }
 
-        /* =========================================
-           INFORMAZIONI CELEBRAZIONE
-        ========================================= */
+        /* INFORMAZIONI CELEBRAZIONE */
 
         .celebration-grid {
             display: grid;
@@ -84,31 +78,23 @@
             margin-bottom: 8px;
         }
 
-        /* =========================================
-           CONTENITORE DEI 12 MOMENTI
-           CORREZIONE SFONDO GIALLO E BORDI ROSSI
-        ========================================= */
+        /* CONTENITORE DEI 12 MOMENTI */
 
         .schedule-page #schedule-builder {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
-
             width: 100%;
             padding: 0;
             margin: 0;
-
             background: transparent !important;
             background-color: transparent !important;
-
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
         }
 
-        /* =========================================
-           SINGOLE SCHEDE
-        ========================================= */
+        /* SINGOLE SCHEDE */
 
         .schedule-page #schedule-builder .schedule-moment {
             background: #ffffff;
@@ -133,9 +119,7 @@
             font-size: 25px;
         }
 
-        /* =========================================
-           SELEZIONE CANTI
-        ========================================= */
+        /* SELEZIONE CANTI E RACCOLTE */
 
         .schedule-page .schedule-fields {
             display: grid;
@@ -157,9 +141,7 @@
             background: #fcfaf7;
         }
 
-        /* =========================================
-           STROFE E RITORNELLI
-        ========================================= */
+        /* STROFE E RITORNELLI */
 
         .parts-heading {
             font-size: 12px;
@@ -209,9 +191,7 @@
             color: white;
         }
 
-        /* =========================================
-           ORDINE DI ESECUZIONE
-        ========================================= */
+        /* ORDINE DI ESECUZIONE */
 
         .selected-sequence {
             margin-top: 16px;
@@ -267,9 +247,7 @@
             border-radius: 6px;
         }
 
-        /* =========================================
-           MOMENTI SENZA CANTO
-        ========================================= */
+        /* MOMENTI SENZA CANTO */
 
         .schedule-page .empty-moment-option {
             display: flex;
@@ -290,9 +268,7 @@
             accent-color: var(--bordeaux);
         }
 
-        /* =========================================
-           ESPORTAZIONE WORD
-        ========================================= */
+        /* ESPORTAZIONE WORD */
 
         .schedule-export-actions {
             display: flex;
@@ -326,9 +302,7 @@
             font-size: 12px;
         }
 
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
+        /* RESPONSIVE */
 
         @media (max-width: 1000px) {
             .schedule-page #schedule-builder {
@@ -368,10 +342,10 @@
         <nav class="main-nav">
             <a href="index.html">Home</a>
             <a href="archivio.html">Archivio canti</a>
-            <a href="cantemus.html">Cantemus Domino</a>
             <a href="scalette.html" aria-current="page">
                 Scalette della Messa
             </a>
+            <a href="turni.html">Turni animazione</a>
         </nav>
 
     </div>
@@ -385,10 +359,13 @@
         <h1>Scalette della Messa</h1>
 
         <p>
-            Seleziona i canti, organizza strofe e ritornelli
+            Seleziona i canti dalle raccolte disponibili,
+            organizza strofe e ritornelli
             ed esporta la scaletta in Word.
         </p>
     </section>
+
+    <!-- CELEBRAZIONE -->
 
     <section class="schedule-panel">
 
@@ -426,6 +403,8 @@
 
     </section>
 
+    <!-- COMPOSIZIONE SCALETTA -->
+
     <section class="schedule-panel">
 
         <h2 class="schedule-panel-title">
@@ -433,8 +412,9 @@
         </h2>
 
         <p class="schedule-panel-description">
-            Seleziona un canto per ciascun momento della Messa.
-            Aggiungi le strofe e i ritornelli nell'ordine desiderato.
+            Seleziona una raccolta e scegli un canto
+            per ciascun momento della Messa.
+            Aggiungi strofe e ritornelli nell'ordine desiderato.
         </p>
 
         <div id="schedule-builder">
@@ -445,6 +425,8 @@
         </div>
 
     </section>
+
+    <!-- ESPORTAZIONE -->
 
     <section class="schedule-panel">
 
@@ -476,7 +458,7 @@
 </footer>
 
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-<script src="js/scalette.js?v=3"></script>
+<script src="js/scalette.js?v=4"></script>
 
 </body>
 </html>

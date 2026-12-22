@@ -1,4 +1,3 @@
-
 name: Importazione spartiti
 
 on:
@@ -29,29 +28,33 @@ jobs:
           mkdir -p importazione/estratto
           unzip -o importazione/pacchetto.zip -d importazione/estratto
 
+      - name: Verifica il contenuto
+        run: |
+          if [ ! -f "importazione/estratto/data/songs.json" ]; then
+            echo "Errore: songs.json non presente nel pacchetto."
+            exit 1
+          fi
+
+          python -m json.tool \
+            importazione/estratto/data/songs.json > /dev/null
+
+      - name: Importa i canti e i materiali
+        run: |
           mkdir -p uploads data
+
+          cp importazione/estratto/data/songs.json data/songs.json
 
           if [ -d "importazione/estratto/pdf" ]; then
             cp -a importazione/estratto/pdf/. uploads/
           fi
 
-          if [ -d "importazione/estratto/data" ]; then
-            cp -a importazione/estratto/data/. data/
-          fi
+          if [ -f "importazione/estratto/data/informazioni.json" ]; then
+            python -m json.tool \
+              importazione/estratto/data/informazioni.json > /dev/null
 
-      - name: Verifica i JSON
-        run: |
-          for file in data/songs.json data/cantemus.json; do
-            if [ -f "$file" ]; then
-              python -m json.tool "$file" > /dev/null
-            fi
-          done
-
-      - name: Controlla i file estratti
-        run: |
-          if [ -z "$(find uploads data -type f -print -quit)" ]; then
-            echo "Il pacchetto non contiene file validi."
-            exit 1
+            cp \
+              importazione/estratto/data/informazioni.json \
+              data/informazioni.json
           fi
 
       - name: Pubblica le modifiche
@@ -64,7 +67,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nessuna modifica da pubblicare."
           else
-            git commit -m "Importazione nuovi spartiti"
+            git commit -m "Importazione nuovi canti e spartiti"
             git push
           fi
 
