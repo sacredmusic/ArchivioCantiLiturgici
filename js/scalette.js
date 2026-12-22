@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", async function () {
     "use strict";
 
@@ -41,12 +40,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     const style = document.createElement("style");
 
     style.textContent = `
-        #schedule-builder,
-        .schedule-builder-new {
-            display: block !important;
+        #schedule-builder {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 16px;
             width: 100% !important;
             max-width: none !important;
             box-sizing: border-box;
+        }
+
+        .schedule-builder-new {
+            display: contents;
         }
 
         .schedule-moment {
@@ -277,6 +282,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         .custom-moment-form {
+            grid-column: 1 / -1;
             width: 100%;
             box-sizing: border-box;
             margin: 25px 0;
@@ -323,8 +329,15 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         .builder-message {
+            grid-column: 1 / -1;
             padding: 20px;
             color: #8c243a;
+        }
+
+        @media (max-width: 1100px) {
+            #schedule-builder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 900px) {
@@ -348,6 +361,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         @media (max-width: 600px) {
+            #schedule-builder {
+                grid-template-columns: 1fr;
+            }
+
             .schedule-fields,
             .custom-moment-fields {
                 grid-template-columns: 1fr;
@@ -503,7 +520,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         archiveSongs = normalizeSongs(archiveData);
         collections = normalizeCollections(informationData);
 
-        // Libretto contiene automaticamente tutti i canti dell'archivio.
         ensureLibrettoCollection();
 
         if (responses[2]?.ok) {
@@ -745,8 +761,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                         class="part-add"
                         data-action="add"
                         data-part-index="${part.originalIndex}"
+                        ${item.selectedParts.includes(String(part.originalIndex)) ? "disabled" : ""}
                     >
-                        + Aggiungi
+                        ${item.selectedParts.includes(String(part.originalIndex)) ? "Aggiunta" : "+ Aggiungi"}
                     </button>
                 </div>
             `).join("")}
@@ -1064,7 +1081,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             const partIndex = Number(button.dataset.partIndex);
             const song = getSong(item.source, item.songId);
 
-            if (song?.parts?.[partIndex]) {
+            if (
+                song?.parts?.[partIndex] &&
+                !item.selectedParts.includes(String(partIndex))
+            ) {
                 item.selectedParts.push(String(partIndex));
             }
         }
@@ -1174,7 +1194,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // DATI PER L'ESPORTAZIONE WORD
+    // DATI PER L'ESPORTAZIONE
     // =========================================
 
     window.getCurrentSchedule = function () {
