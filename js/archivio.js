@@ -1,5 +1,4 @@
-```javascript
-(function () {
+ (function () {
 
     function initArchive() {
 
@@ -12,6 +11,52 @@
         }
 
         let songs = [];
+
+        // Stili dell'archivio
+        if (!document.getElementById("archive-layout-styles")) {
+            const style = document.createElement("style");
+            style.id = "archive-layout-styles";
+
+            style.textContent = `
+                .archive-letter-group {
+                    margin-bottom: 38px;
+                }
+
+                .archive-letter-title {
+                    font-size: 30px;
+                    font-weight: 600;
+                    margin: 0 0 18px 0;
+                    padding-bottom: 10px;
+                    border-bottom: 1px solid rgba(128,128,128,0.3);
+                }
+
+                .archive-songs-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 16px;
+                }
+
+                .archive-songs-grid .song-card {
+                    width: 100%;
+                    box-sizing: border-box;
+                    min-width: 0;
+                }
+
+                @media (max-width: 800px) {
+                    .archive-songs-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+
+                @media (max-width: 520px) {
+                    .archive-songs-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            `;
+
+            document.head.appendChild(style);
+        }
 
         function showMessage(title, description) {
             songsList.replaceChildren();
@@ -30,6 +75,18 @@
             songsList.appendChild(container);
         }
 
+        function getInitialLetter(title) {
+            const normalized = String(title || "").trim();
+
+            if (!normalized) {
+                return "#";
+            }
+
+            const firstLetter = normalized.charAt(0).toLocaleUpperCase("it");
+
+            return /^[A-ZÀ-ÖØ-Ý]$/i.test(firstLetter) ? firstLetter : "#";
+        }
+
         function renderSongs(list) {
             songsList.replaceChildren();
 
@@ -41,40 +98,88 @@
                 return;
             }
 
-            list.forEach(function (song) {
-                const link = document.createElement("a");
-                link.className = "song-card";
-                link.href = "canto.html?id=" + encodeURIComponent(song.id);
+            // Ordinamento alfabetico
+            const sortedSongs = [...list].sort(function (a, b) {
+                return String(a.title || "").localeCompare(
+                    String(b.title || ""),
+                    "it",
+                    { sensitivity: "base" }
+                );
+            });
 
-                const content = document.createElement("div");
+            // Raggruppamento per lettera iniziale
+            const groups = {};
 
-                const title = document.createElement("h2");
-                title.textContent = song.title || "Senza titolo";
+            sortedSongs.forEach(function (song) {
+                const letter = getInitialLetter(song.title);
 
-                const description = document.createElement("p");
-                description.textContent = song.description || "";
+                if (!groups[letter]) {
+                    groups[letter] = [];
+                }
 
-                const action = document.createElement("span");
-                action.textContent = "Apri →";
+                groups[letter].push(song);
+            });
 
-                content.appendChild(title);
-                content.appendChild(description);
+            const letters = Object.keys(groups).sort(function (a, b) {
+                if (a === "#") return 1;
+                if (b === "#") return -1;
 
-                link.appendChild(content);
-                link.appendChild(action);
+                return a.localeCompare(b, "it");
+            });
 
-                songsList.appendChild(link);
+            letters.forEach(function (letter) {
+
+                const section = document.createElement("section");
+                section.className = "archive-letter-group";
+
+                const heading = document.createElement("h2");
+                heading.className = "archive-letter-title";
+                heading.textContent = letter;
+
+                const grid = document.createElement("div");
+                grid.className = "archive-songs-grid";
+
+                groups[letter].forEach(function (song) {
+
+                    const link = document.createElement("a");
+                    link.className = "song-card";
+                    link.href = "canto.html?id=" + encodeURIComponent(song.id);
+
+                    const content = document.createElement("div");
+
+                    const title = document.createElement("h2");
+                    title.textContent = song.title || "Senza titolo";
+
+                    const description = document.createElement("p");
+                    description.textContent = song.description || "";
+
+                    const action = document.createElement("span");
+                    action.textContent = "Apri →";
+
+                    content.appendChild(title);
+                    content.appendChild(description);
+
+                    link.appendChild(content);
+                    link.appendChild(action);
+
+                    grid.appendChild(link);
+                });
+
+                section.appendChild(heading);
+                section.appendChild(grid);
+
+                songsList.appendChild(section);
             });
         }
 
         function filterSongs() {
             const query = searchInput
-                ? searchInput.value.trim().toLowerCase()
+                ? searchInput.value.trim().toLocaleLowerCase("it")
                 : "";
 
             const filteredSongs = songs.filter(function (song) {
-                const title = String(song.title || "").toLowerCase();
-                const description = String(song.description || "").toLowerCase();
+                const title = String(song.title || "").toLocaleLowerCase("it");
+                const description = String(song.description || "").toLocaleLowerCase("it");
 
                 return title.includes(query) || description.includes(query);
             });
@@ -130,4 +235,3 @@
     }
 
 })();
-```
