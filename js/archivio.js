@@ -1,4 +1,5 @@
 (function () {
+    "use strict";
 
     function initArchive() {
 
@@ -145,17 +146,14 @@
 
                     const content = document.createElement("div");
 
+                    // Mostra soltanto il titolo del canto
                     const title = document.createElement("h2");
                     title.textContent = song.title || "Senza titolo";
-
-                    const description = document.createElement("p");
-                    description.textContent = song.description || "";
 
                     const action = document.createElement("span");
                     action.textContent = "Apri →";
 
                     content.appendChild(title);
-                    content.appendChild(description);
                     link.appendChild(content);
                     link.appendChild(action);
 
