@@ -1,69 +1,66 @@
+
 [
   {
-    "id": 1,
-    "title": "Prova",
-    "description": "prova",
-    "liturgical_time": "Avvento",
-    "celebration": "",
-    "mass_moment": "Prova",
+    "id": 4,
+    "title": "Gloria in excelsis Deo",
+    "description": "Autore: padre Jean-Paul Lécot.\nStoria: è legato alle celebrazioni di Lourdes (indicato in alcune fonti nel contesto del centenario delle apparizioni del 1979, con edizioni note anche su catalogo Lethielleux; alcuni spartiti riportano riferimenti al 1965).\nUso liturgico: adatto alle messe solenni, domeniche fuori dai tempi forti, feste e Natale.",
     "materials": [
       {
         "category": "spartiti",
-        "original_name": "01 introduzione.pdf",
-        "stored_name": "bc23940a1989488ea6988680da300948.pdf"
-      }
-    ],
-    "parts": []
-  },
-  {
-    "id": 2,
-    "title": "Primo canto",
-    "description": "questa p la descrizione",
-    "materials": [
-      {
-        "category": "spartiti",
-        "original_name": "Domande teoriche per le prove di esame - seconda parte.pdf",
-        "stored_name": "a3be6a4135264dc0b5ff104cbea5adef.pdf"
+        "original_name": "168-gloria-lecot-NUOVO.pdf",
+        "stored_name": "4da3aa52d4da4fb2a0a54851033465e7.pdf"
       }
     ],
     "parts": [
       {
-        "part_label": "STROFA 1",
-        "part_type": "strofa",
-        "content": "Strofa 1 abla sabsdankslmfòdasfas",
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Gloria  gloria in excelsis Deo!\nGloria  gloria in excelsis Deo!",
         "position": 0
       },
       {
-        "part_label": "RITORNELLO",
-        "part_type": "ritornello",
-        "content": "Ritornello ashdahsdhausijfknkla",
+        "part_label": "STROFA",
+        "part_type": "strofa",
+        "content": "E pace in terra agli uomini amati dal Signore!\n\nNoi ti lodiamo, ti benediciamo, ti adoriamo,\nti glorifichiamo, ti rendiamo grazie\nper la tua gloria immensa,\nSignore Dio, Re del cielo, Dio Padre onnipotente.\n  \nSignore, Figlio unigenito, Gesù Cristo,\nSignore Dio, Agnello di Dio, Figlio del Padre,\ntu che togli i peccati del mondo, abbi pietà di noi,\ntu che togli i peccati del mondo,\naccogli la nostra supplica;\ntu che siedi alla destra del Padre, abbi pietà di noi.\n  \nPerché tu solo il Santo, tu solo il Signore,\ntu solo l'Altissimo:\nGesù Cristo con lo Spirito santo\nnella gloria di Dio Padre.\n\nAmen. ",
         "position": 1
       }
     ]
   },
   {
-    "id": 3,
-    "title": "Secondo canto",
-    "description": "descrizionaeaskjfaslkòd",
+    "id": 5,
+    "title": "Accogli i nostri doni",
+    "description": "Ambito liturgico: Offertorio / anno liturgico; molto usato da cori parrocchiali, animatori e gruppi giovanili.\nTemi del testo: Invocazione a Dio perché accolga l’offerta del pane e del vino «in questo misterioso incontro col tuo Figlio», chiedendone la trasformazione e concludendo con la lode al Signore «infinita sorgente della vita».\nStile musicale: Andamento lento e raccoglimento corale, spesso arrangiato con voci all’unisono o a più voci (con eventuale coretto) e accompagnamento di tastiera/chitarra.",
     "materials": [
       {
         "category": "spartiti",
-        "original_name": "LIUC_Electromagnetism_Solved_Exercises.pdf",
-        "stored_name": "bec048458a084cbc9482f88107a8859b.pdf"
+        "original_name": "accogliinostridoni.pdf",
+        "stored_name": "4e4085f662634e6d8e0bcbfef500d525.pdf"
       }
     ],
     "parts": [
       {
         "part_label": "STROFA 1",
         "part_type": "strofa",
-        "content": "strifa",
+        "content": "Accogli i nostri doni, Dio dell'universo,\nin questo misterioso incontro col tuo Figlio.\nTi offriamo il pane che Tu ci dai:\ntrasformalo in Te, Signor. ",
         "position": 0
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Benedetto nei secoli il Signore\ninfinita sorgente della vita.\nBenedetto nei secoli\nBenedetto nei secoli. ",
+        "position": 1
       },
       {
         "part_label": "STROFA 2",
         "part_type": "strofa",
-        "content": "strikfa",
-        "position": 1
+        "content": "Accogli i nostri doni, Dio dell'universo,\nin questo misterioso incontro col tuo Figlio.\nTi offriamo il vino che Tu ci dai:\ntrasformalo in Te, Signor. ",
+        "position": 2
+      },
+      {
+        "part_label": "RITORNELLO",
+        "part_type": "ritornello",
+        "content": "Benedetto nei secoli il Signore\ninfinita sorgente della vita.\nBenedetto nei secoli\nBenedetto nei secoli. ",
+        "position": 3
       }
     ]
   }
