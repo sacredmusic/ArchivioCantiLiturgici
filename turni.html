@@ -8,6 +8,82 @@
     <title>Turni animazione · Sacred Music Library</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .turni-export-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding: 18px;
+            background: var(--card-background, #f7f7f7);
+            border: 1px solid var(--border-color, #e5e5e5);
+            border-radius: 12px;
+        }
+
+        .turni-export-info {
+            font-size: 0.9rem;
+            color: var(--text-secondary, #666);
+        }
+
+        .turni-export-button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color, #263b52);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .turni-export-button:hover:not(:disabled) {
+            opacity: 0.85;
+        }
+
+        .turni-export-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .turni-month-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .turni-month-heading .turni-month-title {
+            margin: 0;
+        }
+
+        .turni-month-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .turni-month-checkbox input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-color, #263b52);
+            cursor: pointer;
+        }
+
+        @media print {
+            .turni-export-toolbar,
+            .turni-month-checkbox {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -54,6 +130,23 @@
                 </select>
             </div>
 
+            <div class="turni-export-toolbar">
+
+                <div class="turni-export-info">
+                    Seleziona i mesi che desideri inserire nel PDF.
+                </div>
+
+                <button
+                    type="button"
+                    id="export-turni-pdf"
+                    class="turni-export-button"
+                    disabled
+                >
+                    Esporta turni in PDF
+                </button>
+
+            </div>
+
             <div id="turni-list">
                 <p>Caricamento dei turni...</p>
             </div>
@@ -66,6 +159,7 @@
         <p>Sacred Music Library · Archivio Canti Liturgici</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/turni.js"></script>
 
 </body>
