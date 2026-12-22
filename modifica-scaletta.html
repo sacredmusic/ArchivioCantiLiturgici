@@ -165,11 +165,6 @@
             overflow-wrap: anywhere;
         }
 
-        .song-part:focus-within {
-            outline: 2px solid #8eacd2;
-            outline-offset: 2px;
-        }
-
         .color-solo { background: #fff2a8; }
         .color-men { background: #cceaff; }
         .color-women { background: #ffd9e8; }
@@ -309,7 +304,6 @@
     </div>
 </main>
 
-<!-- LIBRERIE PER L'ESPORTAZIONE -->
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -330,7 +324,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const COLOR_VALUES = {
         solo: "FFF2A8",
-        men: "CCE AFF".replace(/\s/g, ""),
+        men: "CCEAFF",
         women: "FFD9E8",
         none: "FFFFFF"
     };
@@ -342,7 +336,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         none: "color-none"
     };
 
-    function showMessage(text, isError) {
+    function showMessage(text, isError = false) {
         message.textContent = text;
         message.style.color = isError ? "#b42318" : "#26734d";
     }
@@ -371,7 +365,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }).replace(/^./, character => character.toUpperCase());
     }
 
-    async function loadJSON(path, optional) {
+    async function loadJSON(path, optional = false) {
         try {
             const response = await fetch(path);
 
@@ -382,15 +376,30 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             return await response.json();
         } catch (error) {
-            if (optional) return [];
+            if (optional) {
+                console.warn("Archivio facoltativo non disponibile:", path, error);
+                return [];
+            }
             throw error;
         }
     }
 
     function getSongList(data) {
         if (Array.isArray(data)) return data;
-        if (data && Array.isArray(data.songs)) return data.songs;
-        if (data && Array.isArray(data.canti)) return data.canti;
+        if (!data || typeof data !== "object") return [];
+
+        if (Array.isArray(data.songs)) return data.songs;
+        if (Array.isArray(data.canti)) return data.canti;
+
+        // Supporta anche Cantemus organizzato in sezioni.
+        if (Array.isArray(data.sections)) {
+            return data.sections.flatMap(section => {
+                if (Array.isArray(section.songs)) return section.songs;
+                if (Array.isArray(section.canti)) return section.canti;
+                return [];
+            });
+        }
+
         return [];
     }
 
@@ -472,7 +481,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 label: part.label || "Parte " + (index + 1),
                 content: part.content || "",
                 html: sanitizeHTML(part.html || part.content || ""),
-                color: part.color || "none"
+                color: COLOR_CLASSES[part.color] ? part.color : "none"
             }));
         }
 
@@ -760,7 +769,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================================
-    // ESPORTAZIONE WORD
+    // ESPORTAZIONE WORD - DUE COLONNE AUTOMATICHE
     // =====================================================
 
     function htmlToWordRuns(html, docx) {
@@ -902,35 +911,32 @@ document.addEventListener("DOMContentLoaded", async function () {
                 });
             });
 
+            const pageSettings = {
+                size: { width: 11906, height: 16838 },
+                margin: {
+                    top: 850,
+                    bottom: 850,
+                    left: 850,
+                    right: 850
+                }
+            };
+
             const doc = new Document({
                 sections: [
                     {
                         properties: {
-                            page: {
-                                size: { width: 11906, height: 16838 },
-                                margin: {
-                                    top: 850,
-                                    bottom: 850,
-                                    left: 850,
-                                    right: 850
-                                }
-                            }
+                            page: pageSettings
                         },
                         children: [titleParagraph, dateParagraph]
                     },
                     {
                         properties: {
                             type: SectionType.CONTINUOUS,
-                            column: { count: 2, space: 420 },
-                            page: {
-                                size: { width: 11906, height: 16838 },
-                                margin: {
-                                    top: 850,
-                                    bottom: 850,
-                                    left: 850,
-                                    right: 850
-                                }
-                            }
+                            column: {
+                                count: 2,
+                                space: 420
+                            },
+                            page: pageSettings
                         },
                         children: body
                     }
@@ -948,7 +954,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================================
-    // ESPORTAZIONE PDF
+    // ESPORTAZIONE PDF - DUE COLONNE E PAGINE AUTOMATICHE
     // =====================================================
 
     function getTextSegments(html) {
@@ -1034,43 +1040,187 @@ document.addEventListener("DOMContentLoaded", async function () {
             const pageWidth = 210;
             const pageHeight = 297;
             const margin = 14;
+            const topMargin = 15;
+            const bottomMargin = 14;
             const columnGap = 8;
             const columnWidth = (pageWidth - margin * 2 - columnGap) / 2;
             const columnX = [margin, margin + columnWidth + columnGap];
 
+            const contentTop = 15;
+            const contentBottom = pageHeight - bottomMargin;
+
             let column = 0;
-            let y = 15;
+            let y = contentTop;
 
-            function nextColumnOrPage(requiredHeight) {
-                if (y + requiredHeight <= pageHeight - margin) return;
-
+            function nextColumn() {
                 if (column === 0) {
                     column = 1;
-                    y = 15;
                 } else {
                     pdf.addPage();
                     column = 0;
-                    y = 15;
                 }
+
+                y = contentTop;
+            }
+
+            function ensureSpace(requiredHeight) {
+                const availableHeight = contentBottom - contentTop;
+
+                if (requiredHeight > availableHeight) {
+                    return false;
+                }
+
+                if (y + requiredHeight > contentBottom) {
+                    nextColumn();
+                }
+
+                return true;
+            }
+
+            function setFont(style, size) {
+                const fontStyle =
+                    style.bold && style.italic ? "bolditalic" :
+                    style.bold ? "bold" :
+                    style.italic ? "italic" : "normal";
+
+                pdf.setFont("helvetica", fontStyle);
+                pdf.setFontSize(size);
             }
 
             function writeHeading(text, size, color, spacingBefore, spacingAfter) {
-                nextColumnOrPage(spacingBefore + size * .45 + spacingAfter);
-                y += spacingBefore;
-
                 pdf.setFont("helvetica", "bold");
                 pdf.setFontSize(size);
-                pdf.setTextColor(...color);
 
-                const lines = pdf.splitTextToSize(text, columnWidth);
+                const lines = pdf.splitTextToSize(text || "", columnWidth);
+                const lineHeight = size * 0.45;
 
-                lines.forEach(line => {
-                    nextColumnOrPage(size * .45 + spacingAfter);
+                lines.forEach((line, index) => {
+                    const before = index === 0 ? spacingBefore : 0;
+                    ensureSpace(before + lineHeight + spacingAfter);
+
+                    y += before;
+
+                    pdf.setFont("helvetica", "bold");
+                    pdf.setFontSize(size);
+                    pdf.setTextColor(...color);
+
                     pdf.text(line, columnX[column], y);
-                    y += size * .45;
+                    y += lineHeight;
                 });
 
                 y += spacingAfter;
+            }
+
+            function wrapSegments(segments, fontSize, maxWidth) {
+                const lines = [];
+                let currentLine = [];
+                let currentWidth = 0;
+
+                function measure(text, style) {
+                    setFont(style, fontSize);
+                    return pdf.getTextWidth(text);
+                }
+
+                function pushLine() {
+                    lines.push(currentLine);
+                    currentLine = [];
+                    currentWidth = 0;
+                }
+
+                function addWord(word, style) {
+                    if (!word) return;
+
+                    let remaining = word;
+
+                    while (remaining.length) {
+                        let width = measure(remaining, style);
+
+                        if (currentWidth + width <= maxWidth) {
+                            currentLine.push({
+                                text: remaining,
+                                style,
+                                width
+                            });
+                            currentWidth += width;
+                            return;
+                        }
+
+                        if (currentLine.length) {
+                            pushLine();
+                            continue;
+                        }
+
+                        // Divide anche parole molto lunghe che non entrano
+                        // nella larghezza disponibile.
+                        let fitting = "";
+
+                        for (const character of remaining) {
+                            const candidate = fitting + character;
+
+                            if (measure(candidate, style) > maxWidth && fitting) {
+                                break;
+                            }
+
+                            fitting = candidate;
+                        }
+
+                        if (!fitting) {
+                            fitting = remaining.charAt(0);
+                        }
+
+                        width = measure(fitting, style);
+
+                        currentLine.push({
+                            text: fitting,
+                            style,
+                            width
+                        });
+
+                        currentWidth += width;
+                        remaining = remaining.slice(fitting.length);
+
+                        if (remaining.length) pushLine();
+                    }
+                }
+
+                segments.forEach(segment => {
+                    const pieces = String(segment.text).split(/(\n|\s+)/);
+
+                    pieces.forEach(piece => {
+                        if (!piece) return;
+
+                        if (piece === "\n") {
+                            pushLine();
+                            return;
+                        }
+
+                        if (/^\s+$/.test(piece)) {
+                            if (!currentLine.length) return;
+
+                            const width = measure(piece, segment);
+                            if (currentWidth + width <= maxWidth) {
+                                currentLine.push({
+                                    text: piece,
+                                    style: segment,
+                                    width
+                                });
+                                currentWidth += width;
+                            } else {
+                                pushLine();
+                            }
+
+                            return;
+                        }
+
+                        addWord(piece, segment);
+                    });
+                });
+
+                if (currentLine.length || !lines.length) {
+                    lines.push(currentLine);
+                }
+
+                return lines;
             }
 
             function writePart(part) {
@@ -1083,109 +1233,80 @@ document.addEventListener("DOMContentLoaded", async function () {
                 const padding = 3;
                 const innerWidth = columnWidth - padding * 2;
 
-                const lines = [];
-                let currentLine = [];
-                let currentWidth = 0;
-
-                function measure(text, style) {
-                    pdf.setFont(
-                        "helvetica",
-                        style.bold && style.italic ? "bolditalic" :
-                        style.bold ? "bold" :
-                        style.italic ? "italic" : "normal"
-                    );
-
-                    pdf.setFontSize(fontSize);
-                    return pdf.getTextWidth(text);
-                }
-
-                function addText(text, style) {
-                    const words = text.split(/(\s+)/);
-
-                    words.forEach(word => {
-                        if (!word) return;
-
-                        if (word === "\n") {
-                            lines.push(currentLine);
-                            currentLine = [];
-                            currentWidth = 0;
-                            return;
-                        }
-
-                        const width = measure(word, style);
-
-                        if (currentWidth + width > innerWidth && currentLine.length) {
-                            lines.push(currentLine);
-                            currentLine = [];
-                            currentWidth = 0;
-                        }
-
-                        currentLine.push({ text: word, style, width });
-                        currentWidth += width;
-                    });
-                }
-
-                segments.forEach(segment => addText(segment.text, segment));
-
-                if (currentLine.length || !lines.length) {
-                    lines.push(currentLine);
-                }
-
-                const blockHeight = lines.length * lineHeight + padding * 2 + 1;
-                nextColumnOrPage(blockHeight);
-
+                const lines = wrapSegments(segments, fontSize, innerWidth);
                 const color = COLOR_VALUES[part.color] || "FFFFFF";
 
-                if (part.color && part.color !== "none") {
+                // La parte viene divisa in blocchi di righe:
+                // ogni blocco può proseguire nella colonna o pagina successiva.
+                let lineIndex = 0;
+
+                while (lineIndex < lines.length) {
+                    const availableLines = Math.floor(
+                        (contentBottom - y - padding * 2 - 1) / lineHeight
+                    );
+
+                    if (availableLines < 1) {
+                        nextColumn();
+                        continue;
+                    }
+
+                    const remainingLines = lines.length - lineIndex;
+                    const linesInBlock = Math.min(remainingLines, availableLines);
+
+                    const blockHeight =
+                        linesInBlock * lineHeight + padding * 2 + 1;
+
                     pdf.setFillColor(
                         parseInt(color.slice(0, 2), 16),
                         parseInt(color.slice(2, 4), 16),
                         parseInt(color.slice(4, 6), 16)
                     );
 
-                    pdf.rect(
-                        columnX[column],
-                        y,
-                        columnWidth,
-                        blockHeight,
-                        "F"
-                    );
-                }
-
-                let lineY = y + padding + lineHeight * .72;
-
-                lines.forEach(line => {
-                    let x = columnX[column] + padding;
-
-                    line.forEach(segment => {
-                        const style = segment.style;
-
-                        pdf.setFont(
-                            "helvetica",
-                            style.bold && style.italic ? "bolditalic" :
-                            style.bold ? "bold" :
-                            style.italic ? "italic" : "normal"
+                    if (part.color && part.color !== "none") {
+                        pdf.rect(
+                            columnX[column],
+                            y,
+                            columnWidth,
+                            blockHeight,
+                            "F"
                         );
+                    }
 
-                        pdf.setFontSize(fontSize);
-                        pdf.setTextColor(0, 0, 0);
-                        pdf.text(segment.text, x, lineY);
+                    for (let i = 0; i < linesInBlock; i++) {
+                        const line = lines[lineIndex + i];
+                        let x = columnX[column] + padding;
+                        const lineY = y + padding + lineHeight * 0.72;
 
-                        if (style.underline) {
-                            pdf.setDrawColor(0, 0, 0);
-                            pdf.setLineWidth(.2);
-                            pdf.line(x, lineY + .5, x + segment.width, lineY + .5);
-                        }
+                        line.forEach(segment => {
+                            setFont(segment.style, fontSize);
+                            pdf.setTextColor(0, 0, 0);
+                            pdf.text(segment.text, x, lineY);
 
-                        x += segment.width;
-                    });
+                            if (segment.style.underline) {
+                                pdf.setDrawColor(0, 0, 0);
+                                pdf.setLineWidth(0.2);
+                                pdf.line(
+                                    x,
+                                    lineY + 0.5,
+                                    x + segment.width,
+                                    lineY + 0.5
+                                );
+                            }
 
-                    lineY += lineHeight;
-                });
+                            x += segment.width;
+                        });
+                    }
 
-                y += blockHeight + 2;
+                    y += blockHeight + 2;
+                    lineIndex += linesInBlock;
+
+                    if (lineIndex < lines.length) {
+                        nextColumn();
+                    }
+                }
             }
 
+            // Titolo e data occupano tutta la larghezza della prima pagina.
             pdf.setFont("helvetica", "bold");
             pdf.setFontSize(16);
             pdf.setTextColor(32, 39, 53);
@@ -1195,27 +1316,51 @@ document.addEventListener("DOMContentLoaded", async function () {
                 pageWidth - margin * 2
             );
 
+            let titleY = 16;
+
             titleLines.forEach(line => {
-                pdf.text(line, pageWidth / 2, y, { align: "center" });
-                y += 7;
+                pdf.text(line, pageWidth / 2, titleY, { align: "center" });
+                titleY += 7;
             });
 
             if (documentData.dateText) {
                 pdf.setFont("helvetica", "normal");
                 pdf.setFontSize(9);
                 pdf.setTextColor(100, 110, 125);
-                pdf.text(documentData.dateText, pageWidth / 2, y + 1, {
-                    align: "center"
-                });
+                pdf.text(
+                    documentData.dateText,
+                    pageWidth / 2,
+                    titleY + 1,
+                    { align: "center" }
+                );
             }
 
-            y += 13;
+            // Il corpo inizia sotto il titolo, nella prima colonna.
+            y = Math.max(contentTop, titleY + 10);
+            column = 0;
+
+            if (y > contentBottom - 20) {
+                pdf.addPage();
+                y = contentTop;
+            }
 
             documentData.moments.forEach(moment => {
-                writeHeading(moment.moment, 11, [49, 91, 145], 3, 2);
+                writeHeading(
+                    moment.moment,
+                    11,
+                    [49, 91, 145],
+                    3,
+                    2
+                );
 
                 if (moment.songTitle) {
-                    writeHeading(moment.songTitle, 9.5, [45, 55, 70], 0, 2);
+                    writeHeading(
+                        moment.songTitle,
+                        9.5,
+                        [45, 55, 70],
+                        0,
+                        2
+                    );
                 }
 
                 moment.parts.forEach(writePart);
@@ -1236,6 +1381,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     // AVVIO EDITOR
     // =====================================================
 
+    saveButton.disabled = true;
+    wordButton.disabled = true;
+    pdfButton.disabled = true;
+
     try {
         const songsData = await loadJSON("data/songs.json", false);
         const cantemusData = await loadJSON("data/cantemus.json", true);
@@ -1245,10 +1394,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const loaded = loadEditor(songs, cantemus);
 
-        if (!loaded) {
-            saveButton.disabled = true;
-            wordButton.disabled = true;
-            pdfButton.disabled = true;
+        if (loaded) {
+            saveButton.disabled = false;
+            wordButton.disabled = false;
+            pdfButton.disabled = false;
+        } else {
+            showMessage("Crea prima una scaletta nel compositore.", true);
         }
     } catch (error) {
         console.error(error);

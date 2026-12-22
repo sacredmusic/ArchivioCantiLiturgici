@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Componi ed esporta la scaletta musicale della celebrazione con Sacred Music Library.">
 
     <title>Scalette della Messa · Sacred Music Library</title>
 
@@ -14,8 +17,6 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* PAGINA SCALETTE */
-
         .schedule-page {
             max-width: 1250px;
         }
@@ -37,8 +38,6 @@
             color: var(--muted);
             font-size: 14px;
         }
-
-        /* BLOCCHI PRINCIPALI */
 
         .schedule-panel {
             background: white;
@@ -62,8 +61,6 @@
             margin-bottom: 22px;
         }
 
-        /* INFORMAZIONI CELEBRAZIONE */
-
         .celebration-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -78,7 +75,16 @@
             margin-bottom: 8px;
         }
 
-        /* CONTENITORE DEI 12 MOMENTI */
+        .celebration-field input {
+            width: 100%;
+            min-height: 43px;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 13px;
+        }
 
         .schedule-page #schedule-builder {
             display: grid;
@@ -88,16 +94,13 @@
             padding: 0;
             margin: 0;
             background: transparent !important;
-            background-color: transparent !important;
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
         }
 
-        /* SINGOLE SCHEDE */
-
         .schedule-page #schedule-builder .schedule-moment {
-            background: #ffffff;
+            background: #fff;
             border: 1px solid var(--border);
             border-top: 4px solid var(--gold);
             border-radius: 9px;
@@ -119,8 +122,6 @@
             font-size: 25px;
         }
 
-        /* SELEZIONE CANTI E RACCOLTE */
-
         .schedule-page .schedule-fields {
             display: grid;
             gap: 12px;
@@ -135,13 +136,15 @@
             font-weight: 700;
         }
 
-        .schedule-page .schedule-fields select {
+        .schedule-page .schedule-fields select,
+        .schedule-page .schedule-fields input {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
             font-size: 12px;
             min-height: 43px;
             background: #fcfaf7;
         }
-
-        /* STROFE E RITORNELLI */
 
         .parts-heading {
             font-size: 12px;
@@ -190,8 +193,6 @@
             background: var(--bordeaux);
             color: white;
         }
-
-        /* ORDINE DI ESECUZIONE */
 
         .selected-sequence {
             margin-top: 16px;
@@ -247,62 +248,80 @@
             border-radius: 6px;
         }
 
-        /* MOMENTI SENZA CANTO */
-
-        .schedule-page .empty-moment-option {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 15px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            font-size: 11px;
-            color: var(--muted);
-            cursor: pointer;
-        }
-
-        .schedule-page .empty-moment-option input {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-            accent-color: var(--bordeaux);
-        }
-
-        /* ESPORTAZIONE WORD */
-
         .schedule-export-actions {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
+        }
+
+        .schedule-export-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 13px 23px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .schedule-export-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .schedule-export-button svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
         }
 
         #export-word {
             background: var(--bordeaux);
             color: white;
             border: 1px solid var(--bordeaux);
-            padding: 15px 30px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
         }
 
         #export-word:hover {
             background: var(--bordeaux-light);
         }
 
-        #export-word:disabled {
+        #export-pdf {
+            background: white;
+            color: #b52d35;
+            border: 1px solid #b52d35;
+        }
+
+        #export-pdf:hover {
+            background: #fff1f1;
+        }
+
+        #edit-schedule {
+            background: white;
+            color: #92702e;
+            border: 1px solid #92702e;
+        }
+
+        #edit-schedule:hover {
+            background: #faf5e9;
+        }
+
+        .schedule-export-button:disabled {
             opacity: .6;
             cursor: wait;
+            transform: none;
         }
 
         #export-message {
+            width: 100%;
             color: var(--bordeaux);
             font-size: 12px;
+            margin-top: 8px;
         }
-
-        /* RESPONSIVE */
 
         @media (max-width: 1000px) {
             .schedule-page #schedule-builder {
@@ -320,7 +339,12 @@
                 padding: 18px;
             }
 
-            #export-word {
+            .schedule-export-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .schedule-export-button {
                 width: 100%;
             }
         }
@@ -342,9 +366,7 @@
         <nav class="main-nav">
             <a href="index.html">Home</a>
             <a href="archivio.html">Archivio canti</a>
-            <a href="scalette.html" aria-current="page">
-                Scalette della Messa
-            </a>
+            <a href="scalette.html" aria-current="page">Scalette della Messa</a>
             <a href="turni.html">Turni animazione</a>
         </nav>
 
@@ -361,7 +383,7 @@
         <p>
             Seleziona i canti dalle raccolte disponibili,
             organizza strofe e ritornelli
-            ed esporta la scaletta in Word.
+            ed esporta la scaletta nel formato desiderato.
         </p>
     </section>
 
@@ -435,14 +457,67 @@
         </h2>
 
         <p class="schedule-panel-description">
-            Scarica direttamente il documento Word
-            con i canti e i testi selezionati.
+            Esporta la scaletta in Word o PDF,
+            oppure aprila per modificarne il contenuto.
         </p>
 
         <div class="schedule-export-actions">
 
-            <button id="export-word" type="button">
-                Esporta in Word
+            <button
+                id="export-word"
+                type="button"
+                class="schedule-export-button"
+            >
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 13l2 5 2-5 2 5 2-5"/>
+                </svg>
+                Esporta Word
+            </button>
+
+            <button
+                id="export-pdf"
+                type="button"
+                class="schedule-export-button"
+            >
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 16h1.5a1.5 1.5 0 0 0 0-3H8v5"/>
+                    <path d="M14 18v-5h1a2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+                Esporta PDF
+            </button>
+
+            <button
+                id="edit-schedule"
+                type="button"
+                class="schedule-export-button"
+            >
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                </svg>
+                Modifica
             </button>
 
             <p id="export-message" aria-live="polite"></p>
@@ -457,8 +532,33 @@
     <p>Sacred Music Library · Archivio Canti Liturgici</p>
 </footer>
 
+<!-- Librerie per l'esportazione -->
+
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-<script src="js/scalette.js?v=4"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- Gestione della composizione -->
+
+<script src="js/scalette.js?v=5"></script>
+
+<!-- Esportazione Word e PDF -->
+
+<script src="js/esporta-scaletta.js?v=2"></script>
+
+<!-- Apertura editor -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const editButton = document.getElementById("edit-schedule");
+
+    if (editButton) {
+        editButton.addEventListener("click", function () {
+            window.location.href = "modifica-scaletta.html";
+        });
+    }
+});
+</script>
 
 </body>
 </html>
