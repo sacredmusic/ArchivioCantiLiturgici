@@ -6,46 +6,70 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let songs = [];
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[char];
-        });
+    function showMessage(title, description) {
+        songsList.replaceChildren();
+
+        const container = document.createElement("div");
+        container.className = "empty-state";
+
+        const heading = document.createElement("h2");
+        heading.textContent = title;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = description;
+
+        container.appendChild(heading);
+        container.appendChild(paragraph);
+
+        songsList.appendChild(container);
     }
 
     function renderSongs(list) {
 
-        if (!Array.isArray(list) || list.length === 0) {
-            songsList.innerHTML = `
-                <div class="empty-state">
-                    <h2>Nessun canto trovato</h2>
-                    <p>Prova a modificare la ricerca.</p>
-                </div>
-            `;
+        songsList.replaceChildren();
+
+        if (list.length === 0) {
+            showMessage(
+                "Nessun canto trovato",
+                "Prova a modificare la ricerca."
+            );
             return;
         }
 
-        songsList.innerHTML = list.map(song => `
-            <a class="song-card" href="canto.html?id=${encodeURIComponent(song.id)}">
-                <div>
-                    <h2>${escapeHTML(song.title)}</h2>
-                    <p>${escapeHTML(song.description || "")}</p>
-                </div>
-                <span>Apri →</span>
-            </a>
-        `).join("");
+        list.forEach(function (song) {
+
+            const link = document.createElement("a");
+            link.className = "song-card";
+            link.href = "canto.html?id=" + encodeURIComponent(song.id);
+
+            const content = document.createElement("div");
+
+            const title = document.createElement("h2");
+            title.textContent = song.title || "Senza titolo";
+
+            const description = document.createElement("p");
+            description.textContent = song.description || "";
+
+            const action = document.createElement("span");
+            action.textContent = "Apri →";
+
+            content.appendChild(title);
+            content.appendChild(description);
+
+            link.appendChild(content);
+            link.appendChild(action);
+
+            songsList.appendChild(link);
+        });
     }
 
     function filterSongs() {
 
-        const query = searchInput.value.trim().toLowerCase();
+        const query = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : "";
 
-        const filteredSongs = songs.filter(song => {
+        const filteredSongs = songs.filter(function (song) {
 
             const title = String(song.title || "").toLowerCase();
             const description = String(song.description || "").toLowerCase();
@@ -58,13 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function loadSongs() {
 
-        songsList.innerHTML = "<p>Caricamento dei canti...</p>";
+        showMessage("Caricamento dei canti...", "Attendere prego.");
 
         try {
 
-            const response = await fetch("./data/songs.json?v=" + Date.now(), {
-                cache: "no-store"
-            });
+            const response = await fetch(
+                "./data/songs.json?v=" + Date.now(),
+                { cache: "no-store" }
+            );
 
             if (!response.ok) {
                 throw new Error("Errore HTTP: " + response.status);
@@ -73,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = await response.json();
 
             if (!Array.isArray(data)) {
-                throw new Error("Il file songs.json non contiene un archivio valido.");
+                throw new Error("Formato del file songs.json non valido.");
             }
 
             songs = data;
@@ -84,13 +109,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.error("Errore caricamento archivio:", error);
 
-            songsList.innerHTML = `
-                <div class="empty-state">
-                    <h2>Errore di caricamento</h2>
-                    <p>Non è stato possibile caricare l'archivio.</p>
-                    <button onclick="location.reload()">Riprova</button>
-                </div>
-            `;
+            showMessage(
+                "Errore di caricamento",
+                "Non è stato possibile caricare i canti. Riprova più tardi."
+            );
         }
     }
 
