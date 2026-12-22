@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modifica ed esporta la scaletta musicale della celebrazione.">
+    <title>Modifica scaletta · Sacred Music Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f6f9;
+            color: #202735;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e3e7ed;
+            padding: 18px 24px;
+        }
+
+        .header-inner {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            color: #243b64;
+            font-size: 19px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #365b91;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px 50px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            color: #243b64;
+            font-size: 27px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #697586;
+            font-size: 14px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        button:hover { opacity: .88; }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { color: #fff; background: #315b91; }
+        .btn-word { color: #fff; background: #2874a9; }
+        .btn-pdf { color: #fff; background: #b94a48; }
+
+        .message {
+            min-height: 20px;
+            margin: 0 0 15px;
+            color: #26734d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .editor-paper {
+            min-height: 500px;
+            padding: 55px 65px;
+            background: #fff;
+            border: 1px solid #e0e5eb;
+            border-radius: 8px;
+            box-shadow: 0 5px 22px rgba(30, 45, 70, .06);
+        }
+
+        .document-title {
+            margin: 0 0 8px;
+            color: #202735;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .document-date {
+            margin: 0 0 35px;
+            color: #667085;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .moment {
+            margin: 0 0 28px;
+            break-inside: avoid;
+        }
+
+        .moment-heading {
+            margin: 0 0 9px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #dce2e9;
+            color: #315b91;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .song-title {
+            margin: 0 0 10px;
+            color: #333d4c;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .song-part {
+            margin: 0 0 10px;
+            padding: 12px 14px;
+            border-radius: 5px;
+            color: #111;
+            font-size: 14px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
+        .song-part:focus-within {
+            outline: 2px solid #8eacd2;
+            outline-offset: 2px;
+        }
+
+        .color-solo { background: #fff2a8; }
+        .color-men { background: #cceaff; }
+        .color-women { background: #ffd9e8; }
+        .color-none { background: #fff; }
+
+        .part-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4a5565;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .part-content {
+            min-height: 20px;
+            outline: none;
+            color: #111;
+        }
+
+        .part-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin-top: 9px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 0, 0, .10);
+        }
+
+        .part-controls button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 9px;
+            border: 1px solid rgba(0, 0, 0, .12);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .75);
+            color: #344054;
+            font-size: 11px;
+        }
+
+        .part-controls button.active {
+            border-color: #315b91;
+            background: #e5eef9;
+            color: #234b7d;
+        }
+
+        .part-controls .delete-part {
+            margin-left: auto;
+            color: #a52e2e;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            flex: 0 0 11px;
+            border: 1px solid rgba(0, 0, 0, .2);
+            border-radius: 2px;
+        }
+
+        .color-swatch-solo { background: #fff2a8; }
+        .color-swatch-men { background: #cceaff; }
+        .color-swatch-women { background: #ffd9e8; }
+        .color-swatch-none { background: #fff; }
+
+        .empty-message {
+            padding: 35px 10px;
+            color: #778294;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            header { padding: 15px; }
+
+            .header-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            main {
+                margin-top: 25px;
+                padding: 0 12px 30px;
+            }
+
+            .editor-paper { padding: 28px 18px; }
+
+            .toolbar button { flex: 1 1 100%; }
+        }
+
+        @media print {
+            header, .page-heading, .toolbar, .message, .part-controls {
+                display: none !important;
+            }
+
+            main {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .editor-paper {
+                padding: 0;
+                border: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="header-inner">
+        <a class="brand" href="index.html">Sacred Music Library</a>
+        <a class="back-link" href="componi-scaletta.html">← Torna al compositore</a>
+    </div>
+</header>
+
+<main>
+    <div class="page-heading">
+        <h1>Modifica la scaletta</h1>
+        <p>Modifica i testi, assegna i colori e prepara il documento da esportare.</p>
+    </div>
+
+    <div class="toolbar">
+        <button type="button" class="btn-primary" id="save-editor">💾 Salva modifiche</button>
+        <button type="button" class="btn-word" id="export-word">📘 Esporta Word</button>
+        <button type="button" class="btn-pdf" id="export-pdf">📕 Esporta PDF</button>
+    </div>
+
+    <div class="message" id="editor-message" aria-live="polite"></div>
+
+    <div class="editor-paper" id="editor-paper">
+        <div class="empty-message">Caricamento della scaletta...</div>
+    </div>
+</main>
+
+<!-- LIBRERIE PER L'ESPORTAZIONE -->
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    "use strict";
+
+    const CURRENT_KEY = "sml_current_schedule";
+    const EDITOR_KEY = "sml_schedule_editor";
+
+    const paper = document.getElementById("editor-paper");
+    const message = document.getElementById("editor-message");
+    const saveButton = document.getElementById("save-editor");
+    const wordButton = document.getElementById("export-word");
+    const pdfButton = document.getElementById("export-pdf");
+
+    let documentData = null;
+
+    const COLOR_VALUES = {
+        solo: "FFF2A8",
+        men: "CCE AFF".replace(/\s/g, ""),
+        women: "FFD9E8",
+        none: "FFFFFF"
+    };
+
+    const COLOR_CLASSES = {
+        solo: "color-solo",
+        men: "color-men",
+        women: "color-women",
+        none: "color-none"
+    };
+
+    function showMessage(text, isError) {
+        message.textContent = text;
+        message.style.color = isError ? "#b42318" : "#26734d";
+    }
+
+    function readJSON(key) {
+        try {
+            const value = localStorage.getItem(key);
+            return value ? JSON.parse(value) : null;
+        } catch (error) {
+            console.error("Errore lettura archivio locale:", error);
+            return null;
+        }
+    }
+
+    function formatDate(value) {
+        if (!value) return "";
+
+        const date = new Date(value + "T12:00:00");
+        if (Number.isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("it-IT", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).replace(/^./, character => character.toUpperCase());
+    }
+
+    async function loadJSON(path, optional) {
+        try {
+            const response = await fetch(path);
+
+            if (!response.ok) {
+                if (optional) return [];
+                throw new Error("Impossibile caricare " + path);
+            }
+
+            return await response.json();
+        } catch (error) {
+            if (optional) return [];
+            throw error;
+        }
+    }
+
+    function getSongList(data) {
+        if (Array.isArray(data)) return data;
+        if (data && Array.isArray(data.songs)) return data.songs;
+        if (data && Array.isArray(data.canti)) return data.canti;
+        return [];
+    }
+
+    function normalizeSong(song) {
+        const parts = Array.isArray(song.parts) ? song.parts : [];
+
+        return {
+            id: song.id,
+            title: song.title || song.titolo || "Canto senza titolo",
+            parts: parts.map((part, index) => ({
+                part_label: part.part_label || part.label || part.tipo || "Parte " + (index + 1),
+                part_type: part.part_type || part.type || "",
+                content: part.content || part.text || part.testo || "",
+                position: part.position ?? index
+            }))
+        };
+    }
+
+    function findSong(songId, songs, cantemus) {
+        let found = songs.find(song => String(song.id) === String(songId));
+
+        if (!found) {
+            found = cantemus.find(song => String(song.id) === String(songId));
+        }
+
+        return found || null;
+    }
+
+    function escapeHTML(value) {
+        return String(value || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function sanitizeHTML(html) {
+        const template = document.createElement("template");
+        template.innerHTML = html || "";
+
+        const allowedTags = new Set([
+            "B", "STRONG", "I", "EM", "U", "BR", "P", "DIV", "SPAN"
+        ]);
+
+        function cleanNode(node) {
+            Array.from(node.childNodes).forEach(child => {
+                if (child.nodeType === Node.ELEMENT_NODE) {
+                    if (!allowedTags.has(child.tagName)) {
+                        child.replaceWith(document.createTextNode(child.textContent || ""));
+                        return;
+                    }
+
+                    Array.from(child.attributes).forEach(attribute => {
+                        child.removeAttribute(attribute.name);
+                    });
+
+                    cleanNode(child);
+                } else if (child.nodeType !== Node.TEXT_NODE) {
+                    child.remove();
+                }
+            });
+        }
+
+        cleanNode(template.content);
+        return template.innerHTML;
+    }
+
+    function plainText(html) {
+        const element = document.createElement("div");
+        element.innerHTML = sanitizeHTML(html);
+        return element.innerText || element.textContent || "";
+    }
+
+    function getInitialParts(moment, songs, cantemus, oldMoment) {
+        if (oldMoment && Array.isArray(oldMoment.parts)) {
+            return oldMoment.parts.map((part, index) => ({
+                originalIndex: part.originalIndex ?? index,
+                label: part.label || "Parte " + (index + 1),
+                content: part.content || "",
+                html: sanitizeHTML(part.html || part.content || ""),
+                color: part.color || "none"
+            }));
+        }
+
+        const song = findSong(moment.songId, songs, cantemus);
+        if (!song) return [];
+
+        const normalized = normalizeSong(song);
+
+        const selected = Array.isArray(moment.selectedParts)
+            ? moment.selectedParts
+            : normalized.parts.map((_, index) => index);
+
+        return selected
+            .map(originalIndex => {
+                const part = normalized.parts[originalIndex];
+                if (!part) return null;
+
+                return {
+                    originalIndex,
+                    label: part.part_label,
+                    content: part.content,
+                    html: escapeHTML(part.content).replace(/\n/g, "<br>"),
+                    color: "none"
+                };
+            })
+            .filter(Boolean);
+    }
+
+    function loadEditor(songs, cantemus) {
+        const schedule = readJSON(CURRENT_KEY);
+
+        if (!schedule || !Array.isArray(schedule.moments)) {
+            paper.innerHTML = '<div class="empty-message">Non è stata trovata una scaletta. Torna al compositore e creane una.</div>';
+            return false;
+        }
+
+        const previous = readJSON(EDITOR_KEY);
+        const previousMoments = previous && Array.isArray(previous.moments)
+            ? previous.moments
+            : [];
+
+        const selectedMoments = schedule.moments.filter(moment =>
+            Boolean(moment.songId) || moment.includeTitle !== false
+        );
+
+        documentData = {
+            title: schedule.title || "",
+            date: schedule.date || "",
+            dateText: formatDate(schedule.date),
+
+            moments: selectedMoments.map(moment => {
+                const oldMoment = previousMoments.find(old =>
+                    old.uid && moment.uid
+                        ? old.uid === moment.uid
+                        : old.index === moment.index
+                );
+
+                const song = findSong(moment.songId, songs, cantemus);
+
+                return {
+                    uid: moment.uid,
+                    index: moment.index,
+                    moment: moment.moment || "Momento",
+                    songId: moment.songId,
+                    songTitle: song
+                        ? (song.title || song.titolo || "Canto senza titolo")
+                        : (oldMoment?.songTitle || ""),
+                    parts: getInitialParts(moment, songs, cantemus, oldMoment)
+                };
+            })
+        };
+
+        renderDocument();
+        return true;
+    }
+
+    function renderDocument() {
+        if (!documentData) return;
+
+        let html = `
+            <h1 class="document-title">${escapeHTML(documentData.title || "Scaletta della celebrazione")}</h1>
+            <p class="document-date">${escapeHTML(documentData.dateText || "")}</p>
+        `;
+
+        if (!documentData.moments.length) {
+            html += '<div class="empty-message">Non hai selezionato momenti da inserire nella scaletta.</div>';
+        }
+
+        documentData.moments.forEach((moment, momentIndex) => {
+            html += `
+                <section class="moment" data-moment-index="${momentIndex}">
+                    <h2 class="moment-heading">${escapeHTML(moment.moment)}</h2>
+                    ${moment.songTitle ? `<div class="song-title">${escapeHTML(moment.songTitle)}</div>` : ""}
+            `;
+
+            moment.parts.forEach((part, partIndex) => {
+                const color = COLOR_CLASSES[part.color] ? part.color : "none";
+
+                html += `
+                    <div class="song-part ${COLOR_CLASSES[color]}"
+                         data-part-index="${partIndex}"
+                         data-color="${color}">
+
+                        <span class="part-label">${escapeHTML(part.label)}</span>
+
+                        <div class="part-content"
+                             contenteditable="true"
+                             spellcheck="false">${sanitizeHTML(part.html || escapeHTML(part.content).replace(/\n/g, "<br>"))}</div>
+
+                        <div class="part-controls">
+                            <button type="button" data-command="bold" title="Grassetto"><b>B</b></button>
+                            <button type="button" data-command="italic" title="Corsivo"><i>I</i></button>
+                            <button type="button" data-command="underline" title="Sottolineato"><u>U</u></button>
+
+                            <button type="button" data-color="solo" class="${color === "solo" ? "active" : ""}">
+                                <span class="color-swatch color-swatch-solo"></span> Solista
+                            </button>
+
+                            <button type="button" data-color="men" class="${color === "men" ? "active" : ""}">
+                                <span class="color-swatch color-swatch-men"></span> Uomini
+                            </button>
+
+                            <button type="button" data-color="women" class="${color === "women" ? "active" : ""}">
+                                <span class="color-swatch color-swatch-women"></span> Donne
+                            </button>
+
+                            <button type="button" data-color="none" class="${color === "none" ? "active" : ""}">
+                                <span class="color-swatch color-swatch-none"></span> Nessuno
+                            </button>
+
+                            <button type="button" data-move="-1" title="Sposta in alto">↑</button>
+                            <button type="button" data-move="1" title="Sposta in basso">↓</button>
+                            <button type="button" class="delete-part" data-delete="true">Elimina</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += "</section>";
+        });
+
+        paper.innerHTML = html;
+    }
+
+    function readEditorFromDOM() {
+        if (!documentData) return false;
+
+        paper.querySelectorAll(".moment").forEach(momentElement => {
+            const momentIndex = Number(momentElement.dataset.momentIndex);
+            const moment = documentData.moments[momentIndex];
+
+            if (!moment) return;
+
+            const parts = [];
+
+            momentElement.querySelectorAll(".song-part").forEach(partElement => {
+                const partIndex = Number(partElement.dataset.partIndex);
+                const oldPart = moment.parts[partIndex];
+                const contentElement = partElement.querySelector(".part-content");
+
+                if (!oldPart || !contentElement) return;
+
+                const html = sanitizeHTML(contentElement.innerHTML);
+
+                parts.push({
+                    ...oldPart,
+                    html,
+                    content: plainText(html),
+                    color: partElement.dataset.color || "none"
+                });
+            });
+
+            moment.parts = parts;
+        });
+
+        return true;
+    }
+
+    function saveEditor() {
+        if (!documentData || !readEditorFromDOM()) {
+            showMessage("Non è presente una scaletta da salvare.", true);
+            return false;
+        }
+
+        try {
+            localStorage.setItem(EDITOR_KEY, JSON.stringify(documentData));
+            showMessage("Modifiche salvate correttamente.");
+            return true;
+        } catch (error) {
+            console.error(error);
+            showMessage("Impossibile salvare le modifiche nel browser.", true);
+            return false;
+        }
+    }
+
+    saveButton.addEventListener("click", saveEditor);
+
+    paper.addEventListener("click", function (event) {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        const partElement = button.closest(".song-part");
+        const momentElement = button.closest(".moment");
+
+        if (!partElement || !momentElement) return;
+
+        const momentIndex = Number(momentElement.dataset.momentIndex);
+        const partIndex = Number(partElement.dataset.partIndex);
+        const moment = documentData.moments[momentIndex];
+
+        if (!moment) return;
+
+        if (button.dataset.command) {
+            const content = partElement.querySelector(".part-content");
+            content.focus();
+            document.execCommand(button.dataset.command, false, null);
+            return;
+        }
+
+        if (button.dataset.color) {
+            const color = button.dataset.color;
+
+            partElement.dataset.color = color;
+            partElement.classList.remove(
+                "color-solo", "color-men", "color-women", "color-none"
+            );
+            partElement.classList.add(COLOR_CLASSES[color]);
+
+            partElement.querySelectorAll("[data-color]").forEach(control => {
+                control.classList.toggle(
+                    "active",
+                    control.dataset.color === color
+                );
+            });
+
+            return;
+        }
+
+        if (button.dataset.move) {
+            readEditorFromDOM();
+
+            const newIndex = partIndex + Number(button.dataset.move);
+
+            if (newIndex < 0 || newIndex >= moment.parts.length) return;
+
+            const [part] = moment.parts.splice(partIndex, 1);
+            moment.parts.splice(newIndex, 0, part);
+
+            renderDocument();
+            return;
+        }
+
+        if (button.dataset.delete) {
+            if (!confirm("Vuoi eliminare questa parte dalla scaletta?")) return;
+
+            readEditorFromDOM();
+            moment.parts.splice(partIndex, 1);
+            renderDocument();
+        }
+    });
+
+    function getFilename() {
+        let name = documentData?.title || "scaletta";
+        name = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        name = name.toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+        return name || "scaletta";
+    }
+
+    function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = filename;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =====================================================
+    // ESPORTAZIONE WORD
+    // =====================================================
+
+    function htmlToWordRuns(html, docx) {
+        const template = document.createElement("template");
+        template.innerHTML = sanitizeHTML(html);
+
+        const runs = [];
+
+        function walk(node, styles) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                if (node.textContent) {
+                    runs.push(new docx.TextRun({
+                        text: node.textContent,
+                        bold: styles.bold,
+                        italics: styles.italics,
+                        underline: styles.underline ? {} : undefined
+                    }));
+                }
+                return;
+            }
+
+            if (node.nodeType !== Node.ELEMENT_NODE &&
+                node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+            if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") {
+                runs.push(new docx.TextRun({ break: 1 }));
+                return;
+            }
+
+            const nextStyles = { ...styles };
+
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.tagName === "B" || node.tagName === "STRONG") nextStyles.bold = true;
+                if (node.tagName === "I" || node.tagName === "EM") nextStyles.italics = true;
+                if (node.tagName === "U") nextStyles.underline = true;
+            }
+
+            Array.from(node.childNodes).forEach(child => walk(child, nextStyles));
+
+            if (node.nodeType === Node.ELEMENT_NODE &&
+                (node.tagName === "P" || node.tagName === "DIV") &&
+                node.nextSibling) {
+                runs.push(new docx.TextRun({ break: 1 }));
+            }
+        }
+
+        walk(template.content, {
+            bold: false,
+            italics: false,
+            underline: false
+        });
+
+        return runs.length ? runs : [new docx.TextRun("")];
+    }
+
+    async function exportWord() {
+        if (!saveEditor()) return;
+
+        if (!window.docx) {
+            showMessage("La libreria Word non è disponibile. Controlla la connessione e ricarica la pagina.", true);
+            return;
+        }
+
+        try {
+            const {
+                Document,
+                Packer,
+                Paragraph,
+                TextRun,
+                AlignmentType,
+                ShadingType,
+                SectionType
+            } = window.docx;
+
+            const titleParagraph = new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 120 },
+                children: [
+                    new TextRun({
+                        text: documentData.title || "Scaletta della celebrazione",
+                        bold: true,
+                        size: 32
+                    })
+                ]
+            });
+
+            const dateParagraph = new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 450 },
+                children: [
+                    new TextRun({
+                        text: documentData.dateText || "",
+                        size: 21,
+                        color: "666666"
+                    })
+                ]
+            });
+
+            const body = [];
+
+            documentData.moments.forEach(moment => {
+                body.push(new Paragraph({
+                    text: moment.moment,
+                    heading: "Heading2",
+                    spacing: { before: 220, after: 100 },
+                    keepNext: true
+                }));
+
+                if (moment.songTitle) {
+                    body.push(new Paragraph({
+                        children: [
+                            new TextRun({
+                                text: moment.songTitle,
+                                bold: true,
+                                size: 22
+                            })
+                        ],
+                        spacing: { after: 100 },
+                        keepNext: true
+                    }));
+                }
+
+                moment.parts.forEach(part => {
+                    const fill = COLOR_VALUES[part.color] || "FFFFFF";
+
+                    body.push(new Paragraph({
+                        children: htmlToWordRuns(
+                            part.html || escapeHTML(part.content).replace(/\n/g, "<br>"),
+                            window.docx
+                        ),
+                        shading: {
+                            type: ShadingType.CLEAR,
+                            fill,
+                            color: "auto"
+                        },
+                        indent: { left: 100, right: 100 },
+                        spacing: { before: 50, after: 130 }
+                    }));
+                });
+            });
+
+            const doc = new Document({
+                sections: [
+                    {
+                        properties: {
+                            page: {
+                                size: { width: 11906, height: 16838 },
+                                margin: {
+                                    top: 850,
+                                    bottom: 850,
+                                    left: 850,
+                                    right: 850
+                                }
+                            }
+                        },
+                        children: [titleParagraph, dateParagraph]
+                    },
+                    {
+                        properties: {
+                            type: SectionType.CONTINUOUS,
+                            column: { count: 2, space: 420 },
+                            page: {
+                                size: { width: 11906, height: 16838 },
+                                margin: {
+                                    top: 850,
+                                    bottom: 850,
+                                    left: 850,
+                                    right: 850
+                                }
+                            }
+                        },
+                        children: body
+                    }
+                ]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            downloadBlob(blob, getFilename() + ".docx");
+
+            showMessage("Documento Word creato correttamente.");
+        } catch (error) {
+            console.error("Errore esportazione Word:", error);
+            showMessage("Si è verificato un errore durante la creazione del documento Word.", true);
+        }
+    }
+
+    // =====================================================
+    // ESPORTAZIONE PDF
+    // =====================================================
+
+    function getTextSegments(html) {
+        const template = document.createElement("template");
+        template.innerHTML = sanitizeHTML(html);
+
+        const segments = [];
+
+        function walk(node, styles) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                if (node.textContent) {
+                    segments.push({
+                        text: node.textContent,
+                        bold: styles.bold,
+                        italic: styles.italic,
+                        underline: styles.underline
+                    });
+                }
+                return;
+            }
+
+            if (node.nodeType !== Node.ELEMENT_NODE &&
+                node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+
+            if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") {
+                segments.push({
+                    text: "\n",
+                    bold: false,
+                    italic: false,
+                    underline: false
+                });
+                return;
+            }
+
+            const next = { ...styles };
+
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.tagName === "B" || node.tagName === "STRONG") next.bold = true;
+                if (node.tagName === "I" || node.tagName === "EM") next.italic = true;
+                if (node.tagName === "U") next.underline = true;
+            }
+
+            Array.from(node.childNodes).forEach(child => walk(child, next));
+
+            if (node.nodeType === Node.ELEMENT_NODE &&
+                (node.tagName === "P" || node.tagName === "DIV") &&
+                node.nextSibling) {
+                segments.push({
+                    text: "\n",
+                    bold: false,
+                    italic: false,
+                    underline: false
+                });
+            }
+        }
+
+        walk(template.content, {
+            bold: false,
+            italic: false,
+            underline: false
+        });
+
+        return segments;
+    }
+
+    function exportPDF() {
+        if (!saveEditor()) return;
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            showMessage("La libreria PDF non è disponibile. Controlla la connessione e ricarica la pagina.", true);
+            return;
+        }
+
+        try {
+            const { jsPDF } = window.jspdf;
+
+            const pdf = new jsPDF({
+                orientation: "portrait",
+                unit: "mm",
+                format: "a4"
+            });
+
+            const pageWidth = 210;
+            const pageHeight = 297;
+            const margin = 14;
+            const columnGap = 8;
+            const columnWidth = (pageWidth - margin * 2 - columnGap) / 2;
+            const columnX = [margin, margin + columnWidth + columnGap];
+
+            let column = 0;
+            let y = 15;
+
+            function nextColumnOrPage(requiredHeight) {
+                if (y + requiredHeight <= pageHeight - margin) return;
+
+                if (column === 0) {
+                    column = 1;
+                    y = 15;
+                } else {
+                    pdf.addPage();
+                    column = 0;
+                    y = 15;
+                }
+            }
+
+            function writeHeading(text, size, color, spacingBefore, spacingAfter) {
+                nextColumnOrPage(spacingBefore + size * .45 + spacingAfter);
+                y += spacingBefore;
+
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(size);
+                pdf.setTextColor(...color);
+
+                const lines = pdf.splitTextToSize(text, columnWidth);
+
+                lines.forEach(line => {
+                    nextColumnOrPage(size * .45 + spacingAfter);
+                    pdf.text(line, columnX[column], y);
+                    y += size * .45;
+                });
+
+                y += spacingAfter;
+            }
+
+            function writePart(part) {
+                const segments = getTextSegments(
+                    part.html || escapeHTML(part.content).replace(/\n/g, "<br>")
+                );
+
+                const fontSize = 9.5;
+                const lineHeight = 4.6;
+                const padding = 3;
+                const innerWidth = columnWidth - padding * 2;
+
+                const lines = [];
+                let currentLine = [];
+                let currentWidth = 0;
+
+                function measure(text, style) {
+                    pdf.setFont(
+                        "helvetica",
+                        style.bold && style.italic ? "bolditalic" :
+                        style.bold ? "bold" :
+                        style.italic ? "italic" : "normal"
+                    );
+
+                    pdf.setFontSize(fontSize);
+                    return pdf.getTextWidth(text);
+                }
+
+                function addText(text, style) {
+                    const words = text.split(/(\s+)/);
+
+                    words.forEach(word => {
+                        if (!word) return;
+
+                        if (word === "\n") {
+                            lines.push(currentLine);
+                            currentLine = [];
+                            currentWidth = 0;
+                            return;
+                        }
+
+                        const width = measure(word, style);
+
+                        if (currentWidth + width > innerWidth && currentLine.length) {
+                            lines.push(currentLine);
+                            currentLine = [];
+                            currentWidth = 0;
+                        }
+
+                        currentLine.push({ text: word, style, width });
+                        currentWidth += width;
+                    });
+                }
+
+                segments.forEach(segment => addText(segment.text, segment));
+
+                if (currentLine.length || !lines.length) {
+                    lines.push(currentLine);
+                }
+
+                const blockHeight = lines.length * lineHeight + padding * 2 + 1;
+                nextColumnOrPage(blockHeight);
+
+                const color = COLOR_VALUES[part.color] || "FFFFFF";
+
+                if (part.color && part.color !== "none") {
+                    pdf.setFillColor(
+                        parseInt(color.slice(0, 2), 16),
+                        parseInt(color.slice(2, 4), 16),
+                        parseInt(color.slice(4, 6), 16)
+                    );
+
+                    pdf.rect(
+                        columnX[column],
+                        y,
+                        columnWidth,
+                        blockHeight,
+                        "F"
+                    );
+                }
+
+                let lineY = y + padding + lineHeight * .72;
+
+                lines.forEach(line => {
+                    let x = columnX[column] + padding;
+
+                    line.forEach(segment => {
+                        const style = segment.style;
+
+                        pdf.setFont(
+                            "helvetica",
+                            style.bold && style.italic ? "bolditalic" :
+                            style.bold ? "bold" :
+                            style.italic ? "italic" : "normal"
+                        );
+
+                        pdf.setFontSize(fontSize);
+                        pdf.setTextColor(0, 0, 0);
+                        pdf.text(segment.text, x, lineY);
+
+                        if (style.underline) {
+                            pdf.setDrawColor(0, 0, 0);
+                            pdf.setLineWidth(.2);
+                            pdf.line(x, lineY + .5, x + segment.width, lineY + .5);
+                        }
+
+                        x += segment.width;
+                    });
+
+                    lineY += lineHeight;
+                });
+
+                y += blockHeight + 2;
+            }
+
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(16);
+            pdf.setTextColor(32, 39, 53);
+
+            const titleLines = pdf.splitTextToSize(
+                documentData.title || "Scaletta della celebrazione",
+                pageWidth - margin * 2
+            );
+
+            titleLines.forEach(line => {
+                pdf.text(line, pageWidth / 2, y, { align: "center" });
+                y += 7;
+            });
+
+            if (documentData.dateText) {
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(9);
+                pdf.setTextColor(100, 110, 125);
+                pdf.text(documentData.dateText, pageWidth / 2, y + 1, {
+                    align: "center"
+                });
+            }
+
+            y += 13;
+
+            documentData.moments.forEach(moment => {
+                writeHeading(moment.moment, 11, [49, 91, 145], 3, 2);
+
+                if (moment.songTitle) {
+                    writeHeading(moment.songTitle, 9.5, [45, 55, 70], 0, 2);
+                }
+
+                moment.parts.forEach(writePart);
+            });
+
+            pdf.save(getFilename() + ".pdf");
+            showMessage("Documento PDF creato correttamente.");
+        } catch (error) {
+            console.error("Errore esportazione PDF:", error);
+            showMessage("Si è verificato un errore durante la creazione del PDF.", true);
+        }
+    }
+
+    wordButton.addEventListener("click", exportWord);
+    pdfButton.addEventListener("click", exportPDF);
+
+    // =====================================================
+    // AVVIO EDITOR
+    // =====================================================
+
+    try {
+        const songsData = await loadJSON("data/songs.json", false);
+        const cantemusData = await loadJSON("data/cantemus.json", true);
+
+        const songs = getSongList(songsData);
+        const cantemus = getSongList(cantemusData);
+
+        const loaded = loadEditor(songs, cantemus);
+
+        if (!loaded) {
+            saveButton.disabled = true;
+            wordButton.disabled = true;
+            pdfButton.disabled = true;
+        }
+    } catch (error) {
+        console.error(error);
+
+        paper.innerHTML = `
+            <div class="empty-message">
+                Non è stato possibile caricare i dati della scaletta.
+                <br>Controlla di aver creato e salvato una scaletta nel compositore.
+            </div>
+        `;
+
+        showMessage("Errore durante il caricamento della scaletta.", true);
+    }
+});
+</script>
+</body>
+</html>
