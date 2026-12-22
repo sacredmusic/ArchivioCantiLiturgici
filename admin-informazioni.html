@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -184,6 +185,23 @@
             color: #888;
             background: #faf8f4;
             border-radius: 8px;
+        }
+
+        .libretto-item {
+            background: #f8f0ec;
+            border: 1px solid #d9c4b8;
+        }
+
+        .libretto-label {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: #70283b;
+            color: white;
+            font-size: .68rem;
+            font-weight: 700;
+            vertical-align: middle;
         }
 
         .info-actions {
@@ -420,6 +438,7 @@
 
     const DATA_URL = "./data/informazioni.json";
     const SONGS_URL = "./data/songs.json";
+    const LIBRETTO_TITLE = "Libretto";
 
     let information = {
         celebrants: [],
@@ -493,6 +512,40 @@
         };
     }
 
+    /*
+     * LIBRETTO:
+     * - Deve esistere sempre.
+     * - Contiene automaticamente tutti i canti dell'archivio.
+     * - Non può essere eliminato o rinominato.
+     */
+    function ensureLibretto() {
+        let libretto = information.collections.find(collection =>
+            collection.title.toLocaleLowerCase("it") ===
+            LIBRETTO_TITLE.toLocaleLowerCase("it")
+        );
+
+        if (!libretto) {
+            libretto = {
+                title: LIBRETTO_TITLE,
+                description: "Tutti i canti presenti nell'Archivio canti.",
+                songIds: []
+            };
+
+            information.collections.unshift(libretto);
+        } else {
+            libretto.title = LIBRETTO_TITLE;
+
+            if (!libretto.description) {
+                libretto.description =
+                    "Tutti i canti presenti nell'Archivio canti.";
+            }
+        }
+
+        const allSongIds = songs.map(song => String(song.id));
+
+        libretto.songIds = [...new Set(allSongIds)];
+    }
+
     async function loadData() {
         try {
             const responses = await Promise.all([
@@ -525,8 +578,16 @@
             };
 
             songs = songsData;
+
+            ensureLibretto();
+
             renderAll();
-            showStatus("Informazioni e canti caricati correttamente.");
+
+            showStatus(
+                "Dati caricati. Libretto contiene " +
+                songs.length + (songs.length === 1 ? " canto." : " canti.") +
+                " Scarica informazioni.json per salvare l'associazione."
+            );
 
         } catch (error) {
             console.error(error);
@@ -697,14 +758,22 @@
         if (!information.collections.length) {
             const empty = document.createElement("div");
             empty.className = "info-empty";
-            empty.textContent = "Nessuna raccolta aggiuntiva inserita.";
+            empty.textContent = "Nessuna raccolta inserita.";
             container.appendChild(empty);
             return;
         }
 
         information.collections.forEach((collection, index) => {
+            const isLibretto =
+                collection.title.toLocaleLowerCase("it") ===
+                LIBRETTO_TITLE.toLocaleLowerCase("it");
+
             const item = document.createElement("div");
             item.className = "info-item";
+
+            if (isLibretto) {
+                item.classList.add("libretto-item");
+            }
 
             const details = document.createElement("div");
 
@@ -712,11 +781,19 @@
             title.className = "info-item-name";
             title.textContent = collection.title;
 
+            if (isLibretto) {
+                const badge = document.createElement("span");
+                badge.className = "libretto-label";
+                badge.textContent = "RACCOLTA PRINCIPALE";
+                title.appendChild(badge);
+            }
+
             const description = document.createElement("div");
             description.className = "info-item-description";
             description.textContent =
                 (collection.description || "Nessuna descrizione") +
-                " · " + collection.songIds.length + " canti";
+                " · " + collection.songIds.length +
+                (collection.songIds.length === 1 ? " canto" : " canti");
 
             details.appendChild(title);
             details.appendChild(description);
@@ -724,17 +801,26 @@
             const actions = document.createElement("div");
             actions.className = "info-item-actions";
 
-            actions.appendChild(createButton(
-                "Modifica",
-                "info-button-secondary",
-                () => editCollection(index)
-            ));
+            if (isLibretto) {
+                const automatic = document.createElement("span");
+                automatic.style.color = "#70283b";
+                automatic.style.fontSize = ".8rem";
+                automatic.style.fontWeight = "600";
+                automatic.textContent = "Gestione automatica";
+                actions.appendChild(automatic);
+            } else {
+                actions.appendChild(createButton(
+                    "Modifica",
+                    "info-button-secondary",
+                    () => editCollection(index)
+                ));
 
-            actions.appendChild(createButton(
-                "Elimina",
-                "info-button-danger",
-                () => deleteCollection(index)
-            ));
+                actions.appendChild(createButton(
+                    "Elimina",
+                    "info-button-danger",
+                    () => deleteCollection(index)
+                ));
+            }
 
             item.appendChild(details);
             item.appendChild(actions);
@@ -757,6 +843,12 @@
     function editCollection(index) {
         const collection = information.collections[index];
 
+        if (collection.title.toLocaleLowerCase("it") ===
+            LIBRETTO_TITLE.toLocaleLowerCase("it")) {
+            showStatus("Il Libretto è una raccolta automatica e non può essere modificato.");
+            return;
+        }
+
         editingCollection = index;
         selectedSongIds = new Set(collection.songIds.map(String));
 
@@ -776,6 +868,12 @@
     function deleteCollection(index) {
         const collection = information.collections[index];
 
+        if (collection.title.toLocaleLowerCase("it") ===
+            LIBRETTO_TITLE.toLocaleLowerCase("it")) {
+            showStatus("Il Libretto non può essere eliminato.");
+            return;
+        }
+
         if (!confirm('Eliminare la raccolta "' + collection.title + '"?')) {
             return;
         }
@@ -794,6 +892,12 @@
             .value.trim();
 
         if (!title) return;
+
+        if (title.toLocaleLowerCase("it") ===
+            LIBRETTO_TITLE.toLocaleLowerCase("it")) {
+            showStatus("Il nome Libretto è riservato alla raccolta principale.");
+            return;
+        }
 
         const duplicate = information.collections.some((item, index) =>
             item.title.toLowerCase() === title.toLowerCase() &&
@@ -858,6 +962,8 @@
     );
 
     document.getElementById("download-json").addEventListener("click", () => {
+        ensureLibretto();
+
         const blob = new Blob(
             [JSON.stringify(information, null, 2)],
             { type: "application/json" }
@@ -875,7 +981,7 @@
 
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        showStatus("File scaricato. Sostituiscilo nella cartella data.");
+        showStatus("File scaricato. Libretto contiene tutti i canti dell'archivio.");
     });
 
     document.getElementById("reload-data").addEventListener("click", () => {

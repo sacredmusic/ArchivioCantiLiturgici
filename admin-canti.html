@@ -169,9 +169,7 @@ body {
     cursor: not-allowed;
 }
 
-.back-button {
-    margin-bottom: 20px;
-}
+.back-button { margin-bottom: 20px; }
 
 .search-box {
     position: relative;
@@ -390,20 +388,58 @@ body {
 .collection-checks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding: 14px;
+    gap: 12px;
+    padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
+    background: #fffdf9;
 }
 
 .collection-check {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
-    font-size: 11px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    font-size: 12px;
+    cursor: pointer;
 }
 
-.collection-check input { accent-color: var(--wine); }
+.collection-check input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    accent-color: var(--wine);
+    cursor: pointer;
+}
+
+.collection-check span {
+    overflow-wrap: anywhere;
+}
+
+.collection-check.libretto {
+    grid-column: 1 / -1;
+    border-color: var(--gold);
+    background: #f8f3e9;
+}
+
+.collection-check.libretto strong {
+    color: var(--wine);
+}
+
+.collection-check.libretto input {
+    cursor: not-allowed;
+}
+
+.collection-help {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
 
 .material-row {
     display: flex;
@@ -473,6 +509,7 @@ body {
     .form-grid { grid-template-columns: 1fr; }
     .full { grid-column: auto; }
     .collection-checks { grid-template-columns: 1fr; }
+    .collection-check.libretto { grid-column: auto; }
     .results-heading { align-items: flex-start; flex-direction: column; }
 }
 </style>
@@ -505,7 +542,6 @@ body {
 
     <div id="global-status" class="status hidden" role="status"></div>
 
-    <!-- SCHERMATA INIZIALE -->
     <section id="home-screen" class="panel">
         <h2>Che cosa vuoi fare?</h2>
 
@@ -526,7 +562,6 @@ body {
         </div>
     </section>
 
-    <!-- GESTIONE CANTI -->
     <section id="management-screen" class="panel hidden">
         <button type="button" class="button back-button" id="management-back">← Torna al menu</button>
 
@@ -562,7 +597,6 @@ body {
         </div>
     </section>
 
-    <!-- EDITOR -->
     <section id="editor-screen" class="panel hidden">
         <button type="button" class="button back-button" id="editor-back">← Torna indietro</button>
 
@@ -581,13 +615,19 @@ body {
                 <textarea id="song-description" placeholder="Descrizione del canto..."></textarea>
             </div>
 
-            <div class="field">
-                <label>Raccolte di appartenenza</label>
-                <div id="collection-options" class="collection-checks"></div>
-                <small style="color:var(--muted);font-size:10px;">
-                    Puoi associare lo stesso canto a più raccolte.
-                </small>
-            </div>
+            <h3 class="section-subtitle">Raccolte di appartenenza</h3>
+
+            <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px;">
+                Seleziona tutte le raccolte in cui vuoi inserire questo canto.
+                Puoi associarlo contemporaneamente a più raccolte.
+            </p>
+
+            <div id="collection-options" class="collection-checks"></div>
+
+            <p class="collection-help">
+                Il Libretto contiene automaticamente tutti i canti dell'archivio.
+                Non è necessario selezionarlo: viene mantenuto sempre attivo.
+            </p>
 
             <h3 class="section-subtitle">Materiali già presenti</h3>
             <div id="existing-materials"></div>
@@ -623,7 +663,6 @@ body {
         </form>
     </section>
 
-    <!-- PUBBLICAZIONE -->
     <section class="panel">
         <h2>Pubblicazione</h2>
         <p style="font-size:12px;line-height:1.7;color:var(--muted);">
@@ -659,6 +698,14 @@ const $ = id => document.getElementById(id);
 let songs = [];
 let information = {};
 let pendingFiles = [];
+
+/*
+ * I file caricati vengono conservati anche dopo il salvataggio
+ * del singolo canto, così da poterli includere successivamente
+ * nel pacchetto ZIP.
+ */
+let pendingUploadFiles = [];
+
 let editingSongId = null;
 let previousScreen = "home";
 let selectedCollectionIndex = null;
@@ -691,6 +738,45 @@ function showScreen(name) {
         $(screen + "-screen").classList.toggle("hidden", screen !== name);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function isLibretto(collection) {
+    return String(collection?.title || "").trim().toLocaleLowerCase("it") === "libretto";
+}
+
+/*
+ * Garantisce l'esistenza del Libretto e vi inserisce tutti i canti.
+ * La funzione viene eseguita dopo il caricamento dei dati.
+ */
+function ensureLibretto() {
+    let libretto = information.collections.find(isLibretto);
+
+    if (!libretto) {
+        libretto = {
+            title: "Libretto",
+            description: "Tutti i canti presenti nell'Archivio canti.",
+            songIds: []
+        };
+        information.collections.unshift(libretto);
+    }
+
+    libretto.title = "Libretto";
+
+    if (!libretto.description) {
+        libretto.description = "Tutti i canti presenti nell'Archivio canti.";
+    }
+
+    if (!Array.isArray(libretto.songIds)) {
+        libretto.songIds = [];
+    }
+
+    libretto.songIds = songs.map(song => song.id);
+
+    return libretto;
+}
+
+function getLibrettoIndex() {
+    return information.collections.findIndex(isLibretto);
 }
 
 async function loadData() {
@@ -728,6 +814,8 @@ async function loadData() {
                 : []
         };
 
+        ensureLibretto();
+
         ready = true;
         renderCollections();
     } catch (error) {
@@ -739,6 +827,8 @@ async function loadData() {
 function renderCollections() {
     const container = $("collections-grid");
     container.replaceChildren();
+
+    ensureLibretto();
 
     const allButton = createCollectionButton("Tutti i canti", songs.length, -1);
     container.appendChild(allButton);
@@ -752,20 +842,6 @@ function renderCollections() {
             createCollectionButton(collection.title || "Raccolta senza titolo", count, index)
         );
     });
-
-    const assigned = new Set();
-
-    information.collections.forEach(collection => {
-        collection.songIds.forEach(id => assigned.add(String(id)));
-    });
-
-    const unassignedCount = songs.filter(song => !assigned.has(String(song.id))).length;
-
-    if (unassignedCount > 0) {
-        container.appendChild(
-            createCollectionButton("Canti non assegnati", unassignedCount, -2)
-        );
-    }
 
     renderCollectionOptions();
 }
@@ -783,33 +859,47 @@ function createCollectionButton(title, count, index) {
     return button;
 }
 
+/*
+ * Nell'editor vengono mostrate tutte le raccolte.
+ * Libretto è sempre spuntato e non modificabile.
+ */
 function renderCollectionOptions(selected = []) {
     const container = $("collection-options");
     container.replaceChildren();
+
+    ensureLibretto();
+
+    information.collections.forEach((collection, index) => {
+        const libretto = isLibretto(collection);
+
+        const label = document.createElement("label");
+        label.className = "collection-check" + (libretto ? " libretto" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = String(index);
+
+        checkbox.checked = libretto || selected.includes(index);
+        checkbox.disabled = libretto;
+
+        const span = document.createElement("span");
+
+        if (libretto) {
+            span.innerHTML = "<strong>Libretto</strong> · Tutti i canti";
+        } else {
+            span.textContent = collection.title || "Raccolta senza titolo";
+        }
+
+        label.append(checkbox, span);
+        container.appendChild(label);
+    });
 
     if (!information.collections.length) {
         const message = document.createElement("p");
         message.className = "empty";
         message.textContent = "Non sono ancora state create raccolte. Puoi crearle dalla sezione Informazioni.";
         container.appendChild(message);
-        return;
     }
-
-    information.collections.forEach((collection, index) => {
-        const label = document.createElement("label");
-        label.className = "collection-check";
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = String(index);
-        checkbox.checked = selected.includes(index);
-
-        const span = document.createElement("span");
-        span.textContent = collection.title || "Raccolta senza titolo";
-
-        label.append(checkbox, span);
-        container.appendChild(label);
-    });
 }
 
 function selectCollection(index) {
@@ -823,15 +913,6 @@ function selectCollection(index) {
 
     if (index === -1) {
         filtered = [...songs];
-    } else if (index === -2) {
-        const assigned = new Set();
-
-        information.collections.forEach(collection => {
-            collection.songIds.forEach(id => assigned.add(String(id)));
-        });
-
-        filtered = songs.filter(song => !assigned.has(String(song.id)));
-        title = "Canti non assegnati";
     } else {
         const collection = information.collections[index];
 
@@ -928,9 +1009,9 @@ function searchAllSongs() {
 function getCollectionsForSong(song) {
     return information.collections
         .map((collection, index) => ({ collection, index }))
-        .filter(item => item.collection.songIds.some(
-            id => String(id) === String(song.id)
-        ))
+        .filter(item => !isLibretto(item.collection) &&
+            item.collection.songIds.some(id => String(id) === String(song.id))
+        )
         .map(item => item.index);
 }
 
@@ -1121,7 +1202,14 @@ function renderPendingMaterials() {
         remove.className = "button danger";
         remove.textContent = "Rimuovi";
         remove.addEventListener("click", () => {
+            const removed = pendingFiles[index];
+
             pendingFiles.splice(index, 1);
+
+            pendingUploadFiles = pendingUploadFiles.filter(
+                item => item.stored_name !== removed.stored_name
+            );
+
             renderPendingMaterials();
         });
 
@@ -1163,19 +1251,37 @@ function addMaterial() {
         return;
     }
 
-    pendingFiles.push({
+    const entry = {
         file,
         category,
         original_name: file.name,
         stored_name: createStoredName(file)
-    });
+    };
+
+    pendingFiles.push(entry);
+    pendingUploadFiles.push(entry);
 
     $("material-file").value = "";
     renderPendingMaterials();
     hideStatus();
 }
 
-function resetEditor() {
+/*
+ * clearUploads=true viene usato quando si annulla l'editor.
+ * Dopo un salvataggio, invece, i file devono rimanere disponibili
+ * per la creazione del pacchetto ZIP.
+ */
+function resetEditor(clearUploads = true) {
+    if (clearUploads) {
+        const currentNames = new Set(
+            pendingFiles.map(item => item.stored_name)
+        );
+
+        pendingUploadFiles = pendingUploadFiles.filter(
+            item => !currentNames.has(item.stored_name)
+        );
+    }
+
     editingSongId = null;
     pendingFiles = [];
 
@@ -1222,10 +1328,15 @@ function editSong(id) {
     showScreen("editor");
 }
 
+/*
+ * Aggiorna le associazioni senza mai rimuovere il canto dal Libretto.
+ */
 function updateCollectionLinks(songId, indexes) {
     const id = String(songId);
 
     information.collections.forEach(collection => {
+        if (isLibretto(collection)) return;
+
         collection.songIds = collection.songIds.filter(
             value => String(value) !== id
         );
@@ -1233,12 +1344,14 @@ function updateCollectionLinks(songId, indexes) {
 
     indexes.forEach(index => {
         const collection = information.collections[index];
-        if (!collection) return;
+        if (!collection || isLibretto(collection)) return;
 
         if (!collection.songIds.some(value => String(value) === id)) {
             collection.songIds.push(songId);
         }
     });
+
+    ensureLibretto();
 }
 
 function saveSong(event) {
@@ -1271,10 +1384,17 @@ function saveSong(event) {
     }
 
     const parts = collectParts();
-    const collectionIndexes = [...$("collection-options").querySelectorAll("input:checked")]
+
+    const collectionIndexes = [
+        ...$("collection-options").querySelectorAll("input:checked")
+    ]
+        .filter(input => !input.disabled)
         .map(input => Number(input.value));
 
-    if (editingSongId !== null) {
+    let savedId;
+    let wasEditing = editingSongId !== null;
+
+    if (wasEditing) {
         const index = songs.findIndex(
             item => String(item.id) === String(editingSongId)
         );
@@ -1292,7 +1412,7 @@ function saveSong(event) {
             parts
         };
 
-        updateCollectionLinks(songs[index].id, collectionIndexes);
+        savedId = songs[index].id;
     } else {
         const numericIds = songs.map(song => Number(song.id)).filter(Number.isFinite);
         const newId = numericIds.length ? Math.max(...numericIds) + 1 : 1;
@@ -1305,18 +1425,22 @@ function saveSong(event) {
             parts
         });
 
-        updateCollectionLinks(newId, collectionIndexes);
+        savedId = newId;
     }
 
-    pendingFiles = [];
+    updateCollectionLinks(savedId, collectionIndexes);
 
     showStatus(
-        editingSongId !== null
+        wasEditing
             ? "Modifiche salvate nella sessione."
             : "Nuovo canto aggiunto nella sessione."
     );
 
-    resetEditor();
+    /*
+     * Non cancelliamo pendingUploadFiles: i file appena caricati
+     * devono restare disponibili per la creazione dello ZIP.
+     */
+    resetEditor(false);
     renderCollections();
     showScreen(previousScreen);
 }
@@ -1341,6 +1465,7 @@ function deleteSong(id) {
         );
     });
 
+    ensureLibretto();
     renderCollections();
 
     if (!$("global-search").value.trim() && selectedCollectionIndex !== null) {
@@ -1388,6 +1513,8 @@ async function createZip() {
     button.textContent = "Preparazione...";
 
     try {
+        ensureLibretto();
+
         const zip = new JSZip();
 
         zip.file("data/songs.json", JSON.stringify(songs, null, 2));
@@ -1395,7 +1522,25 @@ async function createZip() {
 
         const pdfFolder = zip.folder("pdf");
 
-        for (const item of pendingFiles) {
+        /*
+         * Inseriamo nello ZIP solo i nuovi file che risultano
+         * effettivamente ancora associati a un canto.
+         */
+        const referencedFiles = new Set();
+
+        songs.forEach(song => {
+            (song.materials || []).forEach(material => {
+                if (material.stored_name) {
+                    referencedFiles.add(material.stored_name);
+                }
+            });
+        });
+
+        const filesToInclude = pendingUploadFiles.filter(item =>
+            referencedFiles.has(item.stored_name)
+        );
+
+        for (const item of filesToInclude) {
             pdfFolder.file(item.stored_name, item.file);
         }
 
@@ -1418,7 +1563,9 @@ async function createZip() {
         setTimeout(() => URL.revokeObjectURL(url), 2000);
 
         status.textContent =
-            "Pacchetto creato. Contiene songs.json, informazioni.json e i nuovi materiali caricati. Inseriscilo in importazione/pacchetto.zip.";
+            "Pacchetto creato. Contiene songs.json, informazioni.json e " +
+            filesToInclude.length +
+            " nuovi materiali. Inseriscilo in importazione/pacchetto.zip.";
 
         status.className = "status success";
         status.classList.remove("hidden");
