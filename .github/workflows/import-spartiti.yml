@@ -29,19 +29,27 @@ jobs:
           mkdir -p importazione/estratto
           unzip -o importazione/pacchetto.zip -d importazione/estratto
 
-          mkdir -p pdf data
+          mkdir -p uploads data
 
           if [ -d "importazione/estratto/pdf" ]; then
-            cp -a importazione/estratto/pdf/. pdf/
+            cp -a importazione/estratto/pdf/. uploads/
           fi
 
           if [ -d "importazione/estratto/data" ]; then
             cp -a importazione/estratto/data/. data/
           fi
 
+      - name: Verifica i JSON
+        run: |
+          for file in data/songs.json data/cantemus.json; do
+            if [ -f "$file" ]; then
+              python -m json.tool "$file" > /dev/null
+            fi
+          done
+
       - name: Controlla i file estratti
         run: |
-          if [ -z "$(find pdf data -type f -print -quit)" ]; then
+          if [ -z "$(find uploads data -type f -print -quit)" ]; then
             echo "Il pacchetto non contiene file validi."
             exit 1
           fi
@@ -51,7 +59,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A -- pdf data
+          git add -A -- uploads data
 
           if git diff --cached --quiet; then
             echo "Nessuna modifica da pubblicare."

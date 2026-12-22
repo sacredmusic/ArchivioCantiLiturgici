@@ -6,13 +6,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     const params = new URLSearchParams(window.location.search);
     const songId = params.get("id");
 
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function getUploadUrl(filename) {
+        return "uploads/" + encodeURIComponent(filename);
+    }
+
     if (!songId) {
         songDetail.innerHTML = "<h2>Canto non specificato</h2>";
         return;
     }
 
     try {
-
         const response = await fetch("data/songs.json");
 
         if (!response.ok) {
@@ -20,7 +35,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         const songs = await response.json();
-
         const song = songs.find(item => String(item.id) === songId);
 
         if (!song) {
@@ -28,12 +42,26 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        const materialsHTML = (song.materials || []).map(material => `
-            <div class="material-card">
-                <h3>${escapeHTML(material.original_name)}</h3>
-                <p>${escapeHTML(material.category)}</p>
-            </div>
-        `).join("");
+        const materialsHTML = (song.materials || []).map(material => {
+            const filename = material.stored_name || "";
+            const hasFile = Boolean(filename);
+
+            return `
+                <div class="material-card">
+                    <h3>${escapeHTML(material.original_name || "Materiale")}</h3>
+                    <p>${escapeHTML(material.category || "")}</p>
+                    ${
+                        hasFile
+                            ? `<a href="${getUploadUrl(filename)}"
+                                  target="_blank"
+                                  rel="noopener noreferrer">
+                                  Apri materiale
+                               </a>`
+                            : `<p>File non ancora caricato.</p>`
+                    }
+                </div>
+            `;
+        }).join("");
 
         const partsHTML = (song.parts || []).map(part => `
             <div class="lyric-part">
@@ -73,26 +101,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         `;
 
     } catch (error) {
-
         console.error(error);
 
         songDetail.innerHTML = `
             <h2>Errore di caricamento</h2>
             <p>Non è stato possibile visualizzare il canto.</p>
         `;
-    }
-
-    function escapeHTML(value) {
-
-        return String(value).replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[char];
-        });
     }
 
 });
