@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -56,6 +55,60 @@
             font: inherit;
         }
 
+        .collection-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .collection-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #d8cfc4;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .collection-songs {
+            max-height: 330px;
+            overflow-y: auto;
+            border: 1px solid #e8dfd3;
+            border-radius: 8px;
+            padding: 12px;
+            background: #faf8f4;
+        }
+
+        .collection-song {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px;
+            border-bottom: 1px solid #eee6dc;
+            cursor: pointer;
+        }
+
+        .collection-song:last-child {
+            border-bottom: none;
+        }
+
+        .collection-song input {
+            width: auto;
+            flex: none;
+        }
+
+        .collection-song span {
+            color: #40332e;
+            font-size: .92rem;
+        }
+
+        .collection-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .info-button {
             border: none;
             border-radius: 7px;
@@ -106,6 +159,12 @@
             font-weight: 600;
             color: #40332e;
             overflow-wrap: anywhere;
+        }
+
+        .info-item-description {
+            margin-top: 5px;
+            font-size: .85rem;
+            color: #777;
         }
 
         .info-item-actions {
@@ -195,30 +254,27 @@
     <section class="page-heading">
         <p class="eyebrow">AREA AMMINISTRATORE</p>
         <h1>Informazioni</h1>
-        <p>
-            Gestisci le persone, i gruppi e le parrocchie
-            utilizzati nell'organizzazione delle celebrazioni.
-        </p>
+        <p>Gestisci le informazioni e le raccolte dell'Archivio canti.</p>
     </section>
 
     <section class="info-dashboard">
 
         <p class="info-intro">
-            Le informazioni inserite in questa pagina saranno disponibili
-            automaticamente nelle altre sezioni del pannello amministratore.
+            Le modifiche saranno disponibili sul sito dopo
+            la pubblicazione del file informazioni.json aggiornato.
         </p>
+
+        <!-- CELEBRANTI -->
 
         <div class="info-card">
             <h2>Celebranti</h2>
-
             <p class="info-card-description">
                 Gestisci l'elenco dei sacerdoti e dei celebranti.
             </p>
 
             <form class="info-form" id="celebrant-form">
                 <input type="text" id="celebrant-name"
-                       placeholder="Nome e cognome del celebrante"
-                       autocomplete="off" required>
+                       placeholder="Nome e cognome del celebrante" required>
 
                 <button type="submit" class="info-button info-button-primary"
                         id="celebrant-submit">Aggiungi celebrante</button>
@@ -230,18 +286,17 @@
             <div class="info-list" id="celebrants-list"></div>
         </div>
 
+        <!-- GRUPPI -->
+
         <div class="info-card">
             <h2>Gruppi di animazione</h2>
-
             <p class="info-card-description">
-                Gestisci cori, gruppi musicali e singole persone
-                incaricate dell'animazione.
+                Gestisci cori, gruppi musicali e persone incaricate dell'animazione.
             </p>
 
             <form class="info-form" id="group-form">
                 <input type="text" id="group-name"
-                       placeholder="Nome del gruppo o della persona"
-                       autocomplete="off" required>
+                       placeholder="Nome del gruppo o della persona" required>
 
                 <button type="submit" class="info-button info-button-primary"
                         id="group-submit">Aggiungi gruppo</button>
@@ -253,18 +308,17 @@
             <div class="info-list" id="groups-list"></div>
         </div>
 
+        <!-- PARROCCHIE -->
+
         <div class="info-card">
             <h2>Parrocchie</h2>
-
             <p class="info-card-description">
-                Gestisci l'elenco delle parrocchie disponibili
-                per l'organizzazione delle celebrazioni.
+                Gestisci le parrocchie disponibili per le celebrazioni.
             </p>
 
             <form class="info-form" id="parish-form">
                 <input type="text" id="parish-name"
-                       placeholder="Nome della parrocchia"
-                       autocomplete="off" required>
+                       placeholder="Nome della parrocchia" required>
 
                 <button type="submit" class="info-button info-button-primary"
                         id="parish-submit">Aggiungi parrocchia</button>
@@ -276,6 +330,65 @@
             <div class="info-list" id="parishes-list"></div>
         </div>
 
+        <!-- RACCOLTE -->
+
+        <div class="info-card">
+            <h2>Raccolte dell'Archivio canti</h2>
+
+            <p class="info-card-description">
+                Crea raccolte personalizzate e seleziona i canti
+                già presenti nell'archivio.
+            </p>
+
+            <form id="collection-form" class="collection-form">
+
+                <input
+                    type="text"
+                    id="collection-title"
+                    placeholder="Nome della raccolta"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="collection-description"
+                    placeholder="Descrizione della raccolta"
+                    maxlength="250"
+                >
+
+                <input
+                    type="search"
+                    id="collection-search"
+                    placeholder="Cerca un canto da aggiungere..."
+                >
+
+                <div id="collection-songs" class="collection-songs">
+                    Caricamento canti...
+                </div>
+
+                <div class="collection-actions">
+                    <button type="submit"
+                            id="collection-submit"
+                            class="info-button info-button-primary">
+                        Aggiungi raccolta
+                    </button>
+
+                    <button type="button"
+                            id="collection-cancel"
+                            class="info-button info-button-secondary"
+                            hidden>
+                        Annulla
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="info-list" id="collections-list"></div>
+        </div>
+
+        <!-- ESPORTAZIONE -->
+
         <div class="info-actions">
             <button type="button" class="info-button info-button-primary"
                     id="download-json">Scarica informazioni.json</button>
@@ -284,13 +397,13 @@
                     id="reload-data">Ricarica dati</button>
         </div>
 
-        <p class="info-status" id="status-message"></p>
+        <p class="info-status" id="status-message" role="status" aria-live="polite"></p>
 
         <div class="info-note">
             <strong>Come pubblicare le modifiche:</strong>
-            scarica il file <strong>informazioni.json</strong> e sostituiscilo
-            nella cartella <strong>data</strong> del progetto in PyCharm.
-            Successivamente potrai pubblicare le modifiche con GitHub Desktop.
+            scarica <strong>informazioni.json</strong>, sostituiscilo
+            nella cartella <strong>data</strong> del progetto
+            e pubblica tramite GitHub Desktop.
         </div>
 
     </section>
@@ -302,15 +415,24 @@
 </footer>
 
 <script>
+(function () {
+    "use strict";
+
     const DATA_URL = "./data/informazioni.json";
+    const SONGS_URL = "./data/songs.json";
 
     let information = {
         celebrants: [],
         groups: [],
-        parishes: []
+        parishes: [],
+        collections: []
     };
 
-    let editing = {
+    let songs = [];
+    let selectedSongIds = new Set();
+    let editingCollection = null;
+
+    const editing = {
         celebrants: null,
         groups: null,
         parishes: null
@@ -325,8 +447,7 @@
             list: "celebrants-list",
             addLabel: "Aggiungi celebrante",
             editLabel: "Salva modifica",
-            empty: "Nessun celebrante inserito.",
-            singular: "celebrante"
+            empty: "Nessun celebrante inserito."
         },
         groups: {
             form: "group-form",
@@ -336,8 +457,7 @@
             list: "groups-list",
             addLabel: "Aggiungi gruppo",
             editLabel: "Salva modifica",
-            empty: "Nessun gruppo di animazione inserito.",
-            singular: "gruppo"
+            empty: "Nessun gruppo inserito."
         },
         parishes: {
             form: "parish-form",
@@ -347,8 +467,7 @@
             list: "parishes-list",
             addLabel: "Aggiungi parrocchia",
             editLabel: "Salva modifica",
-            empty: "Nessuna parrocchia inserita.",
-            singular: "parrocchia"
+            empty: "Nessuna parrocchia inserita."
         }
     };
 
@@ -358,44 +477,81 @@
         statusMessage.textContent = message;
     }
 
-    async function loadInformation() {
-        try {
-            const response = await fetch(DATA_URL + "?t=" + Date.now());
+    function normalizeCollection(collection) {
+        if (!collection || typeof collection !== "object") return null;
 
-            if (!response.ok) {
-                throw new Error("File non trovato");
+        const title = String(collection.title || "").trim();
+
+        if (!title) return null;
+
+        return {
+            title: title,
+            description: String(collection.description || "").trim(),
+            songIds: Array.isArray(collection.songIds)
+                ? collection.songIds
+                : []
+        };
+    }
+
+    async function loadData() {
+        try {
+            const responses = await Promise.all([
+                fetch(DATA_URL + "?t=" + Date.now()),
+                fetch(SONGS_URL + "?t=" + Date.now())
+            ]);
+
+            if (!responses[0].ok || !responses[1].ok) {
+                throw new Error("Impossibile caricare i dati.");
             }
 
-            const data = await response.json();
+            const infoData = await responses[0].json();
+            const songsData = await responses[1].json();
+
+            if (!Array.isArray(songsData)) {
+                throw new Error("Formato songs.json non valido.");
+            }
 
             information = {
-                celebrants: Array.isArray(data.celebrants) ? data.celebrants : [],
-                groups: Array.isArray(data.groups) ? data.groups : [],
-                parishes: Array.isArray(data.parishes) ? data.parishes : []
+                ...infoData,
+                celebrants: Array.isArray(infoData.celebrants)
+                    ? infoData.celebrants : [],
+                groups: Array.isArray(infoData.groups)
+                    ? infoData.groups : [],
+                parishes: Array.isArray(infoData.parishes)
+                    ? infoData.parishes : [],
+                collections: Array.isArray(infoData.collections)
+                    ? infoData.collections.map(normalizeCollection).filter(Boolean)
+                    : []
             };
 
+            songs = songsData;
             renderAll();
-            showStatus("Informazioni caricate correttamente.");
+            showStatus("Informazioni e canti caricati correttamente.");
 
         } catch (error) {
-            information = {
-                celebrants: [],
-                groups: [],
-                parishes: []
-            };
-
-            renderAll();
-            showStatus("Impossibile caricare il file. Puoi comunque creare gli elenchi e scaricare il JSON.");
+            console.error(error);
+            showStatus(
+                "Errore nel caricamento dei dati. Controlla informazioni.json e songs.json."
+            );
         }
+    }
+
+    function createButton(text, className, handler) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "info-button " + className;
+        button.textContent = text;
+        button.addEventListener("click", handler);
+        return button;
     }
 
     function renderList(type) {
         const config = configurations[type];
         const container = document.getElementById(config.list);
 
-        container.innerHTML = "";
+        container.replaceChildren();
 
-        if (information[type].length === 0) {
+        if (!information[type].length) {
             const empty = document.createElement("div");
             empty.className = "info-empty";
             empty.textContent = config.empty;
@@ -414,30 +570,22 @@
             const actions = document.createElement("div");
             actions.className = "info-item-actions";
 
-            const editButton = document.createElement("button");
-            editButton.type = "button";
-            editButton.className = "info-button info-button-secondary";
-            editButton.textContent = "Modifica";
-            editButton.addEventListener("click", () => editItem(type, index));
+            actions.appendChild(createButton(
+                "Modifica",
+                "info-button-secondary",
+                () => editItem(type, index)
+            ));
 
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button";
-            deleteButton.className = "info-button info-button-danger";
-            deleteButton.textContent = "Elimina";
-            deleteButton.addEventListener("click", () => deleteItem(type, index));
-
-            actions.appendChild(editButton);
-            actions.appendChild(deleteButton);
+            actions.appendChild(createButton(
+                "Elimina",
+                "info-button-danger",
+                () => deleteItem(type, index)
+            ));
 
             item.appendChild(label);
             item.appendChild(actions);
-
             container.appendChild(item);
         });
-    }
-
-    function renderAll() {
-        Object.keys(configurations).forEach(renderList);
     }
 
     function resetForm(type) {
@@ -460,16 +608,11 @@
     }
 
     function deleteItem(type, index) {
-        const name = information[type][index];
-
-        if (!confirm("Vuoi eliminare \"" + name + "\" dall'elenco?")) {
-            return;
-        }
+        if (!confirm("Vuoi eliminare questo elemento?")) return;
 
         information[type].splice(index, 1);
         resetForm(type);
-        renderAll();
-
+        renderList(type);
         showStatus("Elemento eliminato. Ricorda di scaricare il JSON.");
     }
 
@@ -477,31 +620,212 @@
         event.preventDefault();
 
         const config = configurations[type];
-        const input = document.getElementById(config.input);
-        const name = input.value.trim();
+        const name = document.getElementById(config.input).value.trim();
 
         if (!name) return;
 
         const duplicate = information[type].some((item, index) =>
-            item.toLowerCase() === name.toLowerCase() &&
+            String(item).toLowerCase() === name.toLowerCase() &&
             index !== editing[type]
         );
 
         if (duplicate) {
-            showStatus("Questo elemento è già presente nell'elenco.");
+            showStatus("Questo elemento è già presente.");
             return;
         }
 
         if (editing[type] !== null) {
             information[type][editing[type]] = name;
-            showStatus(config.singular + " modificato. Ricorda di scaricare il JSON.");
         } else {
             information[type].push(name);
-            showStatus(config.singular + " aggiunto. Ricorda di scaricare il JSON.");
         }
 
         resetForm(type);
-        renderAll();
+        renderList(type);
+        showStatus("Modifica effettuata. Ricorda di scaricare il JSON.");
+    }
+
+    function renderSongSelection() {
+        const container = document.getElementById("collection-songs");
+        const query = document.getElementById("collection-search")
+            .value.trim().toLocaleLowerCase("it");
+
+        container.replaceChildren();
+
+        const filtered = songs
+            .filter(song => String(song.title || "")
+                .toLocaleLowerCase("it").includes(query))
+            .sort((a, b) => String(a.title || "")
+                .localeCompare(String(b.title || ""), "it"));
+
+        if (!filtered.length) {
+            container.textContent = "Nessun canto trovato.";
+            return;
+        }
+
+        filtered.forEach(song => {
+            const label = document.createElement("label");
+            label.className = "collection-song";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = selectedSongIds.has(String(song.id));
+
+            checkbox.addEventListener("change", () => {
+                const id = String(song.id);
+
+                if (checkbox.checked) {
+                    selectedSongIds.add(id);
+                } else {
+                    selectedSongIds.delete(id);
+                }
+            });
+
+            const text = document.createElement("span");
+            text.textContent = song.title || "Senza titolo";
+
+            label.appendChild(checkbox);
+            label.appendChild(text);
+            container.appendChild(label);
+        });
+    }
+
+    function renderCollections() {
+        const container = document.getElementById("collections-list");
+        container.replaceChildren();
+
+        if (!information.collections.length) {
+            const empty = document.createElement("div");
+            empty.className = "info-empty";
+            empty.textContent = "Nessuna raccolta aggiuntiva inserita.";
+            container.appendChild(empty);
+            return;
+        }
+
+        information.collections.forEach((collection, index) => {
+            const item = document.createElement("div");
+            item.className = "info-item";
+
+            const details = document.createElement("div");
+
+            const title = document.createElement("div");
+            title.className = "info-item-name";
+            title.textContent = collection.title;
+
+            const description = document.createElement("div");
+            description.className = "info-item-description";
+            description.textContent =
+                (collection.description || "Nessuna descrizione") +
+                " · " + collection.songIds.length + " canti";
+
+            details.appendChild(title);
+            details.appendChild(description);
+
+            const actions = document.createElement("div");
+            actions.className = "info-item-actions";
+
+            actions.appendChild(createButton(
+                "Modifica",
+                "info-button-secondary",
+                () => editCollection(index)
+            ));
+
+            actions.appendChild(createButton(
+                "Elimina",
+                "info-button-danger",
+                () => deleteCollection(index)
+            ));
+
+            item.appendChild(details);
+            item.appendChild(actions);
+            container.appendChild(item);
+        });
+    }
+
+    function resetCollectionForm() {
+        editingCollection = null;
+        selectedSongIds.clear();
+
+        document.getElementById("collection-form").reset();
+        document.getElementById("collection-submit").textContent =
+            "Aggiungi raccolta";
+        document.getElementById("collection-cancel").hidden = true;
+
+        renderSongSelection();
+    }
+
+    function editCollection(index) {
+        const collection = information.collections[index];
+
+        editingCollection = index;
+        selectedSongIds = new Set(collection.songIds.map(String));
+
+        document.getElementById("collection-title").value = collection.title;
+        document.getElementById("collection-description").value =
+            collection.description;
+
+        document.getElementById("collection-submit").textContent =
+            "Salva modifica";
+        document.getElementById("collection-cancel").hidden = false;
+
+        document.getElementById("collection-search").value = "";
+        renderSongSelection();
+        document.getElementById("collection-title").focus();
+    }
+
+    function deleteCollection(index) {
+        const collection = information.collections[index];
+
+        if (!confirm('Eliminare la raccolta "' + collection.title + '"?')) {
+            return;
+        }
+
+        information.collections.splice(index, 1);
+        resetCollectionForm();
+        renderCollections();
+        showStatus("Raccolta eliminata. Ricorda di scaricare il JSON.");
+    }
+
+    function saveCollection(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("collection-title").value.trim();
+        const description = document.getElementById("collection-description")
+            .value.trim();
+
+        if (!title) return;
+
+        const duplicate = information.collections.some((item, index) =>
+            item.title.toLowerCase() === title.toLowerCase() &&
+            index !== editingCollection
+        );
+
+        if (duplicate) {
+            showStatus("Esiste già una raccolta con questo nome.");
+            return;
+        }
+
+        const collection = {
+            title: title,
+            description: description,
+            songIds: [...selectedSongIds]
+        };
+
+        if (editingCollection !== null) {
+            information.collections[editingCollection] = collection;
+        } else {
+            information.collections.push(collection);
+        }
+
+        resetCollectionForm();
+        renderCollections();
+        showStatus("Raccolta salvata. Ricorda di scaricare il JSON.");
+    }
+
+    function renderAll() {
+        Object.keys(configurations).forEach(renderList);
+        renderSongSelection();
+        renderCollections();
     }
 
     Object.keys(configurations).forEach(type => {
@@ -518,12 +842,26 @@
         );
     });
 
-    document.getElementById("download-json").addEventListener("click", function() {
-        const json = JSON.stringify(information, null, 2);
+    document.getElementById("collection-form").addEventListener(
+        "submit",
+        saveCollection
+    );
 
-        const blob = new Blob([json], {
-            type: "application/json"
-        });
+    document.getElementById("collection-cancel").addEventListener(
+        "click",
+        resetCollectionForm
+    );
+
+    document.getElementById("collection-search").addEventListener(
+        "input",
+        renderSongSelection
+    );
+
+    document.getElementById("download-json").addEventListener("click", () => {
+        const blob = new Blob(
+            [JSON.stringify(information, null, 2)],
+            { type: "application/json" }
+        );
 
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -535,21 +873,23 @@
         link.click();
         link.remove();
 
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        showStatus("File informazioni.json scaricato. Sostituiscilo nella cartella data del progetto.");
+        showStatus("File scaricato. Sostituiscilo nella cartella data.");
     });
 
-    document.getElementById("reload-data").addEventListener("click", function() {
-        if (!confirm("Ricaricare il file dal progetto? Le modifiche non ancora scaricate andranno perse.")) {
+    document.getElementById("reload-data").addEventListener("click", () => {
+        if (!confirm("Ricaricare i dati? Le modifiche non esportate andranno perse.")) {
             return;
         }
 
         Object.keys(configurations).forEach(resetForm);
-        loadInformation();
+        resetCollectionForm();
+        loadData();
     });
 
-    loadInformation();
+    loadData();
+})();
 </script>
 
 </body>

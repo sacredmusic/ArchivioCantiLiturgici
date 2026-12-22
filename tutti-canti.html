@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tutti i canti · Sacred Music Library</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="archivio.html" aria-current="page">Archivio canti</a>
+            <a href="scalette.html">Scalette della Messa</a>
+            <a href="turni.html">Turni animazione</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+
+        <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+        <h1>Tutti i canti</h1>
+
+        <p>
+            Consulta e ricerca tutti i canti liturgici
+            presenti nell'archivio.
+        </p>
+
+        <a href="archivio.html" class="button">
+            ← Torna alle raccolte
+        </a>
+
+    </section>
+
+    <section class="archive-section">
+
+        <div class="search-container">
+            <input
+                type="search"
+                id="search-song"
+                placeholder="Cerca un canto..."
+                aria-label="Cerca un canto"
+            >
+        </div>
+
+        <div id="songs-list">
+            <p>Caricamento dei canti...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>Sacred Music Library · Archivio Canti Liturgici</p>
+</footer>
+
+<script src="js/archivio.js"></script>
+
+</body>
+</html>

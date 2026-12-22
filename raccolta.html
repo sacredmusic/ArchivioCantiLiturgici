@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raccolta · Sacred Music Library</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .collection-back {
+            display: inline-block;
+            margin-top: 22px;
+        }
+
+        .collection-search {
+            margin: 30px 0;
+        }
+
+        .collection-search input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            border: 1px solid var(--border, #ddd);
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .collection-song-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            padding: 22px;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            border-radius: 9px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .collection-song-card:hover {
+            border-color: var(--bordeaux, #722f37);
+            transform: translateY(-2px);
+        }
+
+        .collection-song-card h2 {
+            color: var(--bordeaux, #722f37);
+            font-size: 23px;
+            margin: 0 0 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .collection-song-card p {
+            color: var(--muted, #666);
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .collection-song-card span {
+            margin-top: 15px;
+            color: var(--bordeaux, #722f37);
+            font-weight: 600;
+        }
+
+        .collection-message {
+            padding: 22px;
+            color: var(--muted, #666);
+            background: #faf8f4;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .collection-grid {
+                gap: 12px;
+            }
+
+            .collection-song-card {
+                padding: 14px;
+            }
+
+            .collection-song-card h2 {
+                font-size: 19px;
+            }
+
+            .collection-song-card p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="archivio.html" aria-current="page">Archivio canti</a>
+            <a href="scalette.html">Scalette della Messa</a>
+            <a href="turni.html">Turni animazione</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+        <h1 id="collection-title">Caricamento raccolta...</h1>
+
+        <p id="collection-description"></p>
+
+        <a href="archivio.html" class="button collection-back">
+            ← Torna alle raccolte
+        </a>
+    </section>
+
+    <section class="collection-search">
+        <input
+            type="search"
+            id="search-collection-song"
+            placeholder="Cerca un canto nella raccolta..."
+            aria-label="Cerca un canto nella raccolta"
+        >
+    </section>
+
+    <section id="collection-songs" class="collection-grid"></section>
+
+    <p id="collection-status" role="status" aria-live="polite"></p>
+
+</main>
+
+<footer class="site-footer">
+    <p>Sacred Music Library · Archivio Canti Liturgici</p>
+</footer>
+
+<script>
+(function () {
+    "use strict";
+
+    const titleElement = document.getElementById("collection-title");
+    const descriptionElement = document.getElementById("collection-description");
+    const songsContainer = document.getElementById("collection-songs");
+    const statusElement = document.getElementById("collection-status");
+    const searchInput = document.getElementById("search-collection-song");
+
+    let collectionSongs = [];
+
+    function showMessage(message) {
+        songsContainer.replaceChildren();
+        statusElement.textContent = message;
+    }
+
+    function renderSongs() {
+        songsContainer.replaceChildren();
+        statusElement.textContent = "";
+
+        const query = searchInput.value.trim().toLocaleLowerCase("it");
+
+        const filtered = collectionSongs
+            .filter(song => {
+                const title = String(song.title || "").toLocaleLowerCase("it");
+                const description = String(song.description || "")
+                    .toLocaleLowerCase("it");
+
+                return title.includes(query) || description.includes(query);
+            })
+            .sort((a, b) => String(a.title || "")
+                .localeCompare(String(b.title || ""), "it"));
+
+        if (!filtered.length) {
+            showMessage(
+                query
+                    ? "Nessun canto corrisponde alla ricerca."
+                    : "Questa raccolta non contiene ancora canti."
+            );
+            return;
+        }
+
+        filtered.forEach(song => {
+            const card = document.createElement("a");
+            card.className = "collection-song-card";
+            card.href = "canto.html?id=" + encodeURIComponent(song.id);
+
+            const content = document.createElement("div");
+
+            const heading = document.createElement("h2");
+            heading.textContent = song.title || "Senza titolo";
+
+            const description = document.createElement("p");
+            description.textContent = song.description || "";
+
+            const action = document.createElement("span");
+            action.textContent = "Apri →";
+
+            content.appendChild(heading);
+            content.appendChild(description);
+
+            card.appendChild(content);
+            card.appendChild(action);
+
+            songsContainer.appendChild(card);
+        });
+    }
+
+    async function loadCollection() {
+        const params = new URLSearchParams(window.location.search);
+        const rawId = params.get("id");
+
+        if (rawId === null || !/^\d+$/.test(rawId)) {
+            titleElement.textContent = "Raccolta non trovata";
+            showMessage("Il collegamento alla raccolta non è valido.");
+            return;
+        }
+
+        const collectionIndex = Number(rawId);
+
+        try {
+            const [infoResponse, songsResponse] = await Promise.all([
+                fetch("./data/informazioni.json?t=" + Date.now(),
+                      { cache: "no-store" }),
+                fetch("./data/songs.json?t=" + Date.now(),
+                      { cache: "no-store" })
+            ]);
+
+            if (!infoResponse.ok || !songsResponse.ok) {
+                throw new Error("Errore nel caricamento dei dati.");
+            }
+
+            const infoData = await infoResponse.json();
+            const songsData = await songsResponse.json();
+
+            const collections = Array.isArray(infoData.collections)
+                ? infoData.collections
+                : [];
+
+            if (!Number.isSafeInteger(collectionIndex) ||
+                collectionIndex >= collections.length) {
+                titleElement.textContent = "Raccolta non trovata";
+                showMessage("La raccolta richiesta non esiste.");
+                return;
+            }
+
+            if (!Array.isArray(songsData)) {
+                throw new Error("Formato songs.json non valido.");
+            }
+
+            const collection = collections[collectionIndex];
+
+            if (!collection || typeof collection !== "object") {
+                titleElement.textContent = "Raccolta non trovata";
+                showMessage("La raccolta richiesta non è valida.");
+                return;
+            }
+
+            titleElement.textContent = collection.title || "Raccolta";
+            descriptionElement.textContent = collection.description || "";
+
+            document.title =
+                (collection.title || "Raccolta") + " · Sacred Music Library";
+
+            const ids = new Set(
+                Array.isArray(collection.songIds)
+                    ? collection.songIds.map(String)
+                    : []
+            );
+
+            collectionSongs = songsData.filter(song =>
+                ids.has(String(song.id))
+            );
+
+            renderSongs();
+
+        } catch (error) {
+            console.error("Errore caricamento raccolta:", error);
+            titleElement.textContent = "Errore di caricamento";
+            showMessage("Impossibile caricare la raccolta. Riprova più tardi.");
+        }
+    }
+
+    searchInput.addEventListener("input", renderSongs);
+
+    loadCollection();
+})();
+</script>
+
+</body>
+</html>

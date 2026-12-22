@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -6,62 +5,226 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Archivio canti · Sacred Music Library</title>
-
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .archive-navigation {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin: 35px 0 50px;
+        }
+
+        .archive-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 190px;
+            padding: 30px;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .archive-card:hover {
+            border-color: var(--bordeaux, #722f37);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .archive-card:focus-visible {
+            outline: 3px solid #c69b48;
+            outline-offset: 3px;
+        }
+
+        .archive-card .card-symbol {
+            font-size: 32px;
+            color: var(--bordeaux, #722f37);
+            margin-bottom: 15px;
+        }
+
+        .archive-card h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 27px;
+            color: var(--bordeaux, #722f37);
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .archive-card p {
+            font-size: 13px;
+            color: var(--muted, #666);
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        #dynamic-collections {
+            display: contents;
+        }
+
+        #collections-status {
+            color: var(--muted, #666);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .archive-navigation {
+                gap: 12px;
+            }
+
+            .archive-card {
+                min-height: 160px;
+                padding: 18px 10px;
+            }
+
+            .archive-card .card-symbol {
+                font-size: 27px;
+                margin-bottom: 10px;
+            }
+
+            .archive-card h2 {
+                font-size: 22px;
+            }
+
+            .archive-card p {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header class="site-header">
-        <div class="header-inner">
+<header class="site-header">
+    <div class="header-inner">
 
-            <a href="index.html" class="brand">
-                <span class="brand-symbol">♫</span>
-                <span class="brand-text"><strong>SML</strong></span>
-            </a>
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
 
-            <nav class="main-nav">
-                <a href="index.html">Home</a>
-                <a href="archivio.html">Archivio canti</a>
-                <a href="cantemus.html">Cantemus Domino</a>
-                <a href="scalette.html">Scalette della Messa</a>
-            </nav>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="archivio.html" aria-current="page">Archivio canti</a>
+            <a href="scalette.html">Scalette della Messa</a>
+            <a href="turni.html">Turni animazione</a>
+        </nav>
 
-        </div>
-    </header>
+    </div>
+</header>
 
-    <main class="page-container">
+<main class="page-container">
 
-        <section class="page-heading">
-            <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-            <h1>Archivio canti</h1>
+    <section class="page-heading">
+        <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+        <h1>Archivio canti</h1>
+
+        <p>
+            Esplora le raccolte musicali e consulta
+            i canti disponibili per la liturgia.
+        </p>
+    </section>
+
+    <section class="archive-navigation">
+
+        <!-- TUTTI I CANTI -->
+
+        <a href="tutti-canti.html" class="archive-card">
+            <span class="card-symbol">♫</span>
+            <h2>Tutti i canti</h2>
             <p>
-                Consulta e ricerca i canti liturgici
+                Consulta tutti i canti liturgici
                 presenti nell'archivio.
             </p>
-        </section>
+        </a>
 
-        <section class="archive-section">
+        <!-- RACCOLTE CREATE DALL'AMMINISTRATORE -->
 
-            <div class="search-container">
-                <input
-                    type="search"
-                    id="search-song"
-                    placeholder="Cerca un canto..."
-                >
-            </div>
+        <div id="dynamic-collections"></div>
 
-            <div id="songs-list">
-                <p>Caricamento dei canti...</p>
-            </div>
+    </section>
 
-        </section>
+    <p id="collections-status" role="status" aria-live="polite"></p>
 
-    </main>
+</main>
 
-    <footer class="site-footer">
-        <p>Sacred Music Library · Archivio Canti Liturgici</p>
-    </footer>
-<script src="js/archivio.js"></script>
+<footer class="site-footer">
+    <p>Sacred Music Library · Archivio Canti Liturgici</p>
+</footer>
+
+<script>
+(function () {
+    "use strict";
+
+    async function loadCollections() {
+        const container = document.getElementById("dynamic-collections");
+        const status = document.getElementById("collections-status");
+
+        container.replaceChildren();
+        status.textContent = "";
+
+        try {
+            const response = await fetch(
+                "./data/informazioni.json?t=" + Date.now(),
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Impossibile leggere informazioni.json");
+            }
+
+            const data = await response.json();
+
+            const collections = Array.isArray(data.collections)
+                ? data.collections
+                : [];
+
+            collections.forEach((collection, index) => {
+                if (!collection || typeof collection !== "object") return;
+
+                const title = String(collection.title || "").trim();
+                const description = String(collection.description || "").trim();
+
+                if (!title) return;
+
+                const card = document.createElement("a");
+                card.className = "archive-card";
+                card.href = "raccolta.html?id=" + index;
+
+                const symbol = document.createElement("span");
+                symbol.className = "card-symbol";
+                symbol.textContent = "♫";
+
+                const heading = document.createElement("h2");
+                heading.textContent = title;
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent =
+                    description || "Consulta questa raccolta musicale.";
+
+                card.appendChild(symbol);
+                card.appendChild(heading);
+                card.appendChild(paragraph);
+
+                container.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error("Errore caricamento raccolte:", error);
+            status.textContent =
+                "Le raccolte aggiuntive non sono al momento disponibili.";
+        }
+    }
+
+    loadCollections();
+})();
+</script>
+
 </body>
 </html>

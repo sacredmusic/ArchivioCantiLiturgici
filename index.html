@@ -1,204 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<!DOCTYPE html>
+    <meta name="description"
+          content="Sacred Music Library - Archivio digitale dedicato alla musica liturgica.">
 
-\<html lang="it"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sacred Music Library</title>
 
-```
-<meta name="description"
-      content="Sacred Music Library - Archivio digitale dedicato alla musica liturgica.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Sacred Music Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
-      rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
-<style>
-    .home-admin-section {
-        margin-top: 10px;
-        padding: 30px 35px;
-        background: #fffdf9;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--gold);
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 25px;
-    }
-
-    .home-admin-content {
-        max-width: 680px;
-    }
-
-    .home-admin-content .eyebrow {
-        margin-bottom: 8px;
-    }
-
-    .home-admin-content h2 {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 32px;
-        font-weight: 600;
-        color: var(--bordeaux);
-        margin-bottom: 8px;
-    }
-
-    .home-admin-content p:last-child {
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.7;
-    }
-
-    .home-admin-button {
-        white-space: nowrap;
-        flex-shrink: 0;
-        text-align: center;
-    }
-
-    .home-admin-button:hover {
-        background: var(--bordeaux-light);
-        border-color: var(--bordeaux-light);
-    }
-
-    @media (max-width: 700px) {
+    <style>
         .home-admin-section {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 24px;
+            margin-top: 10px;
+            padding: 30px 35px;
+            background: #fffdf9;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .home-admin-content {
+            max-width: 680px;
+        }
+
+        .home-admin-content .eyebrow {
+            margin-bottom: 8px;
+        }
+
+        .home-admin-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--bordeaux);
+            margin-bottom: 8px;
+        }
+
+        .home-admin-content p:last-child {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
         }
 
         .home-admin-button {
-            width: 100%;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-align: center;
         }
-    }
-</style>
-```
 
-\</head>
+        .home-admin-button:hover {
+            background: var(--bordeaux-light);
+            border-color: var(--bordeaux-light);
+        }
 
-\<body>
+        @media (max-width: 700px) {
+            .home-admin-section {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
 
-```
-<header class="site-header">
-    <div class="header-inner">
+            .home-admin-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
 
-        <a href="index.html" class="brand">
-            <span class="brand-symbol">♫</span>
-            <span class="brand-text">
-                <strong>SML</strong>
-            </span>
-        </a>
+<body>
 
-        <nav class="main-nav">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="archivio.html">Archivio canti</a>
-            <a href="cantemus.html">Cantemus Domino</a>
-            <a href="scalette.html">Scalette della Messa</a>
-            <a href="turni.html">Turni animazione</a>
-        </nav>
+    <header class="site-header">
+        <div class="header-inner">
 
-    </div>
-</header>
-
-<main>
-
-    <section class="home-hero">
-        <div class="home-content">
-
-            <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-
-            <h1>La musica al servizio della liturgia</h1>
-
-            <p>
-                Uno spazio digitale dedicato alla musica liturgica,
-                per raccogliere spartiti, registrazioni audio e testi
-                e preparare le celebrazioni.
-            </p>
-
-            <a href="archivio.html" class="button">
-                Esplora l'archivio
+            <a href="index.html" class="brand">
+                <span class="brand-symbol">♫</span>
+                <span class="brand-text">
+                    <strong>SML</strong>
+                </span>
             </a>
 
-        </div>
-    </section>
-
-    <section class="home-navigation">
-
-        <a href="archivio.html" class="home-card">
-            <span class="card-symbol">♫</span>
-            <h2>Archivio canti</h2>
-            <p>Consulta e cerca i canti liturgici.</p>
-        </a>
-
-        <a href="cantemus.html" class="home-card">
-            <span class="card-symbol">♬</span>
-            <h2>Cantemus Domino</h2>
-            <p>Esplora la raccolta degli spartiti.</p>
-        </a>
-
-        <a href="scalette.html" class="home-card">
-            <span class="card-symbol">▤</span>
-            <h2>Scalette della Messa</h2>
-            <p>Componi ed esporta le tue scalette.</p>
-        </a>
-
-        <!-- TURNI ANIMAZIONE -->
-
-        <a href="turni.html" class="home-card">
-            <span class="card-symbol">♟</span>
-            <h2>Turni animazione</h2>
-            <p>Consulta il calendario dei turni e le persone incaricate.</p>
-        </a>
-
-        <a
-            href="https://www.chiesadimilano.it/servizioperlapastoraleliturgica/canti-liturgici"
-            class="home-card"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <span class="card-symbol">✝</span>
-            <h2>Chiesa di Milano</h2>
-            <p>Consulta i canti liturgici diocesani.</p>
-        </a>
-
-    </section>
-
-    <section class="home-admin-section">
-
-        <div class="home-admin-content">
-
-            <p class="eyebrow">AMMINISTRAZIONE</p>
-
-            <h2>Gestione archivio</h2>
-
-            <p>
-                Area dedicata alla gestione dei canti,
-                delle raccolte, dei testi, degli spartiti
-                e dei materiali audio.
-
-                La pubblicazione delle modifiche è riservata
-                agli amministratori autorizzati.
-            </p>
+            <nav class="main-nav">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="archivio.html">Archivio canti</a>
+                <a href="scalette.html">Scalette della Messa</a>
+                <a href="turni.html">Turni animazione</a>
+            </nav>
 
         </div>
+    </header>
 
-        <a href="admin.html" class="button home-admin-button">
-            Accedi alla gestione →
-        </a>
+    <main>
 
-    </section>
+        <!-- SEZIONE INIZIALE -->
 
-</main>
+        <section class="home-hero">
+            <div class="home-content">
 
-<footer class="site-footer">
-    <p>Sacred Music Library · Archivio Canti Liturgici</p>
-</footer>
-```
+                <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+
+                <h1>La musica al servizio della liturgia</h1>
+
+                <p>
+                    Uno spazio digitale dedicato alla musica liturgica,
+                    per raccogliere spartiti, registrazioni audio e testi
+                    e preparare le celebrazioni.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- NAVIGAZIONE PRINCIPALE -->
+
+        <section class="home-navigation">
+
+            <!-- ARCHIVIO CANTI -->
+
+            <a href="archivio.html" class="home-card">
+                <span class="card-symbol">♫</span>
+                <h2>Archivio canti</h2>
+                <p>Consulta e cerca i canti liturgici.</p>
+            </a>
+
+            <!-- SCALETTE -->
+
+            <a href="scalette.html" class="home-card">
+                <span class="card-symbol">▤</span>
+                <h2>Scalette della Messa</h2>
+                <p>Componi ed esporta le tue scalette.</p>
+            </a>
+
+            <!-- TURNI ANIMAZIONE -->
+
+            <a href="turni.html" class="home-card">
+                <span class="card-symbol">♟</span>
+                <h2>Turni animazione</h2>
+                <p>Consulta il calendario dei turni e le persone incaricate.</p>
+            </a>
+
+            <!-- CHIESA DI MILANO -->
+
+            <a
+                href="https://www.chiesadimilano.it/servizioperlapastoraleliturgica/canti-liturgici"
+                class="home-card"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="card-symbol">✝</span>
+                <h2>Chiesa di Milano</h2>
+                <p>Consulta i canti liturgici diocesani.</p>
+            </a>
+
+        </section>
+
+        <!-- SEZIONE AMMINISTRAZIONE -->
+
+        <section class="home-admin-section">
+
+            <div class="home-admin-content">
+
+                <p class="eyebrow">AMMINISTRAZIONE</p>
+
+                <h2>Gestione archivio</h2>
+
+                <p>
+                    Area dedicata alla gestione dei canti,
+                    delle raccolte, dei testi, degli spartiti
+                    e dei materiali audio.
+
+                    La pubblicazione delle modifiche è riservata
+                    agli amministratori autorizzati.
+                </p>
+
+            </div>
+
+            <a href="admin.html" class="button home-admin-button">
+                Accedi alla gestione →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Sacred Music Library · Archivio Canti Liturgici</p>
+    </footer>
 
 </body>
 </html>
