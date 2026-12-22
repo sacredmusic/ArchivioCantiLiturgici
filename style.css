@@ -668,7 +668,7 @@ audio {
     color: var(--bordeaux);
 }
 
-/* UNA SOLA COLONNA: OGNI MOMENTO OCCUPA TUTTA LA RIGA */
+/* MOMENTI A TUTTA LARGHEZZA */
 
 #schedule-builder {
     display: block !important;
@@ -1005,23 +1005,65 @@ audio {
 }
 
 /* =========================================
-   ESPORTAZIONE WORD
+   ESPORTA SCALETTA
 ========================================= */
 
 .schedule-export {
-    display: flex;
-    justify-content: center;
-    padding: 18px;
-    margin-top: 20px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    text-align: center;
 }
 
-.schedule-export .button {
-    min-width: 230px;
-    padding: 15px 25px;
-    font-size: 13px;
+.schedule-export h3 {
+    width: 100%;
+    margin: 0 0 18px;
+    color: var(--bordeaux);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.schedule-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.schedule-action {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 17px !important;
+    background: var(--bordeaux);
+    color: white;
+    border: 1px solid var(--bordeaux);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.schedule-action:hover {
+    background: var(--bordeaux-light);
+    border-color: var(--bordeaux-light);
+}
+
+.schedule-action svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
 }
 
 /* =========================================
@@ -1340,5 +1382,18 @@ audio {
 
     .material-section {
         padding: 18px;
+    }
+
+    .schedule-actions {
+        gap: 8px;
+    }
+
+    .schedule-action {
+        padding: 9px 11px !important;
+        font-size: 11px;
+    }
+
+    .schedule-export h3 {
+        font-size: 25px;
     }
 }
