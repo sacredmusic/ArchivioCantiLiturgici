@@ -1,0 +1,1623 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amministrazione Cantemus Domino - Sacred Music Library">
+    <title>Gestione Cantemus Domino · Sacred Music Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        :root {
+            --wine: #511629;
+            --wine-dark: #3d1020;
+            --wine-light: #70263e;
+            --gold: #c6a36a;
+            --cream: #f7f4ee;
+            --white: #ffffff;
+            --text: #383333;
+            --muted: #827a76;
+            --border: #e8dfd3;
+            --green: #34704e;
+            --red: #a33b49;
+            --shadow: 0 4px 18px rgba(61,16,32,.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+        }
+
+        button, input, textarea, select { font: inherit; }
+        button { cursor: pointer; }
+
+        .top-header {
+            background: var(--wine);
+            color: white;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            font-weight: 700;
+        }
+
+        .brand-subtitle {
+            margin: 3px 0 0;
+            color: #e5d7d9;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .header-tag {
+            padding: 9px 14px;
+            border: 1px solid rgba(198,163,106,.6);
+            border-radius: 30px;
+            color: #e7d4b3;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 35px auto 60px;
+        }
+
+        .page-heading { margin-bottom: 26px; }
+
+        .eyebrow {
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h2 {
+            margin: 0;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 600;
+        }
+
+        .page-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #f3ece2;
+            color: var(--wine);
+            font-size: 19px;
+        }
+
+        .stat-number {
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 29px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .panel {
+            margin-bottom: 22px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 19px 23px;
+            background: #fffdfa;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #f3ece2;
+            color: var(--wine);
+            font-size: 18px;
+        }
+
+        .panel-title h3 {
+            margin: 0;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .panel-title p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .panel-body { padding: 22px 23px; }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            min-height: 37px;
+            padding: 9px 15px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: background .2s,transform .2s;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--wine); color: white; }
+        .btn-primary:hover { background: var(--wine-light); }
+        .btn-secondary { background: #f4eee5; border-color: var(--border); color: var(--wine); }
+        .btn-secondary:hover { background: #eae0d2; }
+        .btn-danger { background: #fbf0f1; border-color: #efd9dc; color: var(--red); }
+        .btn-danger:hover { background: #f5e1e4; }
+        .btn-success { background: var(--green); color: white; }
+        .btn-small { min-height: 31px; padding: 7px 11px; font-size: 10px; }
+
+        .form-group { margin-bottom: 17px; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--wine);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #ded5c9;
+            border-radius: 6px;
+            outline: none;
+            background: #fffefa;
+            color: var(--text);
+            font-size: 12px;
+            transition: border-color .2s,box-shadow .2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(198,163,106,.13);
+        }
+
+        textarea { min-height: 120px; resize: vertical; line-height: 1.8; }
+
+        .hint {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .new-section-row {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            align-items: end;
+            gap: 12px;
+        }
+
+        .new-section-row .form-group { margin-bottom: 0; }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 13px;
+            margin-top: 20px;
+        }
+
+        .item-card {
+            min-width: 0;
+            padding: 17px;
+            background: #fffefa;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 8px;
+        }
+
+        .song-card { border-left-color: var(--wine); }
+
+        .item-card h4 {
+            margin: 0 0 7px;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 23px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .item-info { color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+        .item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 13px;
+        }
+
+        .item-tag {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f2ece3;
+            color: var(--wine);
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            margin-top: 18px;
+            padding: 30px 18px;
+            border: 1px dashed #ded4c6;
+            border-radius: 8px;
+            background: #fffefa;
+            color: var(--muted);
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .empty-state strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 22px;
+        }
+
+        #message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            border-radius: 6px;
+            line-height: 1.6;
+            font-size: 11px;
+        }
+
+        #message.ok { display: block; color: var(--green); background: #eaf3ed; border: 1px solid #d1e4d7; }
+        #message.error { display: block; color: var(--red); background: #faecee; border: 1px solid #efd5d9; }
+
+        #editor { border-color: #d9c7aa; }
+
+        .editor-header {
+            padding: 22px 24px;
+            background: #faf6ef;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .editor-header h3 {
+            margin: 0;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 30px;
+        }
+
+        .editor-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+        .editor-body { padding: 24px; }
+        .editor-section { margin-bottom: 26px; }
+
+        .editor-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 16px;
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 23px;
+        }
+
+        .editor-section h4::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .lyrics-card {
+            margin-bottom: 14px;
+            padding: 18px;
+            background: #fffefa;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 8px;
+        }
+
+        .lyrics-card.refrain { border-left-color: var(--wine); }
+
+        .lyrics-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .lyrics-card-header strong {
+            color: var(--wine);
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 20px;
+        }
+
+        .part-number {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .verse-fields {
+            display: grid;
+            grid-template-columns: 220px minmax(0,1fr);
+            gap: 16px;
+        }
+
+        .verse-name input { color: var(--wine); font-weight: 600; }
+
+        .editor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .paste-zone {
+            min-height: 170px;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            border: 2px dashed #cbb99f;
+            border-radius: 9px;
+            background: #fffefa;
+            color: var(--wine);
+            text-align: center;
+            cursor: pointer;
+            transition: background .2s,border-color .2s;
+        }
+
+        .paste-zone:hover, .paste-zone.dragover {
+            background: #faf3e9;
+            border-color: var(--gold);
+        }
+
+        .paste-icon { font-size: 31px; }
+        .paste-zone strong { font-family: 'Cormorant Garamond',serif; font-size: 23px; }
+        .paste-zone span { color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+        .image-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
+            gap: 14px;
+            margin-top: 17px;
+        }
+
+        .image-card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fffefa;
+        }
+
+        .image-card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #f4f0e9;
+            cursor: zoom-in;
+        }
+
+        .image-card-footer { padding: 10px; }
+
+        .image-name {
+            overflow: hidden;
+            margin-bottom: 9px;
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .image-actions .btn { flex: 1; padding: 6px 7px; }
+
+        .image-empty {
+            margin-top: 14px;
+            padding: 20px;
+            border: 1px dashed var(--border);
+            border-radius: 7px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 10px;
+        }
+
+        .export-panel { background: var(--wine-dark); border: none; }
+        .export-panel .panel-header { background: transparent; border-color: rgba(255,255,255,.15); }
+        .export-panel .panel-title h3 { color: white; }
+        .export-panel .panel-title p { color: #e0cfd2; }
+        .export-panel .panel-icon { background: rgba(255,255,255,.12); color: var(--gold); }
+
+        .export-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .export-content p {
+            max-width: 650px;
+            margin: 0;
+            color: #e3d6d6;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .export-panel .btn-success { background: var(--gold); color: var(--wine-dark); }
+
+        .footer {
+            padding-top: 14px;
+            color: #a39a91;
+            text-align: center;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .hidden { display: none !important; }
+
+        @media(max-width:700px) {
+            .header-inner { padding: 20px 16px; }
+            .brand { font-size: 29px; }
+            .header-tag { display: none; }
+            .container { width: calc(100% - 28px); margin-top: 25px; }
+            .page-heading h2 { font-size: 34px; }
+            .panel-header,.panel-body { padding: 16px; }
+            .items-grid { grid-template-columns: 1fr; }
+            .verse-fields { grid-template-columns: 1fr; gap: 12px; }
+            .image-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+
+        @media(max-width:480px) {
+            .stats { gap: 8px; }
+            .stat-card { padding: 12px; gap: 9px; }
+            .stat-icon { width: 34px; height: 34px; }
+            .stat-number { font-size: 25px; }
+            .new-section-row { grid-template-columns: 1fr; }
+            .new-section-row button { width: 100%; }
+            .panel-header { align-items: flex-start; }
+            .panel-header > .btn { flex-shrink: 0; }
+            .editor-body { padding: 16px; }
+            .editor-header { padding: 18px; }
+            .editor-footer { flex-direction: column-reverse; align-items: stretch; }
+            .editor-footer button { width: 100%; }
+            .export-content { align-items: stretch; flex-direction: column; }
+            .export-content button { width: 100%; }
+            .image-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .image-card img { height: 140px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="header-inner">
+        <div>
+            <h1 class="brand">♫ Sacred Music Library</h1>
+            <p class="brand-subtitle">Archivio musicale liturgico</p>
+        </div>
+        <div class="header-tag">Amministrazione · Cantemus Domino</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div class="eyebrow">Gestione archivio</div>
+        <h2>Cantemus Domino</h2>
+        <p>Organizza le sottosezioni e gestisci i canti della raccolta.</p>
+    </div>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">▤</div>
+            <div>
+                <div class="stat-number" id="section-count">0</div>
+                <div class="stat-label">Sottosezioni</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">♫</div>
+            <div>
+                <div class="stat-number" id="song-count">0</div>
+                <div class="stat-label">Canti inseriti</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div class="panel-title">
+                <div class="panel-icon">▤</div>
+                <div>
+                    <h3>Sottosezioni</h3>
+                    <p>Crea e organizza le categorie della raccolta.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="new-section-row">
+                <div class="form-group">
+                    <label for="new-section">Nome della sottosezione</label>
+                    <input id="new-section" type="text" placeholder="Es. Canti mariani">
+                </div>
+                <button class="btn btn-primary" id="add-section" type="button">+ Crea sottosezione</button>
+            </div>
+            <div id="sections-list"></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div class="panel-title">
+                <div class="panel-icon">♫</div>
+                <div>
+                    <h3>Archivio dei canti</h3>
+                    <p>Consulta e modifica i canti già inseriti.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="new-song" type="button">+ Nuovo canto</button>
+        </div>
+        <div class="panel-body">
+            <div id="songs-list"></div>
+        </div>
+    </section>
+
+    <section class="panel hidden" id="editor">
+        <div class="editor-header">
+            <div class="eyebrow">Scheda musicale</div>
+            <h3 id="editor-title">Nuovo canto</h3>
+            <p>Inserisci il testo e organizza le parti del canto.</p>
+        </div>
+
+        <div class="editor-body">
+            <input type="hidden" id="song-id">
+
+            <div class="editor-section">
+                <h4>Informazioni generali</h4>
+                <div class="form-group">
+                    <label for="song-section">Sottosezione</label>
+                    <select id="song-section"></select>
+                </div>
+                <div class="form-group">
+                    <label for="song-title">Titolo del canto</label>
+                    <input id="song-title" type="text" placeholder="Titolo del canto">
+                </div>
+            </div>
+
+            <div class="editor-section">
+                <h4>Ritornello</h4>
+                <div class="lyrics-card refrain">
+                    <div class="lyrics-card-header"><strong>Ritornello</strong></div>
+                    <div class="form-group">
+                        <label for="song-refrain-label">Nome della parte</label>
+                        <input id="song-refrain-label" type="text" value="RITORNELLO">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="song-refrain">Testo</label>
+                        <textarea id="song-refrain" placeholder="Scrivi il testo del ritornello"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor-section">
+                <h4>Strofe e altre parti</h4>
+                <p class="hint" style="margin:-8px 0 15px">
+                    Il nome viene assegnato automaticamente, ma puoi modificarlo liberamente.
+                    Puoi usare anche diciture come CANONE, SPECIAL o altro.
+                </p>
+                <div id="verses"></div>
+                <button class="btn btn-secondary" id="add-verse" type="button">+ Aggiungi strofa</button>
+            </div>
+
+            <div class="editor-section">
+                <h4>Spartiti e immagini</h4>
+                <p class="hint" style="margin:-8px 0 15px">
+                    Puoi copiare una o più immagini dallo Strumento di cattura e incollarle direttamente qui con CTRL+V.
+                    Le immagini verranno inserite nel pacchetto ZIP.
+                </p>
+
+                <div class="paste-zone" id="paste-zone" tabindex="0">
+                    <div class="paste-icon">▧</div>
+                    <strong>Incolla qui gli spartiti</strong>
+                    <span>Fai clic in questo riquadro e premi CTRL+V.<br>
+                    Puoi anche trascinare qui le immagini dal computer.</span>
+                </div>
+
+                <div class="image-toolbar">
+                    <button class="btn btn-secondary" id="choose-images" type="button">＋ Seleziona immagini</button>
+                    <input class="hidden" id="image-input" type="file" accept="image/*" multiple>
+                </div>
+
+                <div id="images-list"></div>
+            </div>
+
+            <div class="editor-footer">
+                <button class="btn btn-secondary" id="cancel-editor" type="button">Annulla</button>
+                <button class="btn btn-primary" id="save-song" type="button">Salva canto</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel export-panel">
+        <div class="panel-header">
+            <div class="panel-title">
+                <div class="panel-icon">↓</div>
+                <div>
+                    <h3>Pubblicazione Cantemus Domino</h3>
+                    <p>Genera il pacchetto ZIP indipendente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="export-content">
+                <p>
+                    Crea <strong>pacchetto-cantemus.zip</strong>, contenente
+                    <strong>data/cantemus.json</strong> e tutte le immagini degli spartiti.
+                    Il pacchetto è separato da quello dell'Archivio canti.
+                    Inseriscilo nella cartella importazione del progetto.
+                </p>
+                <button class="btn btn-success" id="export-zip" type="button">↓ CREA PACCHETTO ZIP</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">SACRED MUSIC LIBRARY · CANTEMUS DOMINO</div>
+</main>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id);
+
+    const message = $("message");
+
+    let data = { sections: [], songs: [] };
+
+    const pendingImageFiles = new Map();
+    let editorImages = [];
+    let nextVerseNumber = 0;
+
+    function createId() {
+        return "cantemus-" + Date.now() + "-" +
+            Math.random().toString(36).slice(2, 9);
+    }
+
+    function createImageName(file) {
+        const extension = (file.type.split("/")[1] || "png")
+            .replace("jpeg", "jpg")
+            .replace(/[^a-z0-9]/gi, "");
+
+        return "spartito-" + Date.now() + "-" +
+            Math.random().toString(36).slice(2, 8) + "." + extension;
+    }
+
+    function notify(text, type = "ok") {
+        message.textContent = text;
+        message.className = type;
+    }
+
+    function clearMessage() {
+        message.textContent = "";
+        message.className = "";
+    }
+
+    function normalizeData(loaded) {
+        if (Array.isArray(loaded)) {
+            return { sections: [], songs: loaded };
+        }
+
+        if (!loaded || typeof loaded !== "object") {
+            throw new Error("Il formato del file JSON non è valido.");
+        }
+
+        return {
+            sections: Array.isArray(loaded.sections) ? loaded.sections : [],
+            songs: Array.isArray(loaded.songs) ? loaded.songs : []
+        };
+    }
+
+    async function loadData() {
+        try {
+            const response = await fetch(
+                "./data/cantemus.json?time=" + Date.now(),
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("File cantemus.json non trovato.");
+            }
+
+            data = normalizeData(await response.json());
+            renderAll();
+
+        } catch (error) {
+            notify("Impossibile caricare l'archivio: " + error.message, "error");
+        }
+    }
+
+    function renderAll() {
+        renderSections();
+        renderSongs();
+        updateStatistics();
+    }
+
+    function updateStatistics() {
+        $("section-count").textContent = data.sections.length;
+        $("song-count").textContent = data.songs.length;
+    }
+
+    function createEmptyState(title, description) {
+        const container = document.createElement("div");
+        container.className = "empty-state";
+
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+
+        const text = document.createElement("span");
+        text.textContent = description;
+
+        container.append(heading, text);
+        return container;
+    }
+
+    function renderSections() {
+        const container = $("sections-list");
+        container.replaceChildren();
+
+        if (!data.sections.length) {
+            container.appendChild(createEmptyState(
+                "Nessuna sottosezione",
+                "Crea la prima sottosezione utilizzando il campo qui sopra."
+            ));
+            return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "items-grid";
+
+        data.sections.forEach(section => {
+            const card = document.createElement("article");
+            card.className = "item-card";
+
+            const title = document.createElement("h4");
+            title.textContent = section.name;
+
+            const count = data.songs.filter(
+                song => song.sectionId === section.id
+            ).length;
+
+            const info = document.createElement("div");
+            info.className = "item-info";
+            info.textContent = count + (count === 1 ? " canto presente" : " canti presenti");
+
+            const actions = document.createElement("div");
+            actions.className = "item-actions";
+
+            const rename = document.createElement("button");
+            rename.type = "button";
+            rename.className = "btn btn-secondary btn-small";
+            rename.textContent = "Rinomina";
+            rename.addEventListener("click", () => renameSection(section.id));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "btn btn-danger btn-small";
+            remove.textContent = "Elimina";
+            remove.addEventListener("click", () => deleteSection(section.id));
+
+            actions.append(rename, remove);
+            card.append(title, info, actions);
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    function renderSongs() {
+        const container = $("songs-list");
+        container.replaceChildren();
+
+        if (!data.songs.length) {
+            container.appendChild(createEmptyState(
+                "Nessun canto inserito",
+                "Crea una sottosezione e inserisci il primo canto."
+            ));
+            return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "items-grid";
+
+        data.songs.forEach(song => {
+            const card = document.createElement("article");
+            card.className = "item-card song-card";
+
+            const title = document.createElement("h4");
+            title.textContent = song.title || "Canto senza titolo";
+
+            const section = data.sections.find(
+                item => item.id === song.sectionId
+            );
+
+            const info = document.createElement("div");
+            info.className = "item-info";
+            info.textContent = section ? section.name : "Sottosezione non trovata";
+
+            const partsCount = Array.isArray(song.parts) ? song.parts.length : 0;
+            const imagesCount = Array.isArray(song.images) ? song.images.length : 0;
+
+            const tag = document.createElement("span");
+            tag.className = "item-tag";
+            tag.textContent = partsCount + (partsCount === 1 ? " parte" : " parti") +
+                " · " + imagesCount + (imagesCount === 1 ? " immagine" : " immagini");
+
+            const actions = document.createElement("div");
+            actions.className = "item-actions";
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "btn btn-secondary btn-small";
+            edit.textContent = "Modifica";
+            edit.addEventListener("click", () => editSong(song.id));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "btn btn-danger btn-small";
+            remove.textContent = "Elimina";
+            remove.addEventListener("click", () => deleteSong(song.id));
+
+            actions.append(edit, remove);
+            card.append(title, info, tag, actions);
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    function renderSectionOptions(selectedId = "") {
+        const select = $("song-section");
+        select.replaceChildren();
+
+        data.sections.forEach(section => {
+            const option = document.createElement("option");
+            option.value = section.id;
+            option.textContent = section.name;
+            select.appendChild(option);
+        });
+
+        if (selectedId) select.value = selectedId;
+    }
+
+    function addSection() {
+        clearMessage();
+
+        const input = $("new-section");
+        const name = input.value.trim();
+
+        if (!name) {
+            notify("Inserisci il nome della sottosezione.", "error");
+            input.focus();
+            return;
+        }
+
+        const exists = data.sections.some(
+            section => section.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (exists) {
+            notify("Esiste già una sottosezione con questo nome.", "error");
+            return;
+        }
+
+        data.sections.push({ id: createId(), name });
+        input.value = "";
+        renderAll();
+        notify("Sottosezione creata. Ricorda di generare il pacchetto ZIP.");
+    }
+
+    function renameSection(id) {
+        const section = data.sections.find(item => item.id === id);
+        if (!section) return;
+
+        const newName = prompt("Inserisci il nuovo nome della sottosezione:", section.name);
+        if (newName === null) return;
+
+        const cleanName = newName.trim();
+
+        if (!cleanName) {
+            notify("Il nome non può essere vuoto.", "error");
+            return;
+        }
+
+        const exists = data.sections.some(
+            item => item.id !== id && item.name.toLowerCase() === cleanName.toLowerCase()
+        );
+
+        if (exists) {
+            notify("Esiste già una sottosezione con questo nome.", "error");
+            return;
+        }
+
+        section.name = cleanName;
+        renderAll();
+        notify("Sottosezione rinominata. Ricorda di generare il pacchetto ZIP.");
+    }
+
+    function deleteSection(id) {
+        const containsSongs = data.songs.some(song => song.sectionId === id);
+
+        if (containsSongs) {
+            notify("Non puoi eliminare una sottosezione che contiene canti. Sposta prima i canti.", "error");
+            return;
+        }
+
+        if (!confirm("Vuoi eliminare questa sottosezione?")) return;
+
+        data.sections = data.sections.filter(section => section.id !== id);
+        renderAll();
+        notify("Sottosezione eliminata. Ricorda di generare il pacchetto ZIP.");
+    }
+
+    function createVerse(value = "", labelValue = "") {
+        nextVerseNumber++;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "lyrics-card verse-card";
+
+        const header = document.createElement("div");
+        header.className = "lyrics-card-header";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Parte musicale";
+
+        const number = document.createElement("span");
+        number.className = "part-number";
+        number.textContent = "PARTE " + nextVerseNumber;
+
+        header.append(heading, number);
+
+        const fields = document.createElement("div");
+        fields.className = "verse-fields";
+
+        const nameContainer = document.createElement("div");
+        nameContainer.className = "verse-name";
+
+        const nameLabel = document.createElement("label");
+        nameLabel.textContent = "Nome della parte";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "verse-label";
+        nameInput.value = labelValue || "STROFA " + nextVerseNumber;
+        nameInput.placeholder = "Es. STROFA, CANONE, SPECIAL";
+
+        nameContainer.append(nameLabel, nameInput);
+
+        const textContainer = document.createElement("div");
+
+        const textLabel = document.createElement("label");
+        textLabel.textContent = "Testo";
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "verse-text";
+        textarea.value = value;
+        textarea.placeholder = "Inserisci il testo della parte";
+
+        textContainer.append(textLabel, textarea);
+        fields.append(nameContainer, textContainer);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn btn-danger btn-small";
+        remove.textContent = "Rimuovi parte";
+
+        remove.addEventListener("click", () => {
+            wrapper.remove();
+            updateVerseNumbers();
+        });
+
+        actions.appendChild(remove);
+        wrapper.append(header, fields, actions);
+        $("verses").appendChild(wrapper);
+    }
+
+    function updateVerseNumbers() {
+        const cards = document.querySelectorAll("#verses .verse-card");
+
+        cards.forEach((card, index) => {
+            card.querySelector(".part-number").textContent = "PARTE " + (index + 1);
+        });
+
+        nextVerseNumber = cards.length;
+    }
+
+    function normalizeImage(image) {
+        if (typeof image === "string") {
+            return {
+                name: image.split("/").pop() || "spartito",
+                path: image
+            };
+        }
+
+        return {
+            name: image.name || image.original_name || "spartito",
+            path: image.path || image.src || image.url || ""
+        };
+    }
+
+    function getImageSource(image) {
+        if (image.previewUrl) return image.previewUrl;
+        return image.path || "";
+    }
+
+    function renderImages() {
+        const container = $("images-list");
+        container.replaceChildren();
+
+        if (!editorImages.length) {
+            const empty = document.createElement("div");
+            empty.className = "image-empty";
+            empty.textContent = "Non hai ancora aggiunto immagini a questo canto.";
+            container.appendChild(empty);
+            return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "image-grid";
+
+        editorImages.forEach((image, index) => {
+            const card = document.createElement("article");
+            card.className = "image-card";
+
+            const img = document.createElement("img");
+            img.alt = image.name || "Spartito " + (index + 1);
+            img.src = getImageSource(image);
+            img.addEventListener("click", () => openImagePreview(img.src));
+
+            const footer = document.createElement("div");
+            footer.className = "image-card-footer";
+
+            const name = document.createElement("div");
+            name.className = "image-name";
+            name.textContent = (index + 1) + ". " + (image.name || "Spartito");
+
+            const actions = document.createElement("div");
+            actions.className = "image-actions";
+
+            const up = document.createElement("button");
+            up.type = "button";
+            up.className = "btn btn-secondary btn-small";
+            up.textContent = "↑";
+            up.title = "Sposta in alto";
+            up.disabled = index === 0;
+            up.addEventListener("click", () => moveImage(index, -1));
+
+            const down = document.createElement("button");
+            down.type = "button";
+            down.className = "btn btn-secondary btn-small";
+            down.textContent = "↓";
+            down.title = "Sposta in basso";
+            down.disabled = index === editorImages.length - 1;
+            down.addEventListener("click", () => moveImage(index, 1));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "btn btn-danger btn-small";
+            remove.textContent = "×";
+            remove.title = "Rimuovi immagine";
+            remove.addEventListener("click", () => removeImage(index));
+
+            actions.append(up, down, remove);
+            footer.append(name, actions);
+            card.append(img, footer);
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    function openImagePreview(src) {
+        if (!src) return;
+
+        const overlay = document.createElement("div");
+        overlay.style.cssText = `
+            position:fixed;inset:0;z-index:9999;
+            display:flex;align-items:center;justify-content:center;
+            padding:20px;background:rgba(20,10,14,.92);cursor:zoom-out;
+        `;
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Anteprima spartito";
+        img.style.cssText = "max-width:95vw;max-height:92vh;object-fit:contain;";
+
+        overlay.appendChild(img);
+        overlay.addEventListener("click", () => overlay.remove());
+        document.body.appendChild(overlay);
+    }
+
+    function moveImage(index, direction) {
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= editorImages.length) return;
+
+        [editorImages[index], editorImages[newIndex]] =
+            [editorImages[newIndex], editorImages[index]];
+
+        renderImages();
+    }
+
+    function removeImage(index) {
+        const image = editorImages[index];
+        if (!image) return;
+
+        if (image.path && image.isNew) {
+            pendingImageFiles.delete(image.path);
+        }
+
+        editorImages.splice(index, 1);
+        renderImages();
+        notify("Immagine rimossa dalla scheda. Genera il nuovo pacchetto ZIP per pubblicare la modifica.");
+    }
+
+    function addImageFiles(files) {
+        const validFiles = Array.from(files || []).filter(file =>
+            file.type && file.type.startsWith("image/")
+        );
+
+        if (!validFiles.length) {
+            notify("Non ho trovato immagini valide da aggiungere.", "error");
+            return;
+        }
+
+        validFiles.forEach(file => {
+            const filename = createImageName(file);
+            const path = "images/cantemus/" + filename;
+            const previewUrl = URL.createObjectURL(file);
+
+            pendingImageFiles.set(path, file);
+
+            editorImages.push({
+                name: filename,
+                path,
+                previewUrl,
+                isNew: true
+            });
+        });
+
+        renderImages();
+        notify(validFiles.length + (validFiles.length === 1
+            ? " immagine aggiunta."
+            : " immagini aggiunte."));
+    }
+
+    // Unico gestore per l'incollamento: viene registrato soltanto sul documento.
+    function handlePaste(event) {
+        if ($("editor").classList.contains("hidden")) return;
+
+        const items = Array.from(event.clipboardData?.items || []);
+        const files = [];
+
+        items.forEach(item => {
+            if (item.type && item.type.startsWith("image/")) {
+                const file = item.getAsFile();
+                if (file) files.push(file);
+            }
+        });
+
+        if (files.length) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            addImageFiles(files);
+        }
+    }
+
+    function openEditor(song = null) {
+        clearMessage();
+
+        if (!data.sections.length) {
+            notify("Prima crea almeno una sottosezione.", "error");
+            return;
+        }
+
+        $("verses").replaceChildren();
+        nextVerseNumber = 0;
+        editorImages = [];
+
+        if (song) {
+            $("editor-title").textContent = "Modifica canto";
+            $("song-id").value = song.id;
+            $("song-title").value = song.title || "";
+
+            renderSectionOptions(song.sectionId);
+
+            const parts = Array.isArray(song.parts) ? [...song.parts] : [];
+
+            parts.sort((a, b) =>
+                Number(a.position || 0) - Number(b.position || 0)
+            );
+
+            const refrain = parts.find(part => part.part_type === "ritornello");
+
+            $("song-refrain-label").value = refrain?.part_label || "RITORNELLO";
+            $("song-refrain").value = refrain?.content || "";
+
+            parts.filter(part => part.part_type !== "ritornello")
+                .forEach(part => createVerse(
+                    part.content || "",
+                    part.part_label || ""
+                ));
+
+            editorImages = Array.isArray(song.images)
+                ? song.images.map(normalizeImage)
+                : [];
+
+        } else {
+            $("editor-title").textContent = "Nuovo canto";
+            $("song-id").value = "";
+            $("song-title").value = "";
+            $("song-refrain-label").value = "RITORNELLO";
+            $("song-refrain").value = "";
+
+            renderSectionOptions();
+            createVerse();
+        }
+
+        renderImages();
+
+        $("editor").classList.remove("hidden");
+        $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function saveSong() {
+        clearMessage();
+
+        const id = $("song-id").value;
+        const sectionId = $("song-section").value;
+        const title = $("song-title").value.trim();
+        const refrainText = $("song-refrain").value.trim();
+        const refrainLabel = $("song-refrain-label").value.trim();
+
+        if (!title) {
+            notify("Inserisci il titolo del canto.", "error");
+            $("song-title").focus();
+            return;
+        }
+
+        if (!sectionId) {
+            notify("Seleziona una sottosezione.", "error");
+            return;
+        }
+
+        const parts = [];
+
+        if (refrainText) {
+            parts.push({
+                part_label: refrainLabel || "RITORNELLO",
+                part_type: "ritornello",
+                content: refrainText,
+                position: 0
+            });
+        }
+
+        document.querySelectorAll("#verses .verse-card").forEach(card => {
+            const label = card.querySelector(".verse-label").value.trim();
+            const content = card.querySelector(".verse-text").value.trim();
+
+            if (!content) return;
+
+            parts.push({
+                part_label: label || "STROFA",
+                part_type: "strofa",
+                content,
+                position: parts.length
+            });
+        });
+
+        const savedImages = editorImages.map((image, index) => ({
+            name: image.name,
+            path: image.path,
+            position: index
+        }));
+
+        if (id) {
+            const existingSong = data.songs.find(
+                song => String(song.id) === String(id)
+            );
+
+            if (!existingSong) {
+                notify("Non è stato possibile trovare il canto da modificare.", "error");
+                return;
+            }
+
+            existingSong.title = title;
+            existingSong.sectionId = sectionId;
+            existingSong.parts = parts;
+            existingSong.images = savedImages;
+
+        } else {
+            data.songs.push({
+                id: createId(),
+                title,
+                sectionId,
+                parts,
+                images: savedImages
+            });
+        }
+
+        $("editor").classList.add("hidden");
+        renderAll();
+
+        notify("Canto salvato. Le immagini saranno inserite nel pacchetto ZIP.");
+    }
+
+    function editSong(id) {
+        const song = data.songs.find(item => String(item.id) === String(id));
+        if (song) openEditor(song);
+    }
+
+    function deleteSong(id) {
+        if (!confirm("Vuoi eliminare definitivamente questo canto?")) return;
+
+        const song = data.songs.find(item => String(item.id) === String(id));
+
+        if (song && Array.isArray(song.images)) {
+            song.images.forEach(rawImage => {
+                const image = normalizeImage(rawImage);
+                pendingImageFiles.delete(image.path);
+            });
+        }
+
+        data.songs = data.songs.filter(song => String(song.id) !== String(id));
+        renderAll();
+        notify("Canto eliminato. La modifica sarà inclusa nel prossimo pacchetto ZIP.");
+    }
+
+    async function exportZip() {
+        clearMessage();
+
+        if (typeof JSZip === "undefined") {
+            notify("Non è stato possibile caricare il componente ZIP. Controlla la connessione a Internet e ricarica la pagina.", "error");
+            return;
+        }
+
+        const button = $("export-zip");
+        button.disabled = true;
+        button.textContent = "PREPARAZIONE PACCHETTO...";
+
+        try {
+            const zip = new JSZip();
+
+            zip.file("data/cantemus.json", JSON.stringify(data, null, 2));
+
+            const usedPaths = new Set();
+
+            data.songs.forEach(song => {
+                if (!Array.isArray(song.images)) return;
+
+                song.images.forEach(rawImage => {
+                    const image = normalizeImage(rawImage);
+                    if (image.path) usedPaths.add(image.path);
+                });
+            });
+
+            for (const path of usedPaths) {
+                const file = pendingImageFiles.get(path);
+
+                if (file) {
+                    zip.file(path, file);
+                }
+            }
+
+            const blob = await zip.generateAsync({
+                type: "blob",
+                compression: "DEFLATE",
+                compressionOptions: { level: 6 }
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "pacchetto-cantemus.zip";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+            notify(
+                "Pacchetto Cantemus Domino creato correttamente. Contiene cantemus.json e " +
+                usedPaths.size + " riferimenti immagine; " +
+                Array.from(usedPaths).filter(path => pendingImageFiles.has(path)).length +
+                " nuove immagini incluse nello ZIP."
+            );
+
+        } catch (error) {
+            console.error(error);
+            notify("Errore durante la creazione del pacchetto ZIP: " + error.message, "error");
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "↓ CREA PACCHETTO ZIP";
+        }
+    }
+
+    $("add-section").addEventListener("click", addSection);
+
+    $("new-section").addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addSection();
+        }
+    });
+
+    $("new-song").addEventListener("click", () => openEditor());
+    $("add-verse").addEventListener("click", () => createVerse());
+    $("save-song").addEventListener("click", saveSong);
+
+    $("cancel-editor").addEventListener("click", () => {
+        $("editor").classList.add("hidden");
+        clearMessage();
+    });
+
+    $("paste-zone").addEventListener("click", () => {
+        $("paste-zone").focus();
+        notify("Riquadro pronto: ora premi CTRL+V per incollare lo spartito.");
+    });
+
+    // IMPORTANTE: non aggiungere un secondo listener paste al paste-zone.
+    document.addEventListener("paste", handlePaste);
+
+    $("choose-images").addEventListener("click", () => $("image-input").click());
+
+    $("image-input").addEventListener("change", event => {
+        addImageFiles(event.target.files);
+        event.target.value = "";
+    });
+
+    const pasteZone = $("paste-zone");
+
+    ["dragenter", "dragover"].forEach(name => {
+        pasteZone.addEventListener(name, event => {
+            event.preventDefault();
+            pasteZone.classList.add("dragover");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(name => {
+        pasteZone.addEventListener(name, event => {
+            event.preventDefault();
+            pasteZone.classList.remove("dragover");
+        });
+    });
+
+    pasteZone.addEventListener("drop", event => {
+        addImageFiles(event.dataTransfer?.files);
+    });
+
+    $("export-zip").addEventListener("click", exportZip);
+
+    loadData();
+});
+</script>
+
+</body>
+</html>
