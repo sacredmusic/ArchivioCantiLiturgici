@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Testo e spartiti dei canti di Cantemus Domino">
+
+    <title>Dettaglio canto · Cantemus Domino</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .song-detail {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 45px 24px 80px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: var(--wine, #702b3d);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .song-header {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(112, 43, 61, 0.18);
+        }
+
+        .song-section {
+            margin-bottom: 12px;
+            color: var(--gold, #a98a52);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .song-number {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--wine, #702b3d);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .song-title {
+            margin: 0 0 15px;
+            color: var(--wine, #702b3d);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+        }
+
+        .song-description {
+            max-width: 750px;
+            color: #68605d;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .song-parts {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .song-part {
+            padding: 24px;
+            background: #fff;
+            border: 1px solid rgba(112, 43, 61, 0.12);
+            border-radius: 12px;
+        }
+
+        .part-title {
+            margin: 0 0 16px;
+            color: var(--wine, #702b3d);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.6rem;
+        }
+
+        .part-content {
+            color: #383330;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .images-section {
+            margin-top: 45px;
+        }
+
+        .images-title {
+            margin-bottom: 22px;
+            color: var(--wine, #702b3d);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 2rem;
+        }
+
+        .song-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .song-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #fff;
+            border: 1px solid rgba(112, 43, 61, 0.15);
+            border-radius: 10px;
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .song-image:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .image-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.88);
+            cursor: zoom-out;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: 18px;
+            right: 25px;
+            color: white;
+            font-size: 2.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 25px;
+            background: #fff;
+            border: 1px solid rgba(112, 43, 61, 0.15);
+            border-radius: 12px;
+            color: #68605d;
+            line-height: 1.7;
+        }
+
+        .message.error {
+            border-color: #d9aaaa;
+            color: #8b3030;
+        }
+
+        .loading {
+            color: #777;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        @media (max-width: 600px) {
+            .song-detail {
+                padding: 28px 16px 55px;
+            }
+
+            .song-part {
+                padding: 18px;
+            }
+
+            .song-images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="cantemus.html" class="logo">
+            Cantemus Domino
+        </a>
+    </div>
+</header>
+
+<main class="song-detail">
+
+    <a href="cantemus.html" class="back-link">
+        ← Torna all'archivio
+    </a>
+
+    <div id="song-container">
+        <div class="loading">
+            Caricamento del canto...
+        </div>
+    </div>
+
+</main>
+
+<div class="image-modal" id="image-modal" aria-label="Immagine ingrandita">
+    <span class="image-modal-close" id="image-modal-close">&times;</span>
+    <img id="modal-image" src="" alt="Spartito ingrandito">
+</div>
+
+<script>
+    const DATA_URL = "data/cantemus.json";
+
+    const container = document.getElementById("song-container");
+    const modal = document.getElementById("image-modal");
+    const modalImage = document.getElementById("modal-image");
+    const modalClose = document.getElementById("image-modal-close");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function getImageSource(image) {
+        if (typeof image === "string") {
+            return image;
+        }
+
+        if (!image || typeof image !== "object") {
+            return "";
+        }
+
+        if (image.path) {
+            return image.path;
+        }
+
+        if (image.data) {
+            if (image.data.startsWith("data:")) {
+                return image.data;
+            }
+
+            const type = image.type || "image/jpeg";
+            return `data:${type};base64,${image.data}`;
+        }
+
+        return "";
+    }
+
+    function openImage(source) {
+        modalImage.src = source;
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeImage() {
+        modal.classList.remove("active");
+        modalImage.src = "";
+        document.body.style.overflow = "";
+    }
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeImage();
+        }
+    });
+
+    modalClose.addEventListener("click", closeImage);
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeImage();
+        }
+    });
+
+    function renderSong(song, section) {
+        const parts = Array.isArray(song.parts) ? song.parts : [];
+        const images = Array.isArray(song.images) ? song.images : [];
+
+        const numberHTML = song.number
+            ? `<div class="song-number">N. ${escapeHTML(song.number)}</div>`
+            : "";
+
+        const descriptionHTML = song.description
+            ? `<div class="song-description">${escapeHTML(song.description)}</div>`
+            : "";
+
+        const partsHTML = parts.length
+            ? parts.map((part, index) => {
+                const title = part.part_label || part.part_type || `Parte ${index + 1}`;
+                const content = part.content || "";
+
+                return `
+                    <section class="song-part">
+                        <h2 class="part-title">${escapeHTML(title)}</h2>
+                        <div class="part-content">${escapeHTML(content)}</div>
+                    </section>
+                `;
+            }).join("")
+            : `<div class="message">Questo canto non contiene ancora parti o testi.</div>`;
+
+        const validImages = images
+            .map(image => ({
+                image,
+                source: getImageSource(image)
+            }))
+            .filter(item => item.source);
+
+        const imagesHTML = validImages.length
+            ? `
+                <section class="images-section">
+                    <h2 class="images-title">Spartiti</h2>
+                    <div class="song-images">
+                        ${validImages.map((item, index) => `
+                            <img
+                                class="song-image"
+                                src="${escapeHTML(item.source)}"
+                                alt="Spartito ${index + 1} di ${escapeHTML(song.title)}"
+                                loading="lazy"
+                                data-image-index="${index}"
+                            >
+                        `).join("")}
+                    </div>
+                </section>
+            `
+            : "";
+
+        container.innerHTML = `
+            <header class="song-header">
+                <div class="song-section">${escapeHTML(section.title || "Cantemus Domino")}</div>
+                ${numberHTML}
+                <h1 class="song-title">${escapeHTML(song.title || "Canto senza titolo")}</h1>
+                ${descriptionHTML}
+            </header>
+
+            <div class="song-parts">
+                ${partsHTML}
+            </div>
+
+            ${imagesHTML}
+        `;
+
+        container.querySelectorAll(".song-image").forEach((image, index) => {
+            image.addEventListener("click", () => {
+                openImage(validImages[index].source);
+            });
+
+            image.addEventListener("error", () => {
+                image.alt = "Impossibile caricare questo spartito";
+                image.style.opacity = "0.35";
+                image.style.cursor = "default";
+            });
+        });
+
+        document.title = `${song.title || "Canto"} · Cantemus Domino`;
+    }
+
+    async function loadSong() {
+        const params = new URLSearchParams(window.location.search);
+        const songId = params.get("canto");
+
+        if (!songId) {
+            container.innerHTML = `
+                <div class="message error">
+                    Non è stato indicato alcun canto.
+                    <br>
+                    Torna all'archivio e seleziona un canto.
+                </div>
+            `;
+            return;
+        }
+
+        try {
+            const response = await fetch(DATA_URL, {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("File archivio non trovato.");
+            }
+
+            const data = await response.json();
+
+            const sections = Array.isArray(data.sections)
+                ? data.sections
+                : [];
+
+            let foundSong = null;
+            let foundSection = null;
+
+            for (const section of sections) {
+                const songs = Array.isArray(section.songs)
+                    ? section.songs
+                    : [];
+
+                const song = songs.find(item =>
+                    String(item.id) === String(songId)
+                );
+
+                if (song) {
+                    foundSong = song;
+                    foundSection = section;
+                    break;
+                }
+            }
+
+            if (!foundSong) {
+                container.innerHTML = `
+                    <div class="message error">
+                        Il canto richiesto non è stato trovato nell'archivio.
+                        <br>
+                        Potrebbe essere stato eliminato o spostato.
+                    </div>
+                `;
+                return;
+            }
+
+            renderSong(foundSong, foundSection);
+
+        } catch (error) {
+            console.error("Errore caricamento Cantemus:", error);
+
+            container.innerHTML = `
+                <div class="message error">
+                    Non è stato possibile caricare il canto.
+                    <br><br>
+                    Verifica che il file <strong>data/cantemus.json</strong>
+                    sia presente sul sito e che la pagina sia stata aperta
+                    tramite il server web.
+                </div>
+            `;
+        }
+    }
+
+    loadSong();
+</script>
+
+</body>
+</html>

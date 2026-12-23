@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Archivio dei canti liturgici - Sacred Music Library">
     <title>Archivio canti · Sacred Music Library</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -12,7 +15,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
-            margin: 35px 0 50px;
+            margin: 35px 0 35px;
         }
 
         .archive-card {
@@ -21,46 +24,68 @@
             align-items: center;
             justify-content: center;
             min-width: 0;
-            min-height: 190px;
+            min-height: 205px;
             padding: 30px;
             background: #fffdf9;
             border: 1px solid var(--border, #ddd);
-            border-radius: 10px;
+            border-top: 3px solid #c6a36a;
+            border-radius: 4px;
             text-align: center;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease,
+                        border-color 0.2s ease;
         }
 
         .archive-card:hover {
-            border-color: var(--bordeaux, #722f37);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            border-color: var(--bordeaux, #511629);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(53, 16, 29, 0.09);
         }
 
         .archive-card:focus-visible {
-            outline: 3px solid #c69b48;
+            outline: 3px solid #c6a36a;
             outline-offset: 3px;
         }
 
         .archive-card .card-symbol {
-            font-size: 32px;
-            color: var(--bordeaux, #722f37);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
             margin-bottom: 15px;
+            border: 1px solid #e8ded3;
+            border-radius: 50%;
+            color: var(--bordeaux, #511629);
+            font-size: 27px;
         }
 
         .archive-card h2 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 27px;
-            color: var(--bordeaux, #722f37);
-            margin-bottom: 10px;
+            margin: 0 0 10px;
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 29px;
+            font-weight: 600;
             overflow-wrap: anywhere;
         }
 
         .archive-card p {
-            font-size: 13px;
-            color: var(--muted, #666);
-            line-height: 1.6;
+            max-width: 330px;
+            margin: 0;
+            color: var(--muted, #777);
+            font-size: 12px;
+            line-height: 1.8;
             overflow-wrap: anywhere;
+        }
+
+        .card-action {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--bordeaux, #511629);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
         #dynamic-collections {
@@ -68,23 +93,29 @@
         }
 
         #collections-status {
+            margin: 10px 0 25px;
             color: var(--muted, #666);
-            font-size: 13px;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
         }
 
         @media (max-width: 600px) {
             .archive-navigation {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
             }
 
             .archive-card {
-                min-height: 160px;
-                padding: 18px 10px;
+                min-height: 175px;
+                padding: 19px 10px;
             }
 
             .archive-card .card-symbol {
-                font-size: 27px;
-                margin-bottom: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 23px;
+                margin-bottom: 11px;
             }
 
             .archive-card h2 {
@@ -92,7 +123,17 @@
             }
 
             .archive-card p {
-                font-size: 12px;
+                font-size: 11px;
+            }
+
+            .card-action {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .archive-navigation {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -105,7 +146,9 @@
 
         <a href="index.html" class="brand">
             <span class="brand-symbol">♫</span>
-            <span class="brand-text"><strong>SML</strong></span>
+            <span class="brand-text">
+                <strong>SML</strong>
+            </span>
         </a>
 
         <nav class="main-nav">
@@ -136,21 +179,31 @@
         <!-- TUTTI I CANTI -->
 
         <a href="tutti-canti.html" class="archive-card">
+
             <span class="card-symbol">♫</span>
+
             <h2>Tutti i canti</h2>
+
             <p>
                 Consulta tutti i canti liturgici
                 presenti nell'archivio.
             </p>
+
+            <span class="card-action">Apri archivio →</span>
+
         </a>
 
-        <!-- RACCOLTE CREATE DALL'AMMINISTRATORE -->
+        <!-- RACCOLTE DINAMICHE -->
 
         <div id="dynamic-collections"></div>
 
     </section>
 
-    <p id="collections-status" role="status" aria-live="polite"></p>
+    <p
+        id="collections-status"
+        role="status"
+        aria-live="polite"
+    ></p>
 
 </main>
 
@@ -162,17 +215,21 @@
 (function () {
     "use strict";
 
+    const container = document.getElementById("dynamic-collections");
+    const status = document.getElementById("collections-status");
+
     async function loadCollections() {
-        const container = document.getElementById("dynamic-collections");
-        const status = document.getElementById("collections-status");
 
         container.replaceChildren();
         status.textContent = "";
 
         try {
+
             const response = await fetch(
                 "./data/informazioni.json?t=" + Date.now(),
-                { cache: "no-store" }
+                {
+                    cache: "no-store"
+                }
             );
 
             if (!response.ok) {
@@ -185,17 +242,43 @@
                 ? data.collections
                 : [];
 
+            if (collections.length === 0) {
+                status.textContent = "Non sono ancora presenti raccolte aggiuntive.";
+                return;
+            }
+
             collections.forEach((collection, index) => {
-                if (!collection || typeof collection !== "object") return;
+
+                if (!collection || typeof collection !== "object") {
+                    return;
+                }
 
                 const title = String(collection.title || "").trim();
                 const description = String(collection.description || "").trim();
 
-                if (!title) return;
+                if (!title) {
+                    return;
+                }
 
                 const card = document.createElement("a");
+
                 card.className = "archive-card";
-                card.href = "raccolta.html?id=" + index;
+
+                /*
+                 * COLLEGAMENTO CANTEMUS DOMINO
+                 *
+                 * La raccolta Cantemus Domino apre direttamente
+                 * il file cantemus.html.
+                 */
+
+                if (
+                    title.toLocaleLowerCase("it-IT") ===
+                    "cantemus domino"
+                ) {
+                    card.href = "cantemus.html";
+                } else {
+                    card.href = "raccolta.html?id=" + index;
+                }
 
                 const symbol = document.createElement("span");
                 symbol.className = "card-symbol";
@@ -208,21 +291,34 @@
                 paragraph.textContent =
                     description || "Consulta questa raccolta musicale.";
 
+                const action = document.createElement("span");
+                action.className = "card-action";
+                action.textContent = "Apri raccolta →";
+
                 card.appendChild(symbol);
                 card.appendChild(heading);
                 card.appendChild(paragraph);
+                card.appendChild(action);
 
                 container.appendChild(card);
+
             });
 
         } catch (error) {
-            console.error("Errore caricamento raccolte:", error);
+
+            console.error(
+                "Errore durante il caricamento delle raccolte:",
+                error
+            );
+
             status.textContent =
                 "Le raccolte aggiuntive non sono al momento disponibili.";
+
         }
     }
 
     loadCollections();
+
 })();
 </script>
 

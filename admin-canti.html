@@ -14,503 +14,99 @@
 
 <style>
 :root {
-    --wine: #722f37;
-    --gold: #ad9362;
-    --cream: #faf8f3;
-    --border: #e8e1d6;
-    --muted: #77736c;
-}
-
-* { box-sizing: border-box; }
-
-body {
-    background: var(--cream);
-    font-family: 'Montserrat', sans-serif;
-}
-
-.admin-container {
-    width: min(1150px, calc(100% - 36px));
-    margin: 40px auto 75px;
-}
-
-.page-heading { margin-bottom: 30px; }
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.page-heading h1 {
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 5vw, 52px);
-    margin: 5px 0;
-}
-
-.page-heading p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 22px;
-}
-
-.panel h2 {
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    margin: 0 0 18px;
-}
-
-.home-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.home-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    min-height: 220px;
-    padding: 27px;
-    background: #fffdf9;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.home-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(70, 45, 35, .07);
-}
-
-.home-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: #f3ece3;
-    border-radius: 12px;
-    color: var(--wine);
-    font-size: 25px;
-    margin-bottom: 18px;
-}
-
-.home-card h3 {
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    margin: 0 0 9px;
-}
-
-.home-card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-.home-card .open-label {
-    color: var(--wine);
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: auto;
-    padding-top: 20px;
-}
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 11px 16px;
-    background: white;
-    color: var(--wine);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.button:hover { border-color: var(--gold); }
-
-.button.primary {
-    color: white;
-    background: var(--wine);
-    border-color: var(--wine);
-}
-
-.button.primary:hover { background: #5d252c; }
-
-.button.danger {
-    color: #a52e36;
-    border-color: #e8caca;
-}
-
-.button.danger:hover { background: #fff1f1; }
-
-.button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.back-button { margin-bottom: 20px; }
-
-.search-box {
-    position: relative;
-    margin: 18px 0 25px;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 15px 16px 15px 43px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: white;
-    font: inherit;
-    font-size: 13px;
-}
-
-.search-box span {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-}
-
-.collections-title {
-    color: var(--wine);
-    font-size: 12px;
-    font-weight: 700;
-    margin: 25px 0 12px;
-}
-
-.collections-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.collection-button {
-    padding: 16px;
-    text-align: left;
-    border: 1px solid var(--border);
-    background: #fffdf9;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.collection-button:hover,
-.collection-button.active {
-    border-color: var(--wine);
-    background: #f8f0ec;
-}
-
-.collection-button strong {
-    display: block;
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 21px;
-    overflow-wrap: anywhere;
-}
-
-.collection-button small {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 5px;
-}
-
-.results-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 30px 0 15px;
-}
-
-.results-heading h2 {
-    margin: 0;
-    font-size: 27px;
-}
-
-.results-heading span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.songs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.song-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-    padding: 17px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: #fffdf9;
-}
-
-.song-card h3 {
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    line-height: 1.2;
-    margin: 0 0 9px;
-    overflow-wrap: anywhere;
-}
-
-.song-card p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.6;
-    margin: 0 0 16px;
-    overflow-wrap: anywhere;
-}
-
-.song-card-actions {
-    display: flex;
-    gap: 7px;
-    margin-top: auto;
-}
-
-.song-card-actions .button {
-    flex: 1;
-    padding: 9px 7px;
-    font-size: 10px;
-}
-
-.status {
-    padding: 13px 15px;
-    margin: 15px 0;
-    border-radius: 7px;
-    background: #f4f0e9;
-    color: #655746;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.status.error {
-    background: #fff0ef;
-    color: #a52e36;
-}
-
-.status.success {
-    background: #edf5ef;
-    color: #38664b;
-}
-
-.empty {
-    padding: 22px;
-    border-radius: 8px;
-    background: #faf8f4;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-bottom: 17px;
-}
-
-.field label {
-    color: #554c43;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.field input,
-.field select,
-.field textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: white;
-    color: #37312d;
-    font: inherit;
-    font-size: 12px;
-}
-
-.field textarea {
-    min-height: 110px;
-    resize: vertical;
-    line-height: 1.7;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-    outline: 2px solid rgba(173,147,98,.2);
-    border-color: var(--gold);
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.full { grid-column: 1 / -1; }
-
-.section-subtitle {
-    color: var(--wine);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    margin: 28px 0 15px;
-}
-
-.collection-checks {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #fffdf9;
-}
-
-.collection-check {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: white;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.collection-check input {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 auto;
-    accent-color: var(--wine);
-    cursor: pointer;
-}
-
-.collection-check span {
-    overflow-wrap: anywhere;
-}
-
-.collection-check.libretto {
-    grid-column: 1 / -1;
-    border-color: var(--gold);
-    background: #f8f3e9;
-}
-
-.collection-check.libretto strong {
-    color: var(--wine);
-}
-
-.collection-check.libretto input {
-    cursor: not-allowed;
-}
-
-.collection-help {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.7;
-}
-
-.material-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    margin-bottom: 9px;
-    font-size: 11px;
-}
-
-.material-row strong {
-    display: block;
-    overflow-wrap: anywhere;
-}
-
-.material-row small {
-    display: block;
-    color: var(--muted);
-    margin-top: 4px;
-}
-
-.part-editor {
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 12px;
-    background: #fffdf9;
-}
-
-.part-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.part-header strong {
-    color: var(--wine);
-    font-size: 12px;
-}
-
-.form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.hidden { display: none !important; }
-
-@media (max-width: 850px) {
-    .songs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .collections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 600px) {
-    .admin-container { width: calc(100% - 22px); margin-top: 25px; }
-    .panel { padding: 17px; }
-    .home-grid { grid-template-columns: 1fr; }
-    .home-card { min-height: 185px; }
-    .songs-grid { grid-template-columns: 1fr; }
-    .collections-grid { grid-template-columns: 1fr 1fr; }
-    .form-grid { grid-template-columns: 1fr; }
-    .full { grid-column: auto; }
-    .collection-checks { grid-template-columns: 1fr; }
-    .collection-check.libretto { grid-column: auto; }
-    .results-heading { align-items: flex-start; flex-direction: column; }
+    --wine:#722f37;
+    --gold:#ad9362;
+    --cream:#faf8f3;
+    --border:#e8e1d6;
+    --muted:#77736c;
+}
+* { box-sizing:border-box; }
+body { background:var(--cream);font-family:'Montserrat',sans-serif; }
+.admin-container { width:min(1150px,calc(100% - 36px));margin:40px auto 75px; }
+.page-heading { margin-bottom:30px; }
+.eyebrow { color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px; }
+.page-heading h1 { color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,52px);margin:5px 0; }
+.page-heading p { color:var(--muted);font-size:13px;line-height:1.7; }
+.panel { background:white;border:1px solid var(--border);border-radius:12px;padding:25px;margin-bottom:22px; }
+.panel h2 { color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:30px;margin:0 0 18px; }
+.home-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px; }
+.home-card { display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:220px;padding:27px;background:#fffdf9;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:.2s; }
+.home-card:hover { border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 22px rgba(70,45,35,.07); }
+.home-icon { width:48px;height:48px;display:grid;place-items:center;background:#f3ece3;border-radius:12px;color:var(--wine);font-size:25px;margin-bottom:18px; }
+.home-card h3 { color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:27px;margin:0 0 9px; }
+.home-card p { color:var(--muted);font-size:12px;line-height:1.7;margin:0; }
+.home-card .open-label { color:var(--wine);font-size:12px;font-weight:700;margin-top:auto;padding-top:20px; }
+.button { display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--border);border-radius:7px;padding:11px 16px;background:white;color:var(--wine);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.2s; }
+.button:hover { border-color:var(--gold); }
+.button.primary { color:white;background:var(--wine);border-color:var(--wine); }
+.button.primary:hover { background:#5d252c; }
+.button.danger { color:#a52e36;border-color:#e8caca; }
+.button.danger:hover { background:#fff1f1; }
+.button:disabled { opacity:.5;cursor:not-allowed; }
+.back-button { margin-bottom:20px; }
+.search-box { position:relative;margin:18px 0 25px; }
+.search-box input { width:100%;padding:15px 16px 15px 43px;border:1px solid var(--border);border-radius:8px;background:white;font:inherit;font-size:13px; }
+.search-box span { position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gold); }
+.collections-title { color:var(--wine);font-size:12px;font-weight:700;margin:25px 0 12px; }
+.collections-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.collection-button { padding:16px;text-align:left;border:1px solid var(--border);background:#fffdf9;border-radius:8px;cursor:pointer;transition:.2s; }
+.collection-button:hover,.collection-button.active { border-color:var(--wine);background:#f8f0ec; }
+.collection-button strong { display:block;color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:21px;overflow-wrap:anywhere; }
+.collection-button small { display:block;color:var(--muted);font-size:10px;margin-top:5px; }
+.results-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 15px; }
+.results-heading h2 { margin:0;font-size:27px; }
+.results-heading span { color:var(--muted);font-size:11px; }
+.songs-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.song-card { display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:17px;border:1px solid var(--border);border-radius:9px;background:#fffdf9; }
+.song-card h3 { color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.2;margin:0 0 9px;overflow-wrap:anywhere; }
+.song-card p { color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 16px;overflow-wrap:anywhere; }
+.song-card-actions { display:flex;gap:7px;margin-top:auto; }
+.song-card-actions .button { flex:1;padding:9px 7px;font-size:10px; }
+.status { padding:13px 15px;margin:15px 0;border-radius:7px;background:#f4f0e9;color:#655746;font-size:12px;line-height:1.6; }
+.status.error { background:#fff0ef;color:#a52e36; }
+.status.success { background:#edf5ef;color:#38664b; }
+.empty { padding:22px;border-radius:8px;background:#faf8f4;color:var(--muted);font-size:12px;line-height:1.7; }
+.field { display:flex;flex-direction:column;gap:7px;margin-bottom:17px; }
+.field label { color:#554c43;font-size:11px;font-weight:700; }
+.field input,.field select,.field textarea { width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;background:white;color:#37312d;font:inherit;font-size:12px; }
+.field textarea { min-height:110px;resize:vertical;line-height:1.7; }
+.field input:focus,.field select:focus,.field textarea:focus { outline:2px solid rgba(173,147,98,.2);border-color:var(--gold); }
+.form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.full { grid-column:1/-1; }
+.section-subtitle { color:var(--wine);font-family:'Cormorant Garamond',serif;font-size:25px;margin:28px 0 15px; }
+.collection-checks { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--border);border-radius:8px;background:#fffdf9; }
+.collection-check { display:flex;gap:10px;align-items:center;min-width:0;padding:12px;border:1px solid var(--border);border-radius:7px;background:white;font-size:12px;cursor:pointer; }
+.collection-check input { width:17px;height:17px;flex:0 0 auto;accent-color:var(--wine);cursor:pointer; }
+.collection-check span { overflow-wrap:anywhere; }
+.collection-check.libretto { grid-column:1/-1;border-color:var(--gold);background:#f8f3e9; }
+.collection-check.libretto strong { color:var(--wine); }
+.collection-check.libretto input { cursor:not-allowed; }
+.collection-help { margin-top:10px;color:var(--muted);font-size:10px;line-height:1.7; }
+.material-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:7px;margin-bottom:9px;font-size:11px; }
+.material-row strong { display:block;overflow-wrap:anywhere; }
+.material-row small { display:block;color:var(--muted);margin-top:4px; }
+.part-editor { padding:15px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:#fffdf9; }
+.part-header { display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px; }
+.part-header strong { color:var(--wine);font-size:12px; }
+.form-actions { display:flex;flex-wrap:wrap;gap:10px;margin-top:22px; }
+.hidden { display:none!important; }
+.divider { height:1px;background:var(--border);margin:25px 0; }
+
+@media(max-width:850px) {
+    .songs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .collections-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+    .admin-container { width:calc(100% - 22px);margin-top:25px; }
+    .panel { padding:17px; }
+    .home-grid { grid-template-columns:1fr; }
+    .home-card { min-height:185px; }
+    .songs-grid,.form-grid { grid-template-columns:1fr; }
+    .collections-grid { grid-template-columns:1fr 1fr; }
+    .full { grid-column:auto; }
+    .collection-checks { grid-template-columns:1fr; }
+    .collection-check.libretto { grid-column:auto; }
+    .results-heading { align-items:flex-start;flex-direction:column; }
 }
 </style>
 </head>
@@ -537,38 +133,35 @@ body {
     <section class="page-heading">
         <p class="eyebrow">SACRED MUSIC LIBRARY · AMMINISTRAZIONE</p>
         <h1>Archivio canti</h1>
-        <p>Gestisci i canti e organizza le raccolte dell'archivio.</p>
+        <p>Gestisci separatamente il Libretto e Cantemus Domino.</p>
     </section>
 
     <div id="global-status" class="status hidden" role="status"></div>
 
     <section id="home-screen" class="panel">
-        <h2>Che cosa vuoi fare?</h2>
+        <h2>Che cosa vuoi gestire?</h2>
 
         <div class="home-grid">
-            <button type="button" class="home-card" id="open-new-song">
-                <span class="home-icon">＋</span>
-                <h3>Inserisci nuovo canto</h3>
-                <p>Aggiungi un canto all'archivio, inserendo titolo, descrizione, materiali e testo.</p>
-                <span class="open-label">Apri inserimento →</span>
+            <button type="button" class="home-card" id="open-libretto">
+                <span class="home-icon">♫</span>
+                <h3>Archivio e Libretto</h3>
+                <p>Inserisci e modifica i canti dell'archivio principale, gestisci le raccolte, i materiali e i testi.</p>
+                <span class="open-label">Apri gestione Libretto →</span>
             </button>
 
-            <button type="button" class="home-card" id="open-edit-songs">
-                <span class="home-icon">♫</span>
-                <h3>Modifica canti</h3>
-                <p>Cerca un canto in tutto l'archivio oppure seleziona una raccolta per gestire i suoi canti.</p>
-                <span class="open-label">Apri gestione →</span>
-            </button>
+            <a href="admin-cantemus.html" class="home-card" id="open-cantemus" style="text-decoration:none;">
+                <span class="home-icon">✝</span>
+                <h3>Cantemus Domino</h3>
+                <p>Gestisci autonomamente le sezioni, gli spartiti e i canti di Cantemus Domino.</p>
+                <span class="open-label">Apri amministrazione Cantemus →</span>
+            </a>
         </div>
     </section>
 
     <section id="management-screen" class="panel hidden">
         <button type="button" class="button back-button" id="management-back">← Torna al menu</button>
-
-        <h2>Modifica canti</h2>
-        <p style="font-size:12px;color:var(--muted);line-height:1.7;">
-            Cerca direttamente un canto oppure scegli una raccolta.
-        </p>
+        <h2>Modifica canti del Libretto</h2>
+        <p style="font-size:12px;color:var(--muted);line-height:1.7;">Cerca direttamente un canto oppure scegli una raccolta.</p>
 
         <div class="search-box">
             <span>⌕</span>
@@ -595,11 +188,26 @@ body {
             </div>
             <div id="collection-songs-grid" class="songs-grid"></div>
         </div>
+
+        <div class="divider"></div>
+
+        <section id="publication-panel">
+            <h2>Pubblicazione Libretto</h2>
+            <p style="font-size:12px;line-height:1.7;color:var(--muted);">
+                Questa funzione riguarda esclusivamente l'archivio principale.
+                Dopo le modifiche, genera il pacchetto ZIP e inseriscilo in
+                <strong>importazione/pacchetto.zip</strong> nel progetto.
+            </p>
+            <div class="form-actions">
+                <button type="button" class="button" id="download-json">Scarica songs.json</button>
+                <button type="button" class="button primary" id="create-zip">Genera pacchetto ZIP</button>
+            </div>
+            <div id="package-status" class="status hidden"></div>
+        </section>
     </section>
 
     <section id="editor-screen" class="panel hidden">
         <button type="button" class="button back-button" id="editor-back">← Torna indietro</button>
-
         <h2 id="editor-title">Nuovo canto</h2>
 
         <form id="song-form">
@@ -616,24 +224,16 @@ body {
             </div>
 
             <h3 class="section-subtitle">Raccolte di appartenenza</h3>
-
             <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px;">
                 Seleziona tutte le raccolte in cui vuoi inserire questo canto.
-                Puoi associarlo contemporaneamente a più raccolte.
             </p>
-
             <div id="collection-options" class="collection-checks"></div>
-
-            <p class="collection-help">
-                Il Libretto contiene automaticamente tutti i canti dell'archivio.
-                Non è necessario selezionarlo: viene mantenuto sempre attivo.
-            </p>
+            <p class="collection-help">Il Libretto contiene automaticamente tutti i canti dell'archivio.</p>
 
             <h3 class="section-subtitle">Materiali già presenti</h3>
             <div id="existing-materials"></div>
 
             <h3 class="section-subtitle">Aggiungi materiale</h3>
-
             <div class="form-grid">
                 <div class="field">
                     <label for="material-category">Tipo di materiale</label>
@@ -642,7 +242,6 @@ body {
                         <option value="audio">Registrazione audio</option>
                     </select>
                 </div>
-
                 <div class="field">
                     <label for="material-file">Seleziona file</label>
                     <input id="material-file" type="file" accept=".pdf,.mp3,.wav,.ogg,.m4a,.aac,.flac">
@@ -661,20 +260,6 @@ body {
                 <button type="button" class="button" id="cancel-editor">Annulla</button>
             </div>
         </form>
-    </section>
-
-    <section class="panel">
-        <h2>Pubblicazione</h2>
-        <p style="font-size:12px;line-height:1.7;color:var(--muted);">
-            Dopo aver completato le modifiche, genera il pacchetto ZIP.
-            Inseriscilo in <strong>importazione/pacchetto.zip</strong> nel progetto
-            e procedi con commit e push tramite GitHub Desktop.
-        </p>
-        <div class="form-actions">
-            <button type="button" class="button" id="download-json">Scarica songs.json</button>
-            <button type="button" class="button primary" id="create-zip">Genera pacchetto ZIP</button>
-        </div>
-        <div id="package-status" class="status hidden"></div>
     </section>
 
 </main>
@@ -698,14 +283,7 @@ const $ = id => document.getElementById(id);
 let songs = [];
 let information = {};
 let pendingFiles = [];
-
-/*
- * I file caricati vengono conservati anche dopo il salvataggio
- * del singolo canto, così da poterli includere successivamente
- * nel pacchetto ZIP.
- */
 let pendingUploadFiles = [];
-
 let editingSongId = null;
 let previousScreen = "home";
 let selectedCollectionIndex = null;
@@ -713,11 +291,7 @@ let ready = false;
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
     })[char]);
 }
 
@@ -726,64 +300,42 @@ function showStatus(message, type = "success") {
     box.textContent = message;
     box.className = "status " + type;
     box.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function hideStatus() {
-    $("global-status").classList.add("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function showScreen(name) {
-    ["home", "management", "editor"].forEach(screen => {
-        $(screen + "-screen").classList.toggle("hidden", screen !== name);
+    ["home","management","editor"].forEach(screen => {
+        $(screen + "-screen").classList.toggle("hidden",screen !== name);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function isLibretto(collection) {
     return String(collection?.title || "").trim().toLocaleLowerCase("it") === "libretto";
 }
 
-/*
- * Garantisce l'esistenza del Libretto e vi inserisce tutti i canti.
- * La funzione viene eseguita dopo il caricamento dei dati.
- */
 function ensureLibretto() {
     let libretto = information.collections.find(isLibretto);
-
     if (!libretto) {
         libretto = {
-            title: "Libretto",
-            description: "Tutti i canti presenti nell'Archivio canti.",
-            songIds: []
+            title:"Libretto",
+            description:"Tutti i canti presenti nell'Archivio canti.",
+            songIds:[]
         };
         information.collections.unshift(libretto);
     }
-
     libretto.title = "Libretto";
-
-    if (!libretto.description) {
-        libretto.description = "Tutti i canti presenti nell'Archivio canti.";
-    }
-
-    if (!Array.isArray(libretto.songIds)) {
-        libretto.songIds = [];
-    }
-
+    if (!libretto.description) libretto.description = "Tutti i canti presenti nell'Archivio canti.";
+    if (!Array.isArray(libretto.songIds)) libretto.songIds = [];
     libretto.songIds = songs.map(song => song.id);
-
     return libretto;
-}
-
-function getLibrettoIndex() {
-    return information.collections.findIndex(isLibretto);
 }
 
 async function loadData() {
     try {
-        const [songsResponse, infoResponse] = await Promise.all([
-            fetch("./data/songs.json?t=" + Date.now(), { cache: "no-store" }),
-            fetch("./data/informazioni.json?t=" + Date.now(), { cache: "no-store" })
+        const [songsResponse,infoResponse] = await Promise.all([
+            fetch("./data/songs.json?t=" + Date.now(),{cache:"no-store"}),
+            fetch("./data/informazioni.json?t=" + Date.now(),{cache:"no-store"})
         ]);
 
         if (!songsResponse.ok) throw new Error("Impossibile caricare songs.json.");
@@ -792,30 +344,25 @@ async function loadData() {
         const songsData = await songsResponse.json();
         const infoData = await infoResponse.json();
 
-        if (!Array.isArray(songsData)) {
-            throw new Error("Formato songs.json non valido.");
-        }
+        if (!Array.isArray(songsData)) throw new Error("Formato songs.json non valido.");
 
         songs = songsData.map(song => ({
             ...song,
-            materials: Array.isArray(song.materials) ? song.materials : [],
-            parts: Array.isArray(song.parts) ? song.parts : []
+            materials:Array.isArray(song.materials) ? song.materials : [],
+            parts:Array.isArray(song.parts) ? song.parts : []
         }));
 
         information = {
             ...infoData,
-            collections: Array.isArray(infoData.collections)
+            collections:Array.isArray(infoData.collections)
                 ? infoData.collections.map(collection => ({
                     ...collection,
-                    songIds: Array.isArray(collection.songIds)
-                        ? [...collection.songIds]
-                        : []
+                    songIds:Array.isArray(collection.songIds) ? [...collection.songIds] : []
                 }))
                 : []
         };
 
         ensureLibretto();
-
         ready = true;
         renderCollections();
     } catch (error) {
@@ -827,97 +374,66 @@ async function loadData() {
 function renderCollections() {
     const container = $("collections-grid");
     container.replaceChildren();
-
     ensureLibretto();
 
-    const allButton = createCollectionButton("Tutti i canti", songs.length, -1);
-    container.appendChild(allButton);
+    container.appendChild(createCollectionButton("Tutti i canti",songs.length,-1));
 
-    information.collections.forEach((collection, index) => {
+    information.collections.forEach((collection,index) => {
         const count = songs.filter(song =>
             collection.songIds.some(id => String(id) === String(song.id))
         ).length;
-
-        container.appendChild(
-            createCollectionButton(collection.title || "Raccolta senza titolo", count, index)
-        );
+        container.appendChild(createCollectionButton(collection.title || "Raccolta senza titolo",count,index));
     });
 
     renderCollectionOptions();
 }
 
-function createCollectionButton(title, count, index) {
+function createCollectionButton(title,count,index) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "collection-button";
-    button.innerHTML = `
-        <strong>${escapeHTML(title)}</strong>
-        <small>${count} ${count === 1 ? "canto" : "canti"}</small>
-    `;
-
-    button.addEventListener("click", () => selectCollection(index));
+    button.innerHTML = `<strong>${escapeHTML(title)}</strong><small>${count} ${count === 1 ? "canto" : "canti"}</small>`;
+    button.addEventListener("click",() => selectCollection(index));
     return button;
 }
 
-/*
- * Nell'editor vengono mostrate tutte le raccolte.
- * Libretto è sempre spuntato e non modificabile.
- */
 function renderCollectionOptions(selected = []) {
     const container = $("collection-options");
     container.replaceChildren();
-
     ensureLibretto();
 
-    information.collections.forEach((collection, index) => {
+    information.collections.forEach((collection,index) => {
         const libretto = isLibretto(collection);
-
         const label = document.createElement("label");
         label.className = "collection-check" + (libretto ? " libretto" : "");
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.value = String(index);
-
         checkbox.checked = libretto || selected.includes(index);
         checkbox.disabled = libretto;
 
         const span = document.createElement("span");
+        if (libretto) span.innerHTML = "<strong>Libretto</strong> · Tutti i canti";
+        else span.textContent = collection.title || "Raccolta senza titolo";
 
-        if (libretto) {
-            span.innerHTML = "<strong>Libretto</strong> · Tutti i canti";
-        } else {
-            span.textContent = collection.title || "Raccolta senza titolo";
-        }
-
-        label.append(checkbox, span);
+        label.append(checkbox,span);
         container.appendChild(label);
     });
-
-    if (!information.collections.length) {
-        const message = document.createElement("p");
-        message.className = "empty";
-        message.textContent = "Non sono ancora state create raccolte. Puoi crearle dalla sezione Informazioni.";
-        container.appendChild(message);
-    }
 }
 
 function selectCollection(index) {
     selectedCollectionIndex = index;
-
     $("collection-results").classList.remove("hidden");
     $("search-results").classList.add("hidden");
 
     let title = "Tutti i canti";
     let filtered = [];
 
-    if (index === -1) {
-        filtered = [...songs];
-    } else {
+    if (index === -1) filtered = [...songs];
+    else {
         const collection = information.collections[index];
-
         if (!collection) return;
-
         title = collection.title || "Raccolta";
         filtered = songs.filter(song =>
             collection.songIds.some(id => String(id) === String(song.id))
@@ -925,19 +441,14 @@ function selectCollection(index) {
     }
 
     $("selected-collection-title").textContent = title;
-    $("collection-count").textContent =
-        filtered.length + (filtered.length === 1 ? " canto" : " canti");
-
-    renderSongCards(filtered, $("collection-songs-grid"));
+    $("collection-count").textContent = filtered.length + (filtered.length === 1 ? " canto" : " canti");
+    renderSongCards(filtered,$("collection-songs-grid"));
 }
 
-function renderSongCards(list, container) {
+function renderSongCards(list,container) {
     container.replaceChildren();
-
-    const sorted = [...list].sort((a, b) =>
-        String(a.title || "").localeCompare(String(b.title || ""), "it", {
-            sensitivity: "base"
-        })
+    const sorted = [...list].sort((a,b) =>
+        String(a.title || "").localeCompare(String(b.title || ""),"it",{sensitivity:"base"})
     );
 
     if (!sorted.length) {
@@ -965,16 +476,16 @@ function renderSongCards(list, container) {
         edit.type = "button";
         edit.className = "button primary";
         edit.textContent = "Modifica";
-        edit.addEventListener("click", () => editSong(song.id));
+        edit.addEventListener("click",() => editSong(song.id));
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "button danger";
         remove.textContent = "Elimina";
-        remove.addEventListener("click", () => deleteSong(song.id));
+        remove.addEventListener("click",() => deleteSong(song.id));
 
-        actions.append(edit, remove);
-        card.append(heading, description, actions);
+        actions.append(edit,remove);
+        card.append(heading,description,actions);
         container.appendChild(card);
     });
 }
@@ -993,30 +504,24 @@ function searchAllSongs() {
     $("collection-results").classList.add("hidden");
     $("search-results").classList.remove("hidden");
 
-    const results = songs.filter(song => {
-        const title = String(song.title || "").toLocaleLowerCase("it");
-        const description = String(song.description || "").toLocaleLowerCase("it");
+    const results = songs.filter(song =>
+        String(song.title || "").toLocaleLowerCase("it").includes(query) ||
+        String(song.description || "").toLocaleLowerCase("it").includes(query)
+    );
 
-        return title.includes(query) || description.includes(query);
-    });
-
-    $("search-count").textContent =
-        results.length + (results.length === 1 ? " risultato" : " risultati");
-
-    renderSongCards(results, $("search-songs-grid"));
+    $("search-count").textContent = results.length + (results.length === 1 ? " risultato" : " risultati");
+    renderSongCards(results,$("search-songs-grid"));
 }
 
 function getCollectionsForSong(song) {
     return information.collections
-        .map((collection, index) => ({ collection, index }))
+        .map((collection,index) => ({collection,index}))
         .filter(item => !isLibretto(item.collection) &&
-            item.collection.songIds.some(id => String(id) === String(song.id))
-        )
+            item.collection.songIds.some(id => String(id) === String(song.id)))
         .map(item => item.index);
 }
 
 function addPartEditor(part = {}) {
-    const container = $("parts-container");
     const article = document.createElement("article");
     article.className = "part-editor";
 
@@ -1030,30 +535,24 @@ function addPartEditor(part = {}) {
     remove.type = "button";
     remove.className = "button danger";
     remove.textContent = "Rimuovi";
-    remove.addEventListener("click", () => {
+    remove.addEventListener("click",() => {
         article.remove();
         renumberParts();
     });
-
-    header.append(heading, remove);
+    header.append(heading,remove);
 
     const typeField = document.createElement("div");
     typeField.className = "field";
-
     const typeLabel = document.createElement("label");
     typeLabel.textContent = "Tipo";
-
     const typeSelect = document.createElement("select");
     typeSelect.className = "part-type";
 
     [
-        ["strofa", "Strofa"],
-        ["ritornello", "Ritornello"],
-        ["intro", "Introduzione"],
-        ["bridge", "Bridge"],
-        ["finale", "Finale"],
-        ["altro", "Altro"]
-    ].forEach(([value, label]) => {
+        ["strofa","Strofa"],["ritornello","Ritornello"],
+        ["intro","Introduzione"],["bridge","Bridge"],
+        ["finale","Finale"],["altro","Altro"]
+    ].forEach(([value,label]) => {
         const option = document.createElement("option");
         option.value = value;
         option.textContent = label;
@@ -1061,83 +560,60 @@ function addPartEditor(part = {}) {
     });
 
     typeSelect.value = part.part_type || "strofa";
-    typeField.append(typeLabel, typeSelect);
+    typeField.append(typeLabel,typeSelect);
 
     const labelField = document.createElement("div");
     labelField.className = "field";
-
     const labelTitle = document.createElement("label");
     labelTitle.textContent = "Titolo della parte";
-
     const labelInput = document.createElement("input");
     labelInput.className = "part-label";
     labelInput.value = part.part_label || "";
     labelInput.placeholder = "Es. STROFA 1";
-
-    labelField.append(labelTitle, labelInput);
+    labelField.append(labelTitle,labelInput);
 
     const contentField = document.createElement("div");
     contentField.className = "field";
-
     const contentLabel = document.createElement("label");
     contentLabel.textContent = "Testo";
-
     const textarea = document.createElement("textarea");
     textarea.className = "part-content";
     textarea.value = part.content || "";
     textarea.placeholder = "Scrivi il testo...";
+    contentField.append(contentLabel,textarea);
 
-    contentField.append(contentLabel, textarea);
-
-    article.append(header, typeField, labelField, contentField);
-    container.appendChild(article);
-
+    article.append(header,typeField,labelField,contentField);
+    $("parts-container").appendChild(article);
     renumberParts();
 }
 
 function renumberParts() {
-    [...$("parts-container").children].forEach((article, index) => {
-        article.querySelector(".part-header strong").textContent =
-            "Parte " + (index + 1);
+    [...$("parts-container").children].forEach((article,index) => {
+        article.querySelector(".part-header strong").textContent = "Parte " + (index + 1);
     });
 }
 
 function collectParts() {
-    return [...$("parts-container").querySelectorAll(".part-editor")]
-        .map((article, index) => {
-            const type = article.querySelector(".part-type").value;
-            const label = article.querySelector(".part-label").value.trim();
-
-            const defaults = {
-                strofa: "STROFA",
-                ritornello: "RITORNELLO",
-                intro: "INTRODUZIONE",
-                bridge: "BRIDGE",
-                finale: "FINALE",
-                altro: "PARTE"
-            };
-
-            return {
-                part_type: type,
-                part_label: label || (
-                    defaults[type] || "PARTE"
-                ) + (
-                    type === "strofa" || type === "ritornello"
-                        ? " " + (index + 1)
-                        : ""
-                ),
-                content: article.querySelector(".part-content").value,
-                position: index
-            };
-        });
+    return [...$("parts-container").querySelectorAll(".part-editor")].map((article,index) => {
+        const type = article.querySelector(".part-type").value;
+        const label = article.querySelector(".part-label").value.trim();
+        const defaults = {
+            strofa:"STROFA",ritornello:"RITORNELLO",
+            intro:"INTRODUZIONE",bridge:"BRIDGE",finale:"FINALE",altro:"PARTE"
+        };
+        return {
+            part_type:type,
+            part_label:label || (defaults[type] || "PARTE") +
+                (type === "strofa" || type === "ritornello" ? " " + (index + 1) : ""),
+            content:article.querySelector(".part-content").value,
+            position:index
+        };
+    });
 }
 
 function getCurrentMaterials() {
-    try {
-        return JSON.parse($("existing-materials").dataset.materials || "[]");
-    } catch {
-        return [];
-    }
+    try { return JSON.parse($("existing-materials").dataset.materials || "[]"); }
+    catch { return []; }
 }
 
 function renderExistingMaterials(materials) {
@@ -1150,31 +626,26 @@ function renderExistingMaterials(materials) {
         return;
     }
 
-    materials.forEach((material, index) => {
+    materials.forEach((material,index) => {
         const row = document.createElement("div");
         row.className = "material-row";
-
         const info = document.createElement("div");
-
         const name = document.createElement("strong");
         name.textContent = material.original_name || "Materiale";
-
         const category = document.createElement("small");
         category.textContent = material.category || "Documento";
-
-        info.append(name, category);
+        info.append(name,category);
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "button danger";
         remove.textContent = "Rimuovi";
-        remove.addEventListener("click", () => {
+        remove.addEventListener("click",() => {
             const current = getCurrentMaterials();
-            current.splice(index, 1);
+            current.splice(index,1);
             renderExistingMaterials(current);
         });
-
-        row.append(info, remove);
+        row.append(info,remove);
         container.appendChild(row);
     });
 }
@@ -1183,123 +654,82 @@ function renderPendingMaterials() {
     const container = $("pending-materials");
     container.replaceChildren();
 
-    pendingFiles.forEach((entry, index) => {
+    pendingFiles.forEach((entry,index) => {
         const row = document.createElement("div");
         row.className = "material-row";
-
         const info = document.createElement("div");
-
         const name = document.createElement("strong");
         name.textContent = entry.original_name;
-
         const category = document.createElement("small");
         category.textContent = entry.category;
-
-        info.append(name, category);
+        info.append(name,category);
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "button danger";
         remove.textContent = "Rimuovi";
-        remove.addEventListener("click", () => {
+        remove.addEventListener("click",() => {
             const removed = pendingFiles[index];
-
-            pendingFiles.splice(index, 1);
-
-            pendingUploadFiles = pendingUploadFiles.filter(
-                item => item.stored_name !== removed.stored_name
-            );
-
+            pendingFiles.splice(index,1);
+            pendingUploadFiles = pendingUploadFiles.filter(item => item.stored_name !== removed.stored_name);
             renderPendingMaterials();
         });
-
-        row.append(info, remove);
+        row.append(info,remove);
         container.appendChild(row);
     });
 }
 
 function createStoredName(file) {
-    const extension = file.name.includes(".")
-        ? file.name.split(".").pop().toLowerCase()
-        : "";
-
-    return "canto_" + Date.now() + "_" +
-        Math.random().toString(36).slice(2, 10) +
+    const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+    return "canto_" + Date.now() + "_" + Math.random().toString(36).slice(2,10) +
         (extension ? "." + extension : "");
 }
 
 function addMaterial() {
     const file = $("material-file").files[0];
-
     if (!file) {
-        showStatus("Seleziona un file.", "error");
+        showStatus("Seleziona un file.","error");
         return;
     }
 
     const category = $("material-category").value;
     const extension = file.name.split(".").pop().toLowerCase();
-
-    const audioExtensions = ["mp3", "wav", "ogg", "m4a", "aac", "flac"];
+    const audioExtensions = ["mp3","wav","ogg","m4a","aac","flac"];
 
     if (category === "audio" && !audioExtensions.includes(extension)) {
-        showStatus("Formato audio non valido.", "error");
+        showStatus("Formato audio non valido.","error");
         return;
     }
-
     if (category === "spartiti" && extension !== "pdf") {
-        showStatus("Per uno spartito devi selezionare un PDF.", "error");
+        showStatus("Per uno spartito devi selezionare un PDF.","error");
         return;
     }
 
     const entry = {
-        file,
-        category,
-        original_name: file.name,
-        stored_name: createStoredName(file)
+        file,category,original_name:file.name,stored_name:createStoredName(file)
     };
-
     pendingFiles.push(entry);
     pendingUploadFiles.push(entry);
-
     $("material-file").value = "";
     renderPendingMaterials();
-    hideStatus();
 }
 
-/*
- * clearUploads=true viene usato quando si annulla l'editor.
- * Dopo un salvataggio, invece, i file devono rimanere disponibili
- * per la creazione del pacchetto ZIP.
- */
 function resetEditor(clearUploads = true) {
     if (clearUploads) {
-        const currentNames = new Set(
-            pendingFiles.map(item => item.stored_name)
-        );
-
-        pendingUploadFiles = pendingUploadFiles.filter(
-            item => !currentNames.has(item.stored_name)
-        );
+        const currentNames = new Set(pendingFiles.map(item => item.stored_name));
+        pendingUploadFiles = pendingUploadFiles.filter(item => !currentNames.has(item.stored_name));
     }
 
     editingSongId = null;
     pendingFiles = [];
-
     $("song-form").reset();
     $("song-id").value = "";
-    $("editor-title").textContent = "Inserisci nuovo canto";
-    $("save-song").textContent = "Salva nuovo canto";
-
+    $("editor-title").textContent = "Nuovo canto";
+    $("save-song").textContent = "Salva canto";
     $("parts-container").replaceChildren();
     renderExistingMaterials([]);
     renderPendingMaterials();
     renderCollectionOptions([]);
-}
-
-function openNewSong() {
-    resetEditor();
-    previousScreen = "home";
-    showScreen("editor");
 }
 
 function editSong(id) {
@@ -1308,138 +738,101 @@ function editSong(id) {
 
     editingSongId = song.id;
     pendingFiles = [];
-
     $("song-id").value = song.id;
     $("song-title").value = song.title || "";
     $("song-description").value = song.description || "";
-
     $("editor-title").textContent = "Modifica canto";
     $("save-song").textContent = "Salva modifiche";
 
     renderCollectionOptions(getCollectionsForSong(song));
     renderExistingMaterials(song.materials || []);
-
     $("parts-container").replaceChildren();
     (song.parts || []).forEach(part => addPartEditor(part));
-
     renderPendingMaterials();
 
     previousScreen = "management";
     showScreen("editor");
 }
 
-/*
- * Aggiorna le associazioni senza mai rimuovere il canto dal Libretto.
- */
-function updateCollectionLinks(songId, indexes) {
+function updateCollectionLinks(songId,indexes) {
     const id = String(songId);
-
     information.collections.forEach(collection => {
         if (isLibretto(collection)) return;
-
-        collection.songIds = collection.songIds.filter(
-            value => String(value) !== id
-        );
+        collection.songIds = collection.songIds.filter(value => String(value) !== id);
     });
 
     indexes.forEach(index => {
         const collection = information.collections[index];
         if (!collection || isLibretto(collection)) return;
-
-        if (!collection.songIds.some(value => String(value) === id)) {
-            collection.songIds.push(songId);
-        }
+        if (!collection.songIds.some(value => String(value) === id)) collection.songIds.push(songId);
     });
-
     ensureLibretto();
 }
 
 function saveSong(event) {
     event.preventDefault();
-
     if (!ready) {
-        showStatus("I dati non sono ancora pronti.", "error");
+        showStatus("I dati non sono ancora pronti.","error");
         return;
     }
 
     const title = $("song-title").value.trim();
-
     if (!title) {
-        showStatus("Inserisci il titolo del canto.", "error");
+        showStatus("Inserisci il titolo del canto.","error");
         return;
     }
 
     const materials = [
         ...getCurrentMaterials(),
         ...pendingFiles.map(item => ({
-            category: item.category,
-            original_name: item.original_name,
-            stored_name: item.stored_name
+            category:item.category,
+            original_name:item.original_name,
+            stored_name:item.stored_name
         }))
     ];
 
     if (!materials.length) {
-        showStatus("Il canto deve avere almeno un materiale PDF o audio.", "error");
+        showStatus("Il canto deve avere almeno un materiale PDF o audio.","error");
         return;
     }
 
     const parts = collectParts();
-
-    const collectionIndexes = [
-        ...$("collection-options").querySelectorAll("input:checked")
-    ]
+    const collectionIndexes = [...$("collection-options").querySelectorAll("input:checked")]
         .filter(input => !input.disabled)
         .map(input => Number(input.value));
 
+    const wasEditing = editingSongId !== null;
     let savedId;
-    let wasEditing = editingSongId !== null;
 
     if (wasEditing) {
-        const index = songs.findIndex(
-            item => String(item.id) === String(editingSongId)
-        );
-
+        const index = songs.findIndex(item => String(item.id) === String(editingSongId));
         if (index === -1) {
-            showStatus("Canto non trovato.", "error");
+            showStatus("Canto non trovato.","error");
             return;
         }
-
         songs[index] = {
             ...songs[index],
             title,
-            description: $("song-description").value.trim(),
+            description:$("song-description").value.trim(),
             materials,
             parts
         };
-
         savedId = songs[index].id;
     } else {
         const numericIds = songs.map(song => Number(song.id)).filter(Number.isFinite);
         const newId = numericIds.length ? Math.max(...numericIds) + 1 : 1;
-
         songs.push({
-            id: newId,
+            id:newId,
             title,
-            description: $("song-description").value.trim(),
+            description:$("song-description").value.trim(),
             materials,
             parts
         });
-
         savedId = newId;
     }
 
-    updateCollectionLinks(savedId, collectionIndexes);
-
-    showStatus(
-        wasEditing
-            ? "Modifiche salvate nella sessione."
-            : "Nuovo canto aggiunto nella sessione."
-    );
-
-    /*
-     * Non cancelliamo pendingUploadFiles: i file appena caricati
-     * devono restare disponibili per la creazione dello ZIP.
-     */
+    updateCollectionLinks(savedId,collectionIndexes);
+    showStatus(wasEditing ? "Modifiche salvate nella sessione." : "Nuovo canto aggiunto nella sessione.");
     resetEditor(false);
     renderCollections();
     showScreen(previousScreen);
@@ -1449,127 +842,85 @@ function deleteSong(id) {
     const song = songs.find(item => String(item.id) === String(id));
     if (!song) return;
 
-    const confirmed = confirm(
-        'Vuoi eliminare il canto "' + (song.title || "Senza titolo") + '"?\n\n' +
-        "Il canto verrà rimosso da tutte le raccolte.\n" +
-        "I file già presenti nella cartella uploads non verranno cancellati."
-    );
-
-    if (!confirmed) return;
+    if (!confirm('Vuoi eliminare il canto "' + (song.title || "Senza titolo") + '"?\nIl canto verrà rimosso da tutte le raccolte.')) return;
 
     songs = songs.filter(item => String(item.id) !== String(id));
-
     information.collections.forEach(collection => {
-        collection.songIds = collection.songIds.filter(
-            value => String(value) !== String(id)
-        );
+        collection.songIds = collection.songIds.filter(value => String(value) !== String(id));
     });
-
     ensureLibretto();
     renderCollections();
 
-    if (!$("global-search").value.trim() && selectedCollectionIndex !== null) {
-        selectCollection(selectedCollectionIndex);
-    } else if ($("global-search").value.trim()) {
-        searchAllSongs();
-    }
+    if (!$("global-search").value.trim() && selectedCollectionIndex !== null) selectCollection(selectedCollectionIndex);
+    else if ($("global-search").value.trim()) searchAllSongs();
 
     showStatus("Canto eliminato dalla sessione. Genera il pacchetto ZIP per pubblicare la modifica.");
 }
 
-function downloadJSON(filename, data) {
-    const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
-        { type: "application/json;charset=utf-8" }
-    );
-
+function downloadJSON(filename,data) {
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
     link.download = filename;
-
     document.body.appendChild(link);
     link.click();
     link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
 async function createZip() {
     if (!ready) {
-        showStatus("Archivio non ancora caricato.", "error");
+        showStatus("Archivio non ancora caricato.","error");
         return;
     }
-
     if (!window.JSZip) {
-        showStatus("Libreria ZIP non disponibile.", "error");
+        showStatus("Libreria ZIP non disponibile.","error");
         return;
     }
 
     const button = $("create-zip");
     const status = $("package-status");
-
     button.disabled = true;
     button.textContent = "Preparazione...";
 
     try {
         ensureLibretto();
-
         const zip = new JSZip();
-
-        zip.file("data/songs.json", JSON.stringify(songs, null, 2));
-        zip.file("data/informazioni.json", JSON.stringify(information, null, 2));
+        zip.file("data/songs.json",JSON.stringify(songs,null,2));
+        zip.file("data/informazioni.json",JSON.stringify(information,null,2));
 
         const pdfFolder = zip.folder("pdf");
-
-        /*
-         * Inseriamo nello ZIP solo i nuovi file che risultano
-         * effettivamente ancora associati a un canto.
-         */
         const referencedFiles = new Set();
 
         songs.forEach(song => {
             (song.materials || []).forEach(material => {
-                if (material.stored_name) {
-                    referencedFiles.add(material.stored_name);
-                }
+                if (material.stored_name) referencedFiles.add(material.stored_name);
             });
         });
 
-        const filesToInclude = pendingUploadFiles.filter(item =>
-            referencedFiles.has(item.stored_name)
-        );
-
-        for (const item of filesToInclude) {
-            pdfFolder.file(item.stored_name, item.file);
-        }
+        const filesToInclude = pendingUploadFiles.filter(item => referencedFiles.has(item.stored_name));
+        for (const item of filesToInclude) pdfFolder.file(item.stored_name,item.file);
 
         const blob = await zip.generateAsync({
-            type: "blob",
-            compression: "DEFLATE",
-            compressionOptions: { level: 6 }
+            type:"blob",
+            compression:"DEFLATE",
+            compressionOptions:{level:6}
         });
 
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-
         link.href = url;
         link.download = "pacchetto.zip";
-
         document.body.appendChild(link);
         link.click();
         link.remove();
+        setTimeout(() => URL.revokeObjectURL(url),2000);
 
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-        status.textContent =
-            "Pacchetto creato. Contiene songs.json, informazioni.json e " +
-            filesToInclude.length +
-            " nuovi materiali. Inseriscilo in importazione/pacchetto.zip.";
-
+        status.textContent = "Pacchetto creato. Contiene songs.json, informazioni.json e " +
+            filesToInclude.length + " nuovi materiali.";
         status.className = "status success";
         status.classList.remove("hidden");
-
     } catch (error) {
         console.error(error);
         status.textContent = "Errore durante la creazione del pacchetto ZIP.";
@@ -1581,45 +932,39 @@ async function createZip() {
     }
 }
 
-/* Navigazione */
-$("open-new-song").addEventListener("click", openNewSong);
+/* EVENTI */
 
-$("open-edit-songs").addEventListener("click", () => {
+$("open-libretto").addEventListener("click",() => {
     $("global-search").value = "";
     $("search-results").classList.add("hidden");
     $("collection-results").classList.add("hidden");
     $("collection-selection").classList.remove("hidden");
     selectedCollectionIndex = null;
-
     showScreen("management");
 });
 
-$("management-back").addEventListener("click", () => showScreen("home"));
+$("management-back").addEventListener("click",() => showScreen("home"));
 
-$("editor-back").addEventListener("click", () => {
+$("editor-back").addEventListener("click",() => {
     resetEditor();
     showScreen(previousScreen);
 });
 
-$("cancel-editor").addEventListener("click", () => {
+$("cancel-editor").addEventListener("click",() => {
     resetEditor();
     showScreen(previousScreen);
 });
 
-$("global-search").addEventListener("input", searchAllSongs);
+$("global-search").addEventListener("input",searchAllSongs);
+$("song-form").addEventListener("submit",saveSong);
+$("add-part").addEventListener("click",() => addPartEditor());
+$("add-material").addEventListener("click",addMaterial);
 
-$("song-form").addEventListener("submit", saveSong);
-
-$("add-part").addEventListener("click", () => addPartEditor());
-
-$("add-material").addEventListener("click", addMaterial);
-
-$("download-json").addEventListener("click", () => {
-    if (!ready) return;
-    downloadJSON("songs.json", songs);
+$("download-json").addEventListener("click",() => {
+    if (ready) downloadJSON("songs.json",songs);
 });
 
-$("create-zip").addEventListener("click", createZip);
+$("create-zip").addEventListener("click",createZip);
 
 loadData();
 
