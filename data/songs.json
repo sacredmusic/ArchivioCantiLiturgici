@@ -1213,7 +1213,7 @@
   },
   {
     "id": 37,
-    "title": "Disccendi o Re del cielo",
+    "title": "Discendi o Re del cielo",
     "description": "",
     "materials": [
       {
@@ -1224,20 +1224,20 @@
     ],
     "parts": [
       {
-        "part_label": "RITORNELLO",
         "part_type": "ritornello",
+        "part_label": "RITORNELLO",
         "content": "Discendi o Re del cielo,\nSignore non tardare più!\nSei tu la nostra vita,\nSignore vieni tra noi!",
         "position": 0
       },
       {
-        "part_label": "STROFA 1",
         "part_type": "strofa",
+        "part_label": "STROFA 1",
         "content": "Cantiamo a te, Marànatha! \n    La nostra angoscia svanirà\n    e gioia piena ci donerài!\n    Rinnova i nostri cuori\n    di quell'amore che ci plasmò\n    e guida i passi incerti.\n    Signore vieni tra noi!",
         "position": 1
       },
       {
-        "part_label": "STROFA 2",
         "part_type": "strofa",
+        "part_label": "STROFA 2",
         "content": "Cantiamo a te, Marànatha! \n    Tu, Gloria eterna e Maestà,\n    hai preso un corpo simile a noi!\n    Rinnova la tua Chiesa\n    perché risplenda questa umiltà, \n    e venga a noi il tuo regno.\n    Signore vieni tra noi!",
         "position": 2
       }
@@ -3622,18 +3622,5 @@
         "position": 1
       }
     ]
-  },
-  {
-    "id": 100,
-    "title": "123 prova",
-    "description": "",
-    "materials": [
-      {
-        "category": "spartiti",
-        "original_name": "LIUC_Electromagnetism_Solved_Exercises.pdf",
-        "stored_name": "3dfa5dc5542443d781457e41b9a9b9a4.pdf"
-      }
-    ],
-    "parts": []
   }
 ]
