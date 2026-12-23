@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrazione archivio musicale · SML</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #faf8f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .migration-container {
+            width: min(850px, calc(100% - 30px));
+            margin: 55px auto;
+        }
+
+        .migration-panel {
+            background: white;
+            border: 1px solid #e8e1d6;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            color: #722f37;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        p, li {
+            color: #655f57;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .migration-status {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f4f0e9;
+            margin: 20px 0;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .migration-status.error {
+            background: #fff0ef;
+            color: #a52e36;
+        }
+
+        .migration-status.success {
+            background: #edf5ef;
+            color: #38664b;
+        }
+
+        .migration-button {
+            display: inline-block;
+            border: 0;
+            border-radius: 7px;
+            padding: 13px 20px;
+            background: #722f37;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .migration-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .migration-button.secondary {
+            background: #eee8df;
+            color: #722f37;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            padding: 16px;
+            border: 1px solid #e8e1d6;
+            border-radius: 8px;
+            background: #fffdf9;
+        }
+
+        .stat strong {
+            display: block;
+            color: #722f37;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            color: #77736c;
+            font-size: 11px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 550px) {
+            .migration-panel {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="admin.html">Pannello</a>
+        </nav>
+    </div>
+</header>
+
+<main class="migration-container">
+
+    <section class="migration-panel">
+        <p style="color:#ad9362;font-size:11px;font-weight:bold;letter-spacing:2px;">
+            SACRED MUSIC LIBRARY
+        </p>
+
+        <h1>Migrazione archivio musicale</h1>
+
+        <p>
+            Questa procedura trasferisce i dati del vecchio archivio
+            nel nuovo formato unificato.
+        </p>
+
+        <ul>
+            <li>Legge i canti del Libretto da <strong>data/songs.json</strong>.</li>
+            <li>Legge le raccolte da <strong>data/informazioni.json</strong>.</li>
+            <li>Recupera sezioni, canti e immagini di Cantemus dal browser.</li>
+            <li>Genera un nuovo file JSON senza modificare gli originali.</li>
+        </ul>
+
+        <div id="status" class="migration-status">
+            Premi il pulsante per controllare i dati disponibili.
+        </div>
+
+        <button type="button" class="migration-button" id="check-button">
+            Controlla i dati
+        </button>
+    </section>
+
+    <section id="preview-panel" class="migration-panel hidden">
+
+        <h2>Riepilogo dei dati</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="songs-count">0</strong>
+                <span>Canti complessivi</span>
+            </div>
+
+            <div class="stat">
+                <strong id="collections-count">0</strong>
+                <span>Raccolte</span>
+            </div>
+
+            <div class="stat">
+                <strong id="sections-count">0</strong>
+                <span>Sezioni</span>
+            </div>
+
+            <div class="stat">
+                <strong id="placements-count">0</strong>
+                <span>Collegamenti alle raccolte</span>
+            </div>
+        </div>
+
+        <p id="details"></p>
+
+        <button type="button" class="migration-button" id="download-button" disabled>
+            Scarica archivio-musicale.json
+        </button>
+
+        <button type="button" class="migration-button secondary" id="recheck-button">
+            Controlla nuovamente
+        </button>
+    </section>
+
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+
+    const CANTEMUS_STORAGE_KEY = "sml_cantemus_domino_v1";
+
+    let migratedArchive = null;
+
+    function showStatus(message, type = "") {
+        const status = $("status");
+        status.textContent = message;
+        status.className = "migration-status";
+
+        if (type) {
+            status.classList.add(type);
+        }
+    }
+
+    function makeUniqueId(base, used) {
+        let id = String(base || "elemento");
+
+        if (!used.has(id)) {
+            used.add(id);
+            return id;
+        }
+
+        let counter = 2;
+
+        while (used.has(id + "-" + counter)) {
+            counter++;
+        }
+
+        id = id + "-" + counter;
+        used.add(id);
+
+        return id;
+    }
+
+    function makeSlug(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "raccolta";
+    }
+
+    function isLibretto(collection) {
+        return String(collection?.title || "")
+            .trim()
+            .toLocaleLowerCase("it") === "libretto";
+    }
+
+    function isCantemus(collection) {
+        return String(collection?.title || "")
+            .trim()
+            .toLocaleLowerCase("it") === "cantemus domino";
+    }
+
+    async function readJSON(path) {
+        const response = await fetch(path + "?t=" + Date.now(), {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Impossibile leggere " + path + ".");
+        }
+
+        return await response.json();
+    }
+
+    function getCantemusData() {
+        const raw = localStorage.getItem(CANTEMUS_STORAGE_KEY);
+
+        if (!raw) {
+            throw new Error(
+                "Non sono stati trovati i dati Cantemus nel browser. " +
+                "Non procedere con una migrazione incompleta."
+            );
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (!parsed || !Array.isArray(parsed.sections)) {
+            throw new Error(
+                "Il formato dei dati Cantemus presenti nel browser non è valido."
+            );
+        }
+
+        return parsed;
+    }
+
+    function buildArchive(songsData, informationData, cantemusData) {
+
+        if (!Array.isArray(songsData)) {
+            throw new Error("songs.json non contiene un array valido.");
+        }
+
+        if (!informationData || !Array.isArray(informationData.collections)) {
+            throw new Error("informazioni.json non contiene raccolte valide.");
+        }
+
+        const archive = {
+            format: "sml-archive",
+            version: 1,
+            migratedAt: new Date().toISOString(),
+            collections: [],
+            sections: [],
+            songs: [],
+            placements: []
+        };
+
+        const usedCollectionIds = new Set();
+        const usedSectionIds = new Set();
+        const usedSongIds = new Set();
+        const usedPlacementIds = new Set();
+
+        const collectionIdByIndex = [];
+
+        const originalCollections = informationData.collections;
+
+        originalCollections.forEach((collection, index) => {
+            const libretto = isLibretto(collection);
+            const cantemus = isCantemus(collection);
+
+            const base = libretto
+                ? "libretto"
+                : cantemus
+                    ? "cantemus-domino"
+                    : makeSlug(collection.title) + "-" + index;
+
+            const id = makeUniqueId(base, usedCollectionIds);
+
+            collectionIdByIndex[index] = id;
+
+            archive.collections.push({
+                id,
+                title: collection.title || "Raccolta senza titolo",
+                description: collection.description || "",
+                hasSections: cantemus,
+                position: index
+            });
+        });
+
+        let librettoIndex = originalCollections.findIndex(isLibretto);
+        let cantemusIndex = originalCollections.findIndex(isCantemus);
+
+        if (librettoIndex === -1) {
+            librettoIndex = archive.collections.length;
+
+            const id = makeUniqueId("libretto", usedCollectionIds);
+
+            collectionIdByIndex[librettoIndex] = id;
+
+            archive.collections.push({
+                id,
+                title: "Libretto",
+                description: "Tutti i canti presenti nell'Archivio canti.",
+                hasSections: false,
+                position: librettoIndex
+            });
+        }
+
+        if (cantemusIndex === -1) {
+            cantemusIndex = archive.collections.length;
+
+            const id = makeUniqueId("cantemus-domino", usedCollectionIds);
+
+            collectionIdByIndex[cantemusIndex] = id;
+
+            archive.collections.push({
+                id,
+                title: "Cantemus Domino",
+                description: "",
+                hasSections: true,
+                position: cantemusIndex
+            });
+        }
+
+        const librettoCollectionId = collectionIdByIndex[librettoIndex];
+        const cantemusCollectionId = collectionIdByIndex[cantemusIndex];
+
+        /*
+         * MIGRAZIONE LIBRETTO
+         */
+
+        const librettoSongIdMap = new Map();
+
+        songsData.forEach((song, index) => {
+            const originalId = String(song.id ?? index + 1);
+            const newId = makeUniqueId(
+                "libretto-" + originalId,
+                usedSongIds
+            );
+
+            librettoSongIdMap.set(originalId, newId);
+
+            archive.songs.push({
+                ...song,
+                id: newId,
+                source: "libretto",
+                materials: Array.isArray(song.materials)
+                    ? song.materials
+                    : [],
+                parts: Array.isArray(song.parts)
+                    ? song.parts
+                    : []
+            });
+
+            const placementCollections = [];
+
+            placementCollections.push(librettoCollectionId);
+
+            originalCollections.forEach((collection, collectionIndex) => {
+                if (isLibretto(collection)) return;
+
+                const ids = Array.isArray(collection.songIds)
+                    ? collection.songIds
+                    : [];
+
+                if (ids.some(id => String(id) === originalId)) {
+                    placementCollections.push(
+                        collectionIdByIndex[collectionIndex]
+                    );
+                }
+            });
+
+            [...new Set(placementCollections)].forEach(
+                (collectionId, position) => {
+                    archive.placements.push({
+                        id: makeUniqueId(
+                            "placement-libretto-" + originalId + "-" + position,
+                            usedPlacementIds
+                        ),
+                        collectionId,
+                        sectionId: null,
+                        songId: newId,
+                        position
+                    });
+                }
+            );
+        });
+
+        /*
+         * MIGRAZIONE CANTEMUS
+         */
+
+        const cantemusSongMap = new Map();
+
+        cantemusData.sections.forEach((section, sectionIndex) => {
+            const originalSectionId = String(
+                section.id ?? sectionIndex + 1
+            );
+
+            const sectionId = makeUniqueId(
+                "cantemus-section-" + originalSectionId,
+                usedSectionIds
+            );
+
+            archive.sections.push({
+                id: sectionId,
+                collectionId: cantemusCollectionId,
+                title: section.title || "Sezione senza titolo",
+                description: section.description || "",
+                position: Number.isFinite(Number(section.position))
+                    ? Number(section.position)
+                    : sectionIndex
+            });
+
+            const sectionSongs = Array.isArray(section.songs)
+                ? section.songs
+                : [];
+
+            sectionSongs.forEach((song, songIndex) => {
+                const originalSongId = String(
+                    song.id ?? sectionIndex + "-" + songIndex
+                );
+
+                let newSongId = cantemusSongMap.get(originalSongId);
+
+                if (!newSongId) {
+                    newSongId = makeUniqueId(
+                        "cantemus-" + originalSongId,
+                        usedSongIds
+                    );
+
+                    cantemusSongMap.set(originalSongId, newSongId);
+
+                    archive.songs.push({
+                        ...song,
+                        id: newSongId,
+                        source: "cantemus",
+                        parts: Array.isArray(song.parts)
+                            ? song.parts
+                            : [],
+                        images: Array.isArray(song.images)
+                            ? song.images
+                            : []
+                    });
+                }
+
+                archive.placements.push({
+                    id: makeUniqueId(
+                        "placement-cantemus-" +
+                        originalSectionId + "-" +
+                        originalSongId + "-" + songIndex,
+                        usedPlacementIds
+                    ),
+                    collectionId: cantemusCollectionId,
+                    sectionId,
+                    songId: newSongId,
+                    position: songIndex
+                });
+            });
+        });
+
+        return archive;
+    }
+
+    async function checkData() {
+        $("check-button").disabled = true;
+        $("download-button").disabled = true;
+        $("preview-panel").classList.add("hidden");
+
+        migratedArchive = null;
+
+        showStatus("Lettura dei file e dei dati salvati nel browser...");
+
+        try {
+            const [songsData, informationData] = await Promise.all([
+                readJSON("./data/songs.json"),
+                readJSON("./data/informazioni.json")
+            ]);
+
+            const cantemusData = getCantemusData();
+
+            const archive = buildArchive(
+                songsData,
+                informationData,
+                cantemusData
+            );
+
+            migratedArchive = archive;
+
+            const librettoCount = archive.songs.filter(
+                song => song.source === "libretto"
+            ).length;
+
+            const cantemusCount = archive.songs.filter(
+                song => song.source === "cantemus"
+            ).length;
+
+            const imageCount = archive.songs
+                .filter(song => song.source === "cantemus")
+                .reduce((total, song) => {
+                    return total + (
+                        Array.isArray(song.images)
+                            ? song.images.length
+                            : 0
+                    );
+                }, 0);
+
+            $("songs-count").textContent = archive.songs.length;
+            $("collections-count").textContent = archive.collections.length;
+            $("sections-count").textContent = archive.sections.length;
+            $("placements-count").textContent = archive.placements.length;
+
+            $("details").textContent =
+                "Libretto: " + librettoCount + " canti. " +
+                "Cantemus Domino: " + cantemusCount + " canti e " +
+                archive.sections.length + " sezioni. " +
+                "Immagini Cantemus recuperate: " + imageCount + ". " +
+                "I dati sono stati preparati in memoria e non sono ancora stati pubblicati.";
+
+            $("preview-panel").classList.remove("hidden");
+            $("download-button").disabled = false;
+
+            showStatus(
+                "Controllo completato. Verifica il riepilogo prima di scaricare il nuovo archivio.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error(error);
+
+            showStatus(
+                error.message || "Errore durante la migrazione.",
+                "error"
+            );
+        } finally {
+            $("check-button").disabled = false;
+        }
+    }
+
+    function downloadArchive() {
+        if (!migratedArchive) {
+            showStatus(
+                "Prima devi controllare e preparare i dati.",
+                "error"
+            );
+            return;
+        }
+
+        const blob = new Blob(
+            [JSON.stringify(migratedArchive, null, 2)],
+            { type: "application/json;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "archivio-musicale.json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+        showStatus(
+            "File archivio-musicale.json scaricato. I vecchi dati sono rimasti intatti.",
+            "success"
+        );
+    }
+
+    $("check-button").addEventListener("click", checkData);
+    $("recheck-button").addEventListener("click", checkData);
+    $("download-button").addEventListener("click", downloadArchive);
+
+})();
+</script>
+
+</body>
+</html>

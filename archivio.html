@@ -11,11 +11,139 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        .global-search {
+            max-width: 850px;
+            margin: 30px auto 40px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            border-bottom: 3px solid #c6a36a;
+            border-radius: 4px;
+            padding: 0 20px;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--bordeaux, #511629);
+            box-shadow: 0 5px 20px rgba(53, 16, 29, .08);
+        }
+
+        .search-icon {
+            color: var(--bordeaux, #511629);
+            font-size: 23px;
+            margin-right: 14px;
+        }
+
+        #global-search-input {
+            width: 100%;
+            min-width: 0;
+            height: 65px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text, #333);
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        #clear-search {
+            display: none;
+            flex-shrink: 0;
+            border: 0;
+            background: transparent;
+            color: #777;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .search-hint {
+            margin: 12px 4px 0;
+            color: var(--muted, #777);
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        #search-results {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .search-results-heading {
+            margin: 0 0 15px;
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 23px;
+            font-weight: 600;
+        }
+
+        .search-result {
+            display: block;
+            margin-bottom: 10px;
+            padding: 17px 20px;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            border-left: 3px solid #c6a36a;
+            border-radius: 3px;
+            color: inherit;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .search-result:hover {
+            border-left-color: var(--bordeaux, #511629);
+            transform: translateX(3px);
+            box-shadow: 0 5px 16px rgba(53, 16, 29, .06);
+        }
+
+        .result-title {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 21px;
+            font-weight: 600;
+        }
+
+        .result-category {
+            display: block;
+            color: #9b7846;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .result-open {
+            display: block;
+            margin-top: 9px;
+            color: var(--bordeaux, #511629);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .search-message,
+        .archive-message {
+            padding: 22px;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            color: var(--muted, #777);
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
         .archive-navigation {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
-            margin: 35px 0 35px;
+            margin: 35px 0;
         }
 
         .archive-card {
@@ -32,22 +160,17 @@
             border-radius: 4px;
             text-align: center;
             text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease,
-                        border-color 0.2s ease;
+            color: inherit;
+            transition: .2s ease;
         }
 
         .archive-card:hover {
             border-color: var(--bordeaux, #511629);
             transform: translateY(-4px);
-            box-shadow: 0 10px 28px rgba(53, 16, 29, 0.09);
+            box-shadow: 0 10px 28px rgba(53, 16, 29, .09);
         }
 
-        .archive-card:focus-visible {
-            outline: 3px solid #c6a36a;
-            outline-offset: 3px;
-        }
-
-        .archive-card .card-symbol {
+        .card-symbol {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -66,7 +189,6 @@
             font-family: "Cormorant Garamond", Georgia, serif;
             font-size: 29px;
             font-weight: 600;
-            overflow-wrap: anywhere;
         }
 
         .archive-card p {
@@ -75,7 +197,6 @@
             color: var(--muted, #777);
             font-size: 12px;
             line-height: 1.8;
-            overflow-wrap: anywhere;
         }
 
         .card-action {
@@ -84,12 +205,180 @@
             color: var(--bordeaux, #511629);
             font-size: 10px;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: .1em;
             text-transform: uppercase;
         }
 
-        #dynamic-collections {
-            display: contents;
+        /* Pulsante per tornare all'archivio */
+
+        .back-to-archive {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 20px 0 25px;
+            padding: 11px 17px;
+            background: transparent;
+            border: 1px solid #d8cbbd;
+            border-radius: 3px;
+            color: var(--bordeaux, #511629);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .back-to-archive:hover {
+            background: var(--bordeaux, #511629);
+            border-color: var(--bordeaux, #511629);
+            color: #fff;
+            transform: translateX(-2px);
+        }
+
+        .archive-heading {
+            margin: 15px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border, #ddd);
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        .archive-description {
+            margin: -8px 0 25px;
+            color: var(--muted, #777);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Navigazione alfabetica */
+
+        .alphabet-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 20px 0 35px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border, #ddd);
+            border-bottom: 1px solid var(--border, #ddd);
+        }
+
+        .alphabet-navigation a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #e8ded3;
+            border-radius: 3px;
+            color: var(--bordeaux, #511629);
+            font-family: Georgia, serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .alphabet-navigation a:hover {
+            background: var(--bordeaux, #511629);
+            border-color: var(--bordeaux, #511629);
+            color: white;
+        }
+
+        .alphabet-navigation a.disabled {
+            opacity: .25;
+            pointer-events: none;
+        }
+
+        .letter-section {
+            margin: 35px 0;
+            scroll-margin-top: 25px;
+        }
+
+        /* Titoli delle lettere senza riquadro */
+
+        .letter-heading {
+            margin: 0 0 17px;
+            padding: 0 0 10px;
+            border-bottom: 1px solid #d9cbbb;
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Griglia dei canti */
+
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .song-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+            min-height: 75px;
+            padding: 15px 17px;
+            background: #fffdf9;
+            border: 1px solid var(--border, #ddd);
+            border-left: 3px solid #c6a36a;
+            border-radius: 3px;
+            color: inherit;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .song-card:hover {
+            border-left-color: var(--bordeaux, #511629);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 16px rgba(53, 16, 29, .07);
+        }
+
+        .song-card-title {
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .song-card-arrow {
+            flex-shrink: 0;
+            color: #9b7846;
+            font-size: 17px;
+        }
+
+        /* Titoli delle sezioni Cantemus senza blocchi */
+
+        .cantemus-section {
+            margin: 38px 0 45px;
+            scroll-margin-top: 25px;
+        }
+
+        .cantemus-section-heading {
+            margin: 0 0 18px;
+            padding: 0 0 11px;
+            border-bottom: 1px solid #d9cbbb;
+            color: var(--bordeaux, #511629);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 27px;
+            font-weight: 600;
+        }
+
+        .cantemus-section-description {
+            margin: -7px 0 18px;
+            color: var(--muted, #777);
+            font-size: 12px;
+            line-height: 1.8;
         }
 
         #collections-status {
@@ -100,22 +389,39 @@
             text-align: center;
         }
 
+        @media (max-width: 700px) {
+            .songs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .song-card {
+                min-height: 68px;
+                padding: 12px;
+            }
+
+            .song-card-title {
+                font-size: 17px;
+            }
+
+            .alphabet-navigation {
+                gap: 5px;
+            }
+
+            .alphabet-navigation a {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
         @media (max-width: 600px) {
             .archive-navigation {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
             }
 
             .archive-card {
                 min-height: 175px;
                 padding: 19px 10px;
-            }
-
-            .archive-card .card-symbol {
-                width: 40px;
-                height: 40px;
-                font-size: 23px;
-                margin-bottom: 11px;
             }
 
             .archive-card h2 {
@@ -126,12 +432,25 @@
                 font-size: 11px;
             }
 
-            .card-action {
-                font-size: 9px;
+            #global-search-input {
+                height: 58px;
+                font-size: 14px;
+            }
+
+            .search-box {
+                padding: 0 13px;
+            }
+
+            .back-to-archive {
+                margin-top: 15px;
             }
         }
 
-        @media (max-width: 360px) {
+        @media (max-width: 380px) {
+            .songs-grid {
+                grid-template-columns: 1fr;
+            }
+
             .archive-navigation {
                 grid-template-columns: 1fr;
             }
@@ -143,7 +462,6 @@
 
 <header class="site-header">
     <div class="header-inner">
-
         <a href="index.html" class="brand">
             <span class="brand-symbol">♫</span>
             <span class="brand-text">
@@ -157,7 +475,6 @@
             <a href="scalette.html">Scalette della Messa</a>
             <a href="turni.html">Turni animazione</a>
         </nav>
-
     </div>
 </header>
 
@@ -165,45 +482,43 @@
 
     <section class="page-heading">
         <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-
         <h1>Archivio canti</h1>
-
         <p>
             Esplora le raccolte musicali e consulta
             i canti disponibili per la liturgia.
         </p>
     </section>
 
-    <section class="archive-navigation">
+    <section class="global-search">
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
 
-        <!-- TUTTI I CANTI -->
+            <input
+                type="search"
+                id="global-search-input"
+                placeholder="Cerca un canto per titolo..."
+                autocomplete="off"
+                aria-label="Cerca un canto per titolo"
+            >
 
-        <a href="tutti-canti.html" class="archive-card">
+            <button
+                type="button"
+                id="clear-search"
+                aria-label="Cancella ricerca"
+                title="Cancella ricerca"
+            >×</button>
+        </div>
 
-            <span class="card-symbol">♫</span>
+        <p class="search-hint">
+            La ricerca consulta i titoli di tutti i canti dell'archivio.
+        </p>
 
-            <h2>Tutti i canti</h2>
-
-            <p>
-                Consulta tutti i canti liturgici
-                presenti nell'archivio.
-            </p>
-
-            <span class="card-action">Apri archivio →</span>
-
-        </a>
-
-        <!-- RACCOLTE DINAMICHE -->
-
-        <div id="dynamic-collections"></div>
-
+        <div id="search-results" aria-live="polite"></div>
     </section>
 
-    <p
-        id="collections-status"
-        role="status"
-        aria-live="polite"
-    ></p>
+    <section id="archive-content" class="archive-navigation"></section>
+
+    <p id="collections-status" role="status" aria-live="polite"></p>
 
 </main>
 
@@ -215,109 +530,576 @@
 (function () {
     "use strict";
 
-    const container = document.getElementById("dynamic-collections");
+    const DATA_URL = "./data/archivio-musicale.json";
+
+    const content = document.getElementById("archive-content");
     const status = document.getElementById("collections-status");
 
-    async function loadCollections() {
+    const searchInput = document.getElementById("global-search-input");
+    const clearButton = document.getElementById("clear-search");
+    const resultsContainer = document.getElementById("search-results");
 
-        container.replaceChildren();
-        status.textContent = "";
+    const params = new URLSearchParams(window.location.search);
+    const collectionId = params.get("collection");
 
-        try {
+    let archive = null;
+    let allSongs = [];
 
-            const response = await fetch(
-                "./data/informazioni.json?t=" + Date.now(),
-                {
-                    cache: "no-store"
-                }
-            );
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-            if (!response.ok) {
-                throw new Error("Impossibile leggere informazioni.json");
-            }
+    function normalizeText(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("it-IT")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
 
-            const data = await response.json();
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
 
-            const collections = Array.isArray(data.collections)
-                ? data.collections
-                : [];
+        if (className) {
+            element.className = className;
+        }
 
-            if (collections.length === 0) {
-                status.textContent = "Non sono ancora presenti raccolte aggiuntive.";
-                return;
-            }
+        if (text !== undefined && text !== null) {
+            element.textContent = text;
+        }
 
-            collections.forEach((collection, index) => {
+        return element;
+    }
 
-                if (!collection || typeof collection !== "object") {
-                    return;
-                }
+    function getCollectionSongs(collection) {
+        return archive.placements
+            .filter(function (placement) {
+                return String(placement.collectionId) === String(collection.id);
+            })
+            .map(function (placement) {
+                const song = archive.songs.find(function (item) {
+                    return String(item.id) === String(placement.songId);
+                });
 
-                const title = String(collection.title || "").trim();
-                const description = String(collection.description || "").trim();
+                if (!song) return null;
 
-                if (!title) {
-                    return;
-                }
-
-                const card = document.createElement("a");
-
-                card.className = "archive-card";
-
-                /*
-                 * COLLEGAMENTO CANTEMUS DOMINO
-                 *
-                 * La raccolta Cantemus Domino apre direttamente
-                 * il file cantemus.html.
-                 */
-
-                if (
-                    title.toLocaleLowerCase("it-IT") ===
-                    "cantemus domino"
-                ) {
-                    card.href = "cantemus.html";
-                } else {
-                    card.href = "raccolta.html?id=" + index;
-                }
-
-                const symbol = document.createElement("span");
-                symbol.className = "card-symbol";
-                symbol.textContent = "♫";
-
-                const heading = document.createElement("h2");
-                heading.textContent = title;
-
-                const paragraph = document.createElement("p");
-                paragraph.textContent =
-                    description || "Consulta questa raccolta musicale.";
-
-                const action = document.createElement("span");
-                action.className = "card-action";
-                action.textContent = "Apri raccolta →";
-
-                card.appendChild(symbol);
-                card.appendChild(heading);
-                card.appendChild(paragraph);
-                card.appendChild(action);
-
-                container.appendChild(card);
-
+                return {
+                    song: song,
+                    placement: placement
+                };
+            })
+            .filter(Boolean)
+            .sort(function (a, b) {
+                return Number(a.placement.position || 0) -
+                    Number(b.placement.position || 0);
             });
+    }
 
-        } catch (error) {
+    function getCollectionSections(collection) {
+        return archive.sections
+            .filter(function (section) {
+                return String(section.collectionId) === String(collection.id);
+            })
+            .sort(function (a, b) {
+                return Number(a.position || 0) - Number(b.position || 0);
+            });
+    }
 
-            console.error(
-                "Errore durante il caricamento delle raccolte:",
-                error
+    function getSectionSongs(collection, section) {
+        return getCollectionSongs(collection).filter(function (item) {
+            return String(item.placement.sectionId || "") === String(section.id);
+        });
+    }
+
+    function getSongDetailUrl(song) {
+        const source = String(song.source || "").toLowerCase();
+        const id = String(song.id);
+
+        if (source === "cantemus" || id.startsWith("cantemus-")) {
+            const originalId = id.startsWith("cantemus-")
+                ? id.substring("cantemus-".length)
+                : id;
+
+            return "cantemus-dettaglio.html?id=" +
+                encodeURIComponent(originalId);
+        }
+
+        if (source === "libretto" || id.startsWith("libretto-")) {
+            const originalId = id.startsWith("libretto-")
+                ? id.substring("libretto-".length)
+                : id;
+
+            return "canto.html?id=" + encodeURIComponent(originalId);
+        }
+
+        return "canto.html?id=" + encodeURIComponent(id);
+    }
+
+    function renderBackButton() {
+        const button = createElement(
+            "a",
+            "back-to-archive",
+            "← Torna all'archivio"
+        );
+
+        button.href = "archivio.html";
+
+        return button;
+    }
+
+    function renderCollectionCard(collection) {
+        const card = createElement("a", "archive-card");
+
+        card.href = "archivio.html?collection=" +
+            encodeURIComponent(collection.id);
+
+        const symbol = createElement("span", "card-symbol", "♫");
+        const heading = createElement("h2", "", collection.title);
+
+        const paragraph = createElement(
+            "p",
+            "",
+            collection.description || "Consulta questa raccolta musicale."
+        );
+
+        const count = getCollectionSongs(collection).length;
+
+        const action = createElement(
+            "span",
+            "card-action",
+            count + (count === 1 ? " canto · Apri raccolta →" : " canti · Apri raccolta →")
+        );
+
+        card.append(symbol, heading, paragraph, action);
+
+        return card;
+    }
+
+    function renderSongCard(song) {
+        const link = createElement("a", "song-card");
+        link.href = getSongDetailUrl(song);
+
+        const title = createElement(
+            "span",
+            "song-card-title",
+            song.title || "Canto senza titolo"
+        );
+
+        const arrow = createElement("span", "song-card-arrow", "→");
+
+        link.append(title, arrow);
+
+        return link;
+    }
+
+    function renderSongGrid(items) {
+        const grid = createElement("div", "songs-grid");
+
+        items.forEach(function (item) {
+            grid.appendChild(renderSongCard(item.song));
+        });
+
+        if (items.length === 0) {
+            grid.appendChild(createElement(
+                "p",
+                "archive-message",
+                "Non sono ancora presenti canti."
+            ));
+        }
+
+        return grid;
+    }
+
+    function getAlphabetLetter(title) {
+        const first = normalizeText(title).charAt(0).toUpperCase();
+
+        return /^[A-Z]$/.test(first) ? first : "#";
+    }
+
+    function renderLibretto(collection) {
+        content.className = "";
+        content.replaceChildren();
+
+        content.appendChild(renderBackButton());
+
+        content.appendChild(createElement(
+            "h2",
+            "archive-heading",
+            collection.title
+        ));
+
+        if (collection.description) {
+            content.appendChild(createElement(
+                "p",
+                "archive-description",
+                collection.description
+            ));
+        }
+
+        const songs = getCollectionSongs(collection).slice();
+
+        songs.sort(function (a, b) {
+            return String(a.song.title || "").localeCompare(
+                String(b.song.title || ""),
+                "it",
+                { sensitivity: "base" }
             );
+        });
 
-            status.textContent =
-                "Le raccolte aggiuntive non sono al momento disponibili.";
+        const grouped = {};
 
+        alphabet.forEach(function (letter) {
+            grouped[letter] = [];
+        });
+
+        grouped["#"] = [];
+
+        songs.forEach(function (item) {
+            const letter = getAlphabetLetter(item.song.title);
+            grouped[letter].push(item);
+        });
+
+        const navigation = createElement("div", "alphabet-navigation");
+
+        alphabet.forEach(function (letter) {
+            const link = createElement("a", "", letter);
+
+            if (grouped[letter].length > 0) {
+                link.href = "#letter-" + letter;
+            } else {
+                link.classList.add("disabled");
+                link.setAttribute("aria-disabled", "true");
+            }
+
+            navigation.appendChild(link);
+        });
+
+        if (grouped["#"].length > 0) {
+            const link = createElement("a", "", "#");
+            link.href = "#letter-other";
+            navigation.appendChild(link);
+        }
+
+        content.appendChild(navigation);
+
+        alphabet.forEach(function (letter) {
+            if (grouped[letter].length === 0) return;
+
+            const section = createElement("section", "letter-section");
+            section.id = "letter-" + letter;
+
+            section.appendChild(createElement(
+                "h3",
+                "letter-heading",
+                letter
+            ));
+
+            section.appendChild(renderSongGrid(grouped[letter]));
+
+            content.appendChild(section);
+        });
+
+        if (grouped["#"].length > 0) {
+            const section = createElement("section", "letter-section");
+            section.id = "letter-other";
+
+            section.appendChild(createElement(
+                "h3",
+                "letter-heading",
+                "#"
+            ));
+
+            section.appendChild(renderSongGrid(grouped["#"]));
+
+            content.appendChild(section);
+        }
+
+        if (songs.length === 0) {
+            content.appendChild(createElement(
+                "p",
+                "archive-message",
+                "Non sono ancora presenti canti nel Libretto."
+            ));
         }
     }
 
-    loadCollections();
+    function renderCantemus(collection) {
+        content.className = "";
+        content.replaceChildren();
+
+        content.appendChild(renderBackButton());
+
+        content.appendChild(createElement(
+            "h2",
+            "archive-heading",
+            collection.title
+        ));
+
+        if (collection.description) {
+            content.appendChild(createElement(
+                "p",
+                "archive-description",
+                collection.description
+            ));
+        }
+
+        const sections = getCollectionSections(collection);
+        const collectionSongs = getCollectionSongs(collection);
+
+        if (sections.length === 0 && collectionSongs.length === 0) {
+            content.appendChild(createElement(
+                "p",
+                "archive-message",
+                "Non sono ancora presenti sezioni o canti in questa raccolta."
+            ));
+
+            return;
+        }
+
+        sections.forEach(function (section) {
+            const sectionContainer = createElement("section", "cantemus-section");
+
+            sectionContainer.appendChild(createElement(
+                "h3",
+                "cantemus-section-heading",
+                section.title
+            ));
+
+            if (section.description) {
+                sectionContainer.appendChild(createElement(
+                    "p",
+                    "cantemus-section-description",
+                    section.description
+                ));
+            }
+
+            sectionContainer.appendChild(
+                renderSongGrid(getSectionSongs(collection, section))
+            );
+
+            content.appendChild(sectionContainer);
+        });
+
+        const unsectioned = collectionSongs.filter(function (item) {
+            return !item.placement.sectionId;
+        });
+
+        if (unsectioned.length > 0) {
+            const sectionContainer = createElement("section", "cantemus-section");
+
+            sectionContainer.appendChild(createElement(
+                "h3",
+                "cantemus-section-heading",
+                "Altri canti"
+            ));
+
+            sectionContainer.appendChild(renderSongGrid(unsectioned));
+            content.appendChild(sectionContainer);
+        }
+    }
+
+    function renderHome() {
+        content.className = "archive-navigation";
+        content.replaceChildren();
+
+        archive.collections
+            .slice()
+            .sort(function (a, b) {
+                return Number(a.position || 0) - Number(b.position || 0);
+            })
+            .forEach(function (collection) {
+                content.appendChild(renderCollectionCard(collection));
+            });
+
+        if (content.children.length === 0) {
+            status.textContent = "Non sono ancora presenti raccolte.";
+        }
+    }
+
+    function prepareSearch() {
+        allSongs = [];
+
+        archive.songs.forEach(function (song) {
+            const placements = archive.placements.filter(function (placement) {
+                return String(placement.songId) === String(song.id);
+            });
+
+            if (placements.length === 0) {
+                allSongs.push({
+                    song: song,
+                    searchableTitle: normalizeText(song.title || ""),
+                    collectionTitle: "Archivio musicale"
+                });
+
+                return;
+            }
+
+            placements.forEach(function (placement) {
+                const collection = archive.collections.find(function (item) {
+                    return String(item.id) === String(placement.collectionId);
+                });
+
+                allSongs.push({
+                    song: song,
+                    searchableTitle: normalizeText(song.title || ""),
+                    collectionTitle: collection
+                        ? collection.title
+                        : "Archivio musicale"
+                });
+            });
+        });
+    }
+
+    function renderSearchResults(query) {
+        resultsContainer.replaceChildren();
+
+        const normalizedQuery = normalizeText(query);
+
+        if (!normalizedQuery) {
+            resultsContainer.style.display = "none";
+            return;
+        }
+
+        resultsContainer.style.display = "block";
+
+        if (normalizedQuery.length < 2) {
+            resultsContainer.appendChild(createElement(
+                "p",
+                "search-message",
+                "Digita almeno due caratteri per avviare la ricerca."
+            ));
+            return;
+        }
+
+        const words = normalizedQuery.split(" ").filter(Boolean);
+
+        const matches = allSongs.filter(function (item) {
+            return words.every(function (word) {
+                return item.searchableTitle.includes(word);
+            });
+        });
+
+        resultsContainer.appendChild(createElement(
+            "h2",
+            "search-results-heading",
+            matches.length === 1
+                ? "Un canto trovato"
+                : matches.length + " canti trovati"
+        ));
+
+        if (matches.length === 0) {
+            resultsContainer.appendChild(createElement(
+                "p",
+                "search-message",
+                "Nessun canto trovato. Prova con un altro titolo."
+            ));
+            return;
+        }
+
+        matches.forEach(function (item) {
+            const link = createElement("a", "search-result");
+            link.href = getSongDetailUrl(item.song);
+
+            link.append(
+                createElement(
+                    "span",
+                    "result-title",
+                    item.song.title || "Canto senza titolo"
+                ),
+                createElement(
+                    "span",
+                    "result-category",
+                    item.collectionTitle
+                ),
+                createElement(
+                    "span",
+                    "result-open",
+                    "Apri canto →"
+                )
+            );
+
+            resultsContainer.appendChild(link);
+        });
+    }
+
+    async function loadArchive() {
+        try {
+            const response = await fetch(
+                DATA_URL + "?t=" + Date.now(),
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Impossibile leggere archivio-musicale.json");
+            }
+
+            archive = await response.json();
+
+            if (
+                !archive ||
+                !Array.isArray(archive.collections) ||
+                !Array.isArray(archive.sections) ||
+                !Array.isArray(archive.songs) ||
+                !Array.isArray(archive.placements)
+            ) {
+                throw new Error("La struttura del nuovo archivio non è valida.");
+            }
+
+            prepareSearch();
+
+            const collection = collectionId
+                ? archive.collections.find(function (item) {
+                    return String(item.id) === String(collectionId);
+                })
+                : null;
+
+            if (!collectionId) {
+                renderHome();
+            } else if (!collection) {
+                status.textContent = "La raccolta richiesta non è stata trovata.";
+                renderHome();
+            } else {
+                const normalizedTitle = normalizeText(collection.title);
+
+                if (normalizedTitle === "libretto") {
+                    renderLibretto(collection);
+                } else {
+                    renderCantemus(collection);
+                }
+            }
+
+            if (searchInput.value.trim()) {
+                renderSearchResults(searchInput.value);
+            }
+
+        } catch (error) {
+            console.error("Errore durante il caricamento dell'archivio:", error);
+
+            content.replaceChildren();
+
+            status.textContent =
+                "Non è stato possibile caricare l'archivio musicale. Controlla che data/archivio-musicale.json sia presente e contenga dati validi.";
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value;
+
+        clearButton.style.display = query ? "block" : "none";
+
+        if (archive) {
+            renderSearchResults(query);
+        }
+    });
+
+    clearButton.addEventListener("click", function () {
+        searchInput.value = "";
+        clearButton.style.display = "none";
+        resultsContainer.style.display = "none";
+        resultsContainer.replaceChildren();
+        searchInput.focus();
+    });
+
+    loadArchive();
 
 })();
 </script>

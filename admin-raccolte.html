@@ -1,0 +1,2646 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestione raccolte · Sacred Music Library</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+:root {
+    --wine:#722f37;
+    --wine-dark:#57232b;
+    --gold:#ad9362;
+    --cream:#faf8f3;
+    --border:#e8e1d6;
+    --muted:#77736c;
+    --green:#38664b;
+}
+* { box-sizing:border-box; }
+body {
+    background:var(--cream);
+    font-family:'Montserrat',sans-serif;
+}
+.admin-container {
+    width:min(1200px,calc(100% - 36px));
+    margin:40px auto 75px;
+}
+.page-heading { margin-bottom:28px; }
+.eyebrow {
+    color:var(--gold);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+.page-heading h1 {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(38px,5vw,52px);
+    margin:5px 0;
+}
+.page-heading p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:25px;
+    margin-bottom:22px;
+}
+.panel h2 {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;
+    margin:0 0 18px;
+}
+.panel h3 {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+}
+.hidden { display:none!important; }
+.button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:11px 16px;
+    background:white;
+    color:var(--wine);
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+.button:hover { border-color:var(--gold); }
+.button.primary {
+    color:white;
+    background:var(--wine);
+    border-color:var(--wine);
+}
+.button.primary:hover { background:var(--wine-dark); }
+.button.danger {
+    color:#a52e36;
+    border-color:#e8caca;
+}
+.button.danger:hover { background:#fff1f1; }
+.button:disabled { opacity:.5;cursor:not-allowed; }
+.back-button { margin-bottom:20px; }
+.form-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+}
+.status {
+    padding:13px 15px;
+    margin:15px 0;
+    border-radius:7px;
+    background:#f4f0e9;
+    color:#655746;
+    font-size:12px;
+    line-height:1.7;
+}
+.status.error { background:#fff0ef;color:#a52e36; }
+.status.success { background:#edf5ef;color:var(--green); }
+.empty {
+    padding:22px;
+    border-radius:8px;
+    background:#faf8f4;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin-bottom:17px;
+}
+.field label {
+    color:#554c43;
+    font-size:11px;
+    font-weight:700;
+}
+.field input,
+.field select,
+.field textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:white;
+    color:#37312d;
+    font:inherit;
+    font-size:12px;
+}
+.field textarea {
+    min-height:110px;
+    resize:vertical;
+    line-height:1.7;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline:2px solid rgba(173,147,98,.2);
+    border-color:var(--gold);
+}
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+.full { grid-column:1/-1; }
+.section-subtitle {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    margin:30px 0 14px;
+}
+.help {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin:0 0 13px;
+}
+.divider {
+    height:1px;
+    background:var(--border);
+    margin:25px 0;
+}
+.home-grid,
+.collection-grid,
+.song-grid,
+.section-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+.home-card,
+.collection-card,
+.section-card,
+.song-card {
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#fffdf9;
+    padding:18px;
+    min-width:0;
+}
+.home-card {
+    min-height:190px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:left;
+    cursor:pointer;
+}
+.home-card:hover,
+.collection-card:hover {
+    border-color:var(--gold);
+}
+.home-icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    background:#f3ece3;
+    border-radius:10px;
+    color:var(--wine);
+    font-size:23px;
+    margin-bottom:14px;
+}
+.home-card h3,
+.collection-card h3,
+.section-card h3,
+.song-card h3 {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    margin:0 0 8px;
+    overflow-wrap:anywhere;
+}
+.home-card p,
+.collection-card p,
+.section-card p,
+.song-card p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin:0 0 14px;
+    overflow-wrap:anywhere;
+}
+.home-card .open-label {
+    color:var(--wine);
+    font-size:11px;
+    font-weight:700;
+    margin-top:auto;
+}
+.card-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:auto;
+}
+.card-actions .button {
+    padding:8px 10px;
+    font-size:10px;
+}
+.toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+}
+.search-box { margin:18px 0 22px; }
+.search-box input {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:white;
+    font:inherit;
+    font-size:12px;
+}
+.song-card {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:170px;
+}
+.song-card .card-actions { margin-top:auto; }
+.collection-assignment {
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px;
+    margin-bottom:10px;
+    background:#fffdf9;
+}
+.assignment-top {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+.assignment-top input {
+    width:17px;
+    height:17px;
+    accent-color:var(--wine);
+}
+.assignment-top strong {
+    color:var(--wine);
+    font-size:12px;
+}
+.assignment-section {
+    margin-left:27px;
+}
+.assignment-section select {
+    width:100%;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:white;
+    font:inherit;
+    font-size:11px;
+}
+.part-editor {
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:12px;
+    background:#fffdf9;
+}
+.part-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+.part-header strong {
+    color:var(--wine);
+    font-size:12px;
+}
+.part-controls {
+    display:flex;
+    gap:5px;
+}
+.part-controls .button {
+    padding:7px 9px;
+    font-size:10px;
+}
+.material-block {
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:17px;
+    margin-bottom:15px;
+    background:#fffdf9;
+}
+.material-block h4 {
+    color:var(--wine);
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;
+    margin:0 0 6px;
+}
+.drop-zone {
+    border:1px dashed #c9b99d;
+    border-radius:8px;
+    padding:22px 14px;
+    text-align:center;
+    background:#fff;
+    cursor:pointer;
+    transition:.2s;
+}
+.drop-zone.dragover {
+    background:#f5eee3;
+    border-color:var(--wine);
+}
+.drop-zone strong {
+    display:block;
+    color:var(--wine);
+    font-size:12px;
+    margin-bottom:5px;
+}
+.drop-zone small {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+.asset-list { margin-top:12px; }
+.asset-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    margin-bottom:8px;
+    background:white;
+}
+.asset-info { min-width:0; }
+.asset-info strong {
+    display:block;
+    color:#554c43;
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+.asset-info small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+.asset-row .button {
+    padding:7px 9px;
+    font-size:10px;
+    flex:0 0 auto;
+}
+.image-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin-top:12px;
+}
+.image-item {
+    position:relative;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:7px;
+    background:white;
+    min-width:0;
+}
+.image-item img {
+    display:block;
+    width:100%;
+    height:130px;
+    object-fit:contain;
+    background:#f8f6f1;
+}
+.image-item small {
+    display:block;
+    font-size:9px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+    margin-top:6px;
+}
+.image-item button {
+    width:100%;
+    margin-top:6px;
+}
+.collection-management-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    margin-bottom:9px;
+}
+.collection-management-row strong {
+    color:var(--wine);
+    font-size:12px;
+}
+.collection-management-row small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+.inline-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+.inline-actions .button {
+    padding:7px 9px;
+    font-size:10px;
+}
+@media(max-width:850px) {
+    .home-grid,.collection-grid,.song-grid,.section-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:600px) {
+    .admin-container {
+        width:calc(100% - 22px);
+        margin-top:25px;
+    }
+    .panel { padding:17px; }
+    .home-grid,.collection-grid,.song-grid,.section-grid,.form-grid {
+        grid-template-columns:1fr;
+    }
+    .full { grid-column:auto; }
+    .image-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .collection-management-row {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">♫</span>
+            <span class="brand-text"><strong>SML</strong></span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="archivio.html">Archivio canti</a>
+            <a href="scalette.html">Scalette</a>
+            <a href="admin.html">Pannello</a>
+        </nav>
+    </div>
+</header>
+
+<main class="admin-container">
+
+    <section class="page-heading">
+        <p class="eyebrow">SACRED MUSIC LIBRARY · AMMINISTRAZIONE</p>
+        <h1>Gestione raccolte musicali</h1>
+        <p>Gestisci raccolte, sezioni, canti, testi e materiali da un unico ambiente.</p>
+    </section>
+
+    <div id="global-status" class="status hidden" role="status"></div>
+
+    <!-- HOME -->
+    <section id="home-screen" class="panel">
+        <h2>Archivio musicale</h2>
+        <p class="help">Scegli che cosa vuoi gestire.</p>
+
+        <div class="home-grid">
+            <button type="button" class="home-card" id="open-collections">
+                <span class="home-icon">▤</span>
+                <h3>Raccolte e sezioni</h3>
+                <p>Crea nuove raccolte, modifica quelle esistenti e organizza le sezioni.</p>
+                <span class="open-label">Gestisci raccolte →</span>
+            </button>
+
+            <button type="button" class="home-card" id="open-songs">
+                <span class="home-icon">♫</span>
+                <h3>Gestione canti</h3>
+                <p>Cerca, inserisci e modifica i canti dell'archivio musicale.</p>
+                <span class="open-label">Apri archivio canti →</span>
+            </button>
+
+            <button type="button" class="home-card" id="open-export">
+                <span class="home-icon">⇩</span>
+                <h3>Esportazione</h3>
+                <p>Scarica il nuovo archivio JSON e il pacchetto completo con i materiali.</p>
+                <span class="open-label">Esporta archivio →</span>
+            </button>
+        </div>
+
+        <div id="home-summary" class="status hidden"></div>
+    </section>
+
+    <!-- RACCOLTE -->
+    <section id="collections-screen" class="panel hidden">
+        <button type="button" class="button back-button" data-back="home">← Menu principale</button>
+
+        <div class="toolbar">
+            <h2 style="margin:0;">Raccolte</h2>
+            <button type="button" class="button primary" id="new-collection">＋ Nuova raccolta</button>
+        </div>
+
+        <div id="collections-list"></div>
+
+        <div class="divider"></div>
+        <h3 class="section-subtitle">Sezioni</h3>
+        <p class="help">Seleziona una raccolta per visualizzare e gestire le sue sezioni.</p>
+
+        <div class="field">
+            <label for="section-collection-select">Raccolta</label>
+            <select id="section-collection-select"></select>
+        </div>
+
+        <div class="toolbar">
+            <strong id="section-collection-title" style="color:var(--wine);font-size:12px;"></strong>
+            <button type="button" class="button" id="new-section">＋ Nuova sezione</button>
+        </div>
+        <div id="sections-list"></div>
+    </section>
+
+    <!-- LISTA CANTI -->
+    <section id="songs-screen" class="panel hidden">
+        <button type="button" class="button back-button" data-back="home">← Menu principale</button>
+
+        <div class="toolbar">
+            <h2 style="margin:0;">Archivio canti</h2>
+            <button type="button" class="button primary" id="new-song">＋ Nuovo canto</button>
+        </div>
+
+        <div class="search-box">
+            <input id="song-search" type="search" placeholder="Cerca un canto per titolo...">
+        </div>
+
+        <div class="field">
+            <label for="song-filter-collection">Filtra per raccolta</label>
+            <select id="song-filter-collection"></select>
+        </div>
+
+        <div id="songs-count" class="help"></div>
+        <div id="songs-list" class="song-grid"></div>
+    </section>
+
+    <!-- EDITOR CANTO -->
+    <section id="editor-screen" class="panel hidden">
+        <button type="button" class="button back-button" id="editor-back">← Torna ai canti</button>
+
+        <h2 id="editor-heading">Nuovo canto</h2>
+
+        <form id="song-form">
+            <input type="hidden" id="song-id">
+
+            <h3 class="section-subtitle">1. Dati del canto</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="song-number">Numero (facoltativo)</label>
+                    <input id="song-number" type="text" maxlength="30">
+                </div>
+                <div class="field">
+                    <label for="song-title">Titolo del canto *</label>
+                    <input id="song-title" type="text" required maxlength="250">
+                </div>
+                <div class="field full">
+                    <label for="song-description">Descrizione</label>
+                    <textarea id="song-description" placeholder="Descrizione del canto..."></textarea>
+                </div>
+            </div>
+
+            <h3 class="section-subtitle">2. Raccolte e sezioni</h3>
+            <p class="help">
+                Seleziona tutte le raccolte in cui deve comparire il canto.
+                Per le raccolte con sezioni, puoi scegliere dove collocarlo.
+            </p>
+            <div id="song-assignments"></div>
+
+            <h3 class="section-subtitle">3. Testo del canto</h3>
+            <p class="help">
+                Aggiungi le parti nell'ordine desiderato. Puoi utilizzare strofe,
+                ritornelli, introduzioni, bridge, finali o parti personalizzate.
+            </p>
+            <div id="parts-container"></div>
+            <button type="button" class="button" id="add-part">＋ Aggiungi strofa o ritornello</button>
+
+            <h3 class="section-subtitle">4. Spartiti PDF</h3>
+            <div class="material-block">
+                <h4>PDF e spartiti</h4>
+                <p class="help">Puoi selezionare più PDF oppure trascinarli nell'area.</p>
+                <div class="drop-zone" id="pdf-drop">
+                    <strong>Trascina qui i PDF</strong>
+                    <small>Oppure clicca per selezionare uno o più file PDF.</small>
+                </div>
+                <input id="pdf-input" type="file" accept=".pdf,application/pdf" multiple hidden>
+                <div id="pdf-list" class="asset-list"></div>
+            </div>
+
+            <h3 class="section-subtitle">5. Registrazioni audio</h3>
+            <div class="material-block">
+                <h4>File audio</h4>
+                <p class="help">Formati supportati: MP3, WAV, M4A, OGG, AAC e FLAC.</p>
+                <div class="drop-zone" id="audio-drop">
+                    <strong>Trascina qui i file audio</strong>
+                    <small>Oppure clicca per selezionare uno o più file audio.</small>
+                </div>
+                <input id="audio-input" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*" multiple hidden>
+                <div id="audio-list" class="asset-list"></div>
+            </div>
+
+            <h3 class="section-subtitle">6. Fotografie e immagini</h3>
+            <div class="material-block">
+                <h4>Immagini degli spartiti</h4>
+                <p class="help">
+                    Puoi caricare immagini, trascinarle oppure incollarle con CTRL+V
+                    quando l'editor è aperto.
+                </p>
+                <div class="drop-zone" id="image-drop">
+                    <strong>Trascina qui le immagini</strong>
+                    <small>Oppure clicca per selezionare immagini JPG, PNG, WEBP o GIF.</small>
+                </div>
+                <input id="image-input" type="file" accept="image/*" multiple hidden>
+                <div id="image-list" class="image-grid"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button primary" id="save-song">Salva canto</button>
+                <button type="button" class="button" id="cancel-song">Annulla</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FORM RACCOLTA -->
+    <section id="collection-editor-screen" class="panel hidden">
+        <button type="button" class="button back-button" data-back="collections">← Torna alle raccolte</button>
+        <h2 id="collection-editor-heading">Nuova raccolta</h2>
+
+        <form id="collection-form">
+            <input type="hidden" id="collection-id">
+
+            <div class="field">
+                <label for="collection-title">Nome della raccolta *</label>
+                <input id="collection-title" type="text" required maxlength="150">
+            </div>
+
+            <div class="field">
+                <label for="collection-description">Descrizione</label>
+                <textarea id="collection-description"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="collection-has-sections">Organizzazione</label>
+                <select id="collection-has-sections">
+                    <option value="false">Senza sezioni</option>
+                    <option value="true">Con sezioni</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button primary">Salva raccolta</button>
+                <button type="button" class="button" data-back="collections">Annulla</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FORM SEZIONE -->
+    <section id="section-editor-screen" class="panel hidden">
+        <button type="button" class="button back-button" data-back="collections">← Torna alle raccolte</button>
+        <h2 id="section-editor-heading">Nuova sezione</h2>
+
+        <form id="section-form">
+            <input type="hidden" id="section-id">
+
+            <div class="field">
+                <label for="section-title">Nome della sezione *</label>
+                <input id="section-title" type="text" required maxlength="150">
+            </div>
+
+            <div class="field">
+                <label for="section-description">Descrizione</label>
+                <textarea id="section-description"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button primary">Salva sezione</button>
+                <button type="button" class="button" data-back="collections">Annulla</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ESPORTAZIONE -->
+    <section id="export-screen" class="panel hidden">
+        <button type="button" class="button back-button" data-back="home">← Menu principale</button>
+        <h2>Esportazione archivio</h2>
+
+        <p class="help">
+            Genera il file JSON aggiornato e il pacchetto ZIP completo,
+            contenente archivio e materiali.
+        </p>
+
+        <div class="status">
+            <strong>Importante:</strong> dopo aver esportato il pacchetto ZIP,
+            dovrai sostituire i file corrispondenti nel progetto pubblicato.
+            I dati modificati in questa amministrazione sono conservati nel browser
+            finché non esporti e utilizzi il nuovo pacchetto.
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="button" id="export-json">Scarica archivio-musicale.json</button>
+            <button type="button" class="button primary" id="export-zip">Genera pacchetto-archivio.zip</button>
+        </div>
+
+        <div id="export-status" class="status hidden"></div>
+    </section>
+
+</main>
+
+<script>
+(function () {
+"use strict";
+
+/* =========================================================
+   CONFIGURAZIONE
+========================================================= */
+
+const STORAGE_KEY = "sml_archive_editor_v1";
+const ASSET_DB = "sml_archive_assets_v1";
+const ASSET_STORE = "assets";
+
+const $ = id => document.getElementById(id);
+
+let archive = null;
+let ready = false;
+let editingSongId = null;
+let editingCollectionId = null;
+let editingSectionId = null;
+let currentSectionCollectionId = null;
+let pendingAssets = {
+    pdf:[],
+    audio:[],
+    images:[]
+};
+let removedAssets = new Set();
+let currentScreen = "home";
+
+const AUDIO_EXTENSIONS = ["mp3","wav","ogg","m4a","aac","flac"];
+const IMAGE_EXTENSIONS = ["jpg","jpeg","png","webp","gif","bmp"];
+
+function makeId(prefix) {
+    return prefix + "-" + Date.now().toString(36) + "-" +
+        Math.random().toString(36).slice(2,9);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g,char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function showStatus(message,type="success") {
+    const box = $("global-status");
+    box.textContent = message;
+    box.className = "status " + type;
+    box.classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showExportStatus(message,type="success") {
+    const box = $("export-status");
+    box.textContent = message;
+    box.className = "status " + type;
+    box.classList.remove("hidden");
+}
+
+function showScreen(name) {
+    const screens = [
+        "home",
+        "collections",
+        "songs",
+        "editor",
+        "collection-editor",
+        "section-editor",
+        "export"
+    ];
+
+    screens.forEach(item => {
+        $(item + "-screen").classList.toggle("hidden",item !== name);
+    });
+
+    currentScreen = name;
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================================
+   AUTENTICAZIONE
+========================================================= */
+
+if (localStorage.getItem("sml_admin_authenticated") !== "true") {
+    document.body.innerHTML = `
+        <main style="max-width:600px;margin:80px auto;padding:25px;text-align:center;font-family:Arial,sans-serif;">
+            <h2>Accesso amministratore richiesto</h2>
+            <p>Accedi dal pannello amministrativo.</p>
+            <a href="admin.html">Torna al pannello</a>
+        </main>`;
+    return;
+}
+
+/* =========================================================
+   INDEXEDDB PER I FILE PDF E AUDIO
+========================================================= */
+
+function openAssetDB() {
+    return new Promise((resolve,reject) => {
+        if (!window.indexedDB) {
+            reject(new Error("Il browser non supporta l'archiviazione locale dei file."));
+            return;
+        }
+
+        const request = indexedDB.open(ASSET_DB,1);
+
+        request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(ASSET_STORE)) {
+                db.createObjectStore(ASSET_STORE,{keyPath:"id"});
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function saveAsset(id,file) {
+    const db = await openAssetDB();
+
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(ASSET_STORE,"readwrite");
+        transaction.objectStore(ASSET_STORE).put({
+            id,
+            blob:file,
+            name:file.name,
+            type:file.type || "application/octet-stream",
+            size:file.size
+        });
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+async function getAsset(id) {
+    const db = await openAssetDB();
+
+    return new Promise((resolve,reject) => {
+        const request = db.transaction(ASSET_STORE,"readonly")
+            .objectStore(ASSET_STORE).get(id);
+
+        request.onsuccess = () => {
+            db.close();
+            resolve(request.result || null);
+        };
+
+        request.onerror = () => {
+            db.close();
+            reject(request.error);
+        };
+    });
+}
+
+async function deleteAsset(id) {
+    if (!id) return;
+
+    const db = await openAssetDB();
+
+    return new Promise((resolve,reject) => {
+        const transaction = db.transaction(ASSET_STORE,"readwrite");
+        transaction.objectStore(ASSET_STORE).delete(id);
+
+        transaction.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+
+        transaction.onerror = () => {
+            db.close();
+            reject(transaction.error);
+        };
+    });
+}
+
+/* =========================================================
+   CARICAMENTO ARCHIVIO
+========================================================= */
+
+function normalizeArchive(data) {
+    const result = {
+        ...data,
+        format:"sml-archive",
+        version:1,
+        collections:Array.isArray(data.collections) ? data.collections : [],
+        sections:Array.isArray(data.sections) ? data.sections : [],
+        songs:Array.isArray(data.songs) ? data.songs : [],
+        placements:Array.isArray(data.placements) ? data.placements : []
+    };
+
+    result.collections = result.collections.map((collection,index) => ({
+        ...collection,
+        id:String(collection.id || makeId("collection")),
+        title:collection.title || "Raccolta senza titolo",
+        description:collection.description || "",
+        hasSections:Boolean(collection.hasSections),
+        position:Number.isFinite(Number(collection.position)) ? Number(collection.position) : index
+    }));
+
+    result.sections = result.sections.map((section,index) => ({
+        ...section,
+        id:String(section.id || makeId("section")),
+        collectionId:String(section.collectionId || ""),
+        title:section.title || "Sezione senza titolo",
+        description:section.description || "",
+        position:Number.isFinite(Number(section.position)) ? Number(section.position) : index
+    }));
+
+    result.songs = result.songs.map(song => ({
+        ...song,
+        id:String(song.id),
+        title:song.title || "Senza titolo",
+        description:song.description || "",
+        parts:Array.isArray(song.parts) ? song.parts : [],
+        materials:Array.isArray(song.materials) ? song.materials : [],
+        images:Array.isArray(song.images) ? song.images : []
+    }));
+
+    result.placements = result.placements.map((placement,index) => ({
+        ...placement,
+        id:String(placement.id || makeId("placement")),
+        collectionId:String(placement.collectionId || ""),
+        sectionId:placement.sectionId ? String(placement.sectionId) : null,
+        songId:String(placement.songId),
+        position:Number.isFinite(Number(placement.position)) ? Number(placement.position) : index
+    }));
+
+    return result;
+}
+
+async function loadArchive() {
+    try {
+        const local = localStorage.getItem(STORAGE_KEY);
+
+        if (local) {
+            archive = normalizeArchive(JSON.parse(local));
+        } else {
+            const response = await fetch("./data/archivio-musicale.json?t=" + Date.now(),{
+                cache:"no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Impossibile caricare data/archivio-musicale.json.");
+            }
+
+            archive = normalizeArchive(await response.json());
+            saveArchive();
+        }
+
+        ready = true;
+        renderHomeSummary();
+        renderCollections();
+        renderSectionCollectionSelect();
+        renderSongFilters();
+
+    } catch (error) {
+        console.error(error);
+        showStatus(error.message || "Errore durante il caricamento dell'archivio.","error");
+    }
+}
+
+function saveArchive() {
+    if (!archive) return false;
+
+    try {
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(archive));
+        return true;
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            "Impossibile salvare i dati nel browser. Potrebbe mancare spazio disponibile.",
+            "error"
+        );
+        return false;
+    }
+}
+
+function saveAndRefresh() {
+    if (!saveArchive()) return false;
+
+    renderHomeSummary();
+    renderCollections();
+    renderSectionCollectionSelect();
+    renderSongFilters();
+
+    return true;
+}
+
+/* =========================================================
+   RACCOLTE E SEZIONI
+========================================================= */
+
+function getCollection(id) {
+    return archive.collections.find(item => String(item.id) === String(id));
+}
+
+function getSection(id) {
+    return archive.sections.find(item => String(item.id) === String(id));
+}
+
+function getSong(id) {
+    return archive.songs.find(item => String(item.id) === String(id));
+}
+
+function getPlacementsForSong(songId) {
+    return archive.placements.filter(item => String(item.songId) === String(songId));
+}
+
+function getSongsForCollection(collectionId) {
+    const ids = new Set(
+        archive.placements
+            .filter(item => String(item.collectionId) === String(collectionId))
+            .map(item => String(item.songId))
+    );
+
+    return archive.songs.filter(song => ids.has(String(song.id)));
+}
+
+function renderHomeSummary() {
+    const box = $("home-summary");
+    box.textContent =
+        archive.collections.length + " raccolte · " +
+        archive.sections.length + " sezioni · " +
+        archive.songs.length + " canti · " +
+        archive.placements.length + " assegnazioni";
+    box.classList.remove("hidden");
+}
+
+function renderCollections() {
+    const container = $("collections-list");
+    container.replaceChildren();
+
+    if (!archive.collections.length) {
+        container.innerHTML = '<p class="empty">Non ci sono ancora raccolte.</p>';
+        return;
+    }
+
+    [...archive.collections]
+        .sort((a,b) => a.position - b.position)
+        .forEach(collection => {
+            const count = getSongsForCollection(collection.id).length;
+            const sectionCount = archive.sections.filter(
+                section => String(section.collectionId) === String(collection.id)
+            ).length;
+
+            const row = document.createElement("div");
+            row.className = "collection-management-row";
+
+            const info = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = collection.title;
+
+            const small = document.createElement("small");
+            small.textContent =
+                count + (count === 1 ? " canto" : " canti") +
+                " · " +
+                sectionCount + (sectionCount === 1 ? " sezione" : " sezioni");
+
+            info.append(title,small);
+
+            const actions = document.createElement("div");
+            actions.className = "inline-actions";
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "button";
+            edit.textContent = "Modifica";
+            edit.addEventListener("click",() => editCollection(collection.id));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "button danger";
+            remove.textContent = "Elimina";
+            remove.addEventListener("click",() => deleteCollection(collection.id));
+
+            actions.append(edit,remove);
+            row.append(info,actions);
+            container.appendChild(row);
+        });
+}
+
+function renderSectionCollectionSelect() {
+    const select = $("section-collection-select");
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    archive.collections.forEach(collection => {
+        const option = document.createElement("option");
+        option.value = collection.id;
+        option.textContent = collection.title;
+        select.appendChild(option);
+    });
+
+    if (archive.collections.some(item => item.id === previous)) {
+        select.value = previous;
+    }
+
+    renderSections();
+}
+
+function renderSections() {
+    const container = $("sections-list");
+    container.replaceChildren();
+
+    const collectionId = $("section-collection-select").value;
+    currentSectionCollectionId = collectionId || null;
+
+    const collection = getCollection(collectionId);
+
+    $("section-collection-title").textContent = collection
+        ? collection.title
+        : "";
+
+    $("new-section").disabled = !collection || !collection.hasSections;
+
+    if (!collection) {
+        container.innerHTML = '<p class="empty">Crea prima una raccolta.</p>';
+        return;
+    }
+
+    if (!collection.hasSections) {
+        container.innerHTML = '<p class="empty">Questa raccolta non utilizza sezioni.</p>';
+        return;
+    }
+
+    const sections = archive.sections
+        .filter(section => String(section.collectionId) === String(collectionId))
+        .sort((a,b) => a.position - b.position);
+
+    if (!sections.length) {
+        container.innerHTML = '<p class="empty">Non ci sono ancora sezioni in questa raccolta.</p>';
+        return;
+    }
+
+    sections.forEach(section => {
+        const card = document.createElement("div");
+        card.className = "collection-management-row";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = section.title;
+
+        const small = document.createElement("small");
+        const count = archive.placements.filter(
+            placement => String(placement.sectionId) === String(section.id)
+        ).length;
+        small.textContent = count + (count === 1 ? " canto assegnato" : " canti assegnati");
+
+        info.append(title,small);
+
+        const actions = document.createElement("div");
+        actions.className = "inline-actions";
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "button";
+        edit.textContent = "Modifica";
+        edit.addEventListener("click",() => editSection(section.id));
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Elimina";
+        remove.addEventListener("click",() => deleteSection(section.id));
+
+        actions.append(edit,remove);
+        card.append(info,actions);
+        container.appendChild(card);
+    });
+}
+
+function newCollection() {
+    editingCollectionId = null;
+    $("collection-form").reset();
+    $("collection-id").value = "";
+    $("collection-editor-heading").textContent = "Nuova raccolta";
+    $("collection-has-sections").value = "false";
+    showScreen("collection-editor");
+}
+
+function editCollection(id) {
+    const collection = getCollection(id);
+    if (!collection) return;
+
+    editingCollectionId = collection.id;
+    $("collection-id").value = collection.id;
+    $("collection-title").value = collection.title;
+    $("collection-description").value = collection.description || "";
+    $("collection-has-sections").value = String(Boolean(collection.hasSections));
+    $("collection-editor-heading").textContent = "Modifica raccolta";
+
+    showScreen("collection-editor");
+}
+
+function saveCollection(event) {
+    event.preventDefault();
+
+    const title = $("collection-title").value.trim();
+    if (!title) return;
+
+    const description = $("collection-description").value.trim();
+    const hasSections = $("collection-has-sections").value === "true";
+
+    if (editingCollectionId) {
+        const collection = getCollection(editingCollectionId);
+        if (!collection) return;
+
+        if (collection.hasSections && !hasSections) {
+            const hasSectionPlacements = archive.placements.some(placement =>
+                String(placement.collectionId) === String(collection.id) &&
+                placement.sectionId
+            );
+
+            if (hasSectionPlacements && !confirm(
+                "Questa raccolta contiene canti assegnati alle sezioni. " +
+                "Passando a una raccolta senza sezioni, le assegnazioni alle sezioni verranno rimosse. Continuare?"
+            )) return;
+
+            archive.placements.forEach(placement => {
+                if (String(placement.collectionId) === String(collection.id)) {
+                    placement.sectionId = null;
+                }
+            });
+
+            archive.sections = archive.sections.filter(
+                section => String(section.collectionId) !== String(collection.id)
+            );
+        }
+
+        collection.title = title;
+        collection.description = description;
+        collection.hasSections = hasSections;
+
+    } else {
+        archive.collections.push({
+            id:makeId("collection"),
+            title,
+            description,
+            hasSections,
+            position:archive.collections.length
+        });
+    }
+
+    if (saveAndRefresh()) {
+        showScreen("collections");
+        showStatus("Raccolta salvata.");
+    }
+}
+
+function deleteCollection(id) {
+    const collection = getCollection(id);
+    if (!collection) return;
+
+    if (String(collection.id) === "libretto") {
+        showStatus("La raccolta Libretto non può essere eliminata.","error");
+        return;
+    }
+
+    if (!confirm(
+        'Eliminare la raccolta "' + collection.title + '"?\n' +
+        "I canti non verranno cancellati, ma perderanno il collegamento a questa raccolta."
+    )) return;
+
+    archive.collections = archive.collections.filter(
+        item => String(item.id) !== String(id)
+    );
+
+    const sectionIds = archive.sections
+        .filter(section => String(section.collectionId) === String(id))
+        .map(section => String(section.id));
+
+    archive.sections = archive.sections.filter(
+        section => String(section.collectionId) !== String(id)
+    );
+
+    archive.placements = archive.placements.filter(placement =>
+        String(placement.collectionId) !== String(id) &&
+        !sectionIds.includes(String(placement.sectionId))
+    );
+
+    saveAndRefresh();
+    showStatus("Raccolta eliminata. I canti sono rimasti nell'archivio.");
+}
+
+function newSection() {
+    const collection = getCollection($("section-collection-select").value);
+    if (!collection || !collection.hasSections) return;
+
+    editingSectionId = null;
+    $("section-form").reset();
+    $("section-id").value = "";
+    $("section-editor-heading").textContent = "Nuova sezione";
+    showScreen("section-editor");
+}
+
+function editSection(id) {
+    const section = getSection(id);
+    if (!section) return;
+
+    editingSectionId = section.id;
+    $("section-id").value = section.id;
+    $("section-title").value = section.title;
+    $("section-description").value = section.description || "";
+    $("section-editor-heading").textContent = "Modifica sezione";
+
+    showScreen("section-editor");
+}
+
+function saveSection(event) {
+    event.preventDefault();
+
+    const title = $("section-title").value.trim();
+    if (!title) return;
+
+    const description = $("section-description").value.trim();
+    const collectionId = $("section-collection-select").value;
+    const collection = getCollection(collectionId);
+
+    if (!collection || !collection.hasSections) {
+        showStatus("Seleziona una raccolta che prevede le sezioni.","error");
+        return;
+    }
+
+    if (editingSectionId) {
+        const section = getSection(editingSectionId);
+        if (!section) return;
+
+        section.title = title;
+        section.description = description;
+    } else {
+        archive.sections.push({
+            id:makeId("section"),
+            collectionId,
+            title,
+            description,
+            position:archive.sections.filter(
+                item => String(item.collectionId) === String(collectionId)
+            ).length
+        });
+    }
+
+    if (saveAndRefresh()) {
+        showScreen("collections");
+        showStatus("Sezione salvata.");
+    }
+}
+
+function deleteSection(id) {
+    const section = getSection(id);
+    if (!section) return;
+
+    if (!confirm(
+        'Eliminare la sezione "' + section.title + '"?\n' +
+        "I canti resteranno nell'archivio, ma non saranno più assegnati a questa sezione."
+    )) return;
+
+    archive.sections = archive.sections.filter(
+        item => String(item.id) !== String(id)
+    );
+
+    archive.placements.forEach(placement => {
+        if (String(placement.sectionId) === String(id)) {
+            placement.sectionId = null;
+        }
+    });
+
+    saveAndRefresh();
+    showStatus("Sezione eliminata.");
+}
+
+/* =========================================================
+   LISTA E FILTRI CANTI
+========================================================= */
+
+function renderSongFilters() {
+    const select = $("song-filter-collection");
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    const all = document.createElement("option");
+    all.value = "";
+    all.textContent = "Tutte le raccolte";
+    select.appendChild(all);
+
+    archive.collections.forEach(collection => {
+        const option = document.createElement("option");
+        option.value = collection.id;
+        option.textContent = collection.title;
+        select.appendChild(option);
+    });
+
+    if (archive.collections.some(item => item.id === previous)) {
+        select.value = previous;
+    }
+
+    renderSongs();
+}
+
+function renderSongs() {
+    const container = $("songs-list");
+    container.replaceChildren();
+
+    const query = $("song-search").value.trim().toLocaleLowerCase("it");
+    const collectionId = $("song-filter-collection").value;
+
+    let list = [...archive.songs];
+
+    if (query) {
+        list = list.filter(song =>
+            String(song.title || "").toLocaleLowerCase("it").includes(query)
+        );
+    }
+
+    if (collectionId) {
+        const ids = new Set(
+            archive.placements
+                .filter(item => String(item.collectionId) === String(collectionId))
+                .map(item => String(item.songId))
+        );
+        list = list.filter(song => ids.has(String(song.id)));
+    }
+
+    list.sort((a,b) =>
+        String(a.title).localeCompare(String(b.title),"it",{sensitivity:"base"})
+    );
+
+    $("songs-count").textContent =
+        list.length + (list.length === 1 ? " canto" : " canti");
+
+    if (!list.length) {
+        container.innerHTML = '<p class="empty">Nessun canto trovato.</p>';
+        return;
+    }
+
+    list.forEach(song => {
+        const card = document.createElement("article");
+        card.className = "song-card";
+
+        const title = document.createElement("h3");
+        title.textContent = song.title || "Senza titolo";
+
+        const description = document.createElement("p");
+        description.textContent = song.description || "Nessuna descrizione.";
+
+        const assignmentCount = getPlacementsForSong(song.id).length;
+        const info = document.createElement("p");
+        info.textContent = assignmentCount + (
+            assignmentCount === 1 ? " assegnazione" : " assegnazioni"
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "button primary";
+        edit.textContent = "Modifica";
+        edit.addEventListener("click",() => editSong(song.id));
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Elimina";
+        remove.addEventListener("click",() => deleteSong(song.id));
+
+        actions.append(edit,remove);
+        card.append(title,description,info,actions);
+        container.appendChild(card);
+    });
+}
+
+/* =========================================================
+   ASSEGNAZIONE RACCOLTE E SEZIONI
+========================================================= */
+
+function renderSongAssignments(songId = null) {
+    const container = $("song-assignments");
+    container.replaceChildren();
+
+    const existing = songId
+        ? getPlacementsForSong(songId)
+        : [];
+
+    archive.collections
+        .slice()
+        .sort((a,b) => a.position - b.position)
+        .forEach(collection => {
+            const placements = existing.filter(
+                item => String(item.collectionId) === String(collection.id)
+            );
+
+            const selected = placements.length > 0;
+            const wrapper = document.createElement("div");
+            wrapper.className = "collection-assignment";
+
+            const top = document.createElement("div");
+            top.className = "assignment-top";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "collection-assignment-check";
+            checkbox.dataset.collectionId = collection.id;
+            checkbox.checked = selected;
+
+            const label = document.createElement("strong");
+            label.textContent = collection.title;
+
+            top.append(checkbox,label);
+            wrapper.appendChild(top);
+
+            if (collection.hasSections) {
+                const sectionWrap = document.createElement("div");
+                sectionWrap.className = "assignment-section";
+
+                const select = document.createElement("select");
+                select.className = "collection-section-select";
+                select.dataset.collectionId = collection.id;
+
+                const none = document.createElement("option");
+                none.value = "";
+                none.textContent = "Senza sezione";
+                select.appendChild(none);
+
+                archive.sections
+                    .filter(section => String(section.collectionId) === String(collection.id))
+                    .sort((a,b) => a.position - b.position)
+                    .forEach(section => {
+                        const option = document.createElement("option");
+                        option.value = section.id;
+                        option.textContent = section.title;
+                        select.appendChild(option);
+                    });
+
+                const current = placements.find(item => item.sectionId);
+                if (current) select.value = current.sectionId;
+
+                select.disabled = !selected;
+
+                checkbox.addEventListener("change",() => {
+                    select.disabled = !checkbox.checked;
+                });
+
+                sectionWrap.appendChild(select);
+                wrapper.appendChild(sectionWrap);
+            }
+
+            if (collection.id === "libretto") {
+                checkbox.checked = true;
+                checkbox.disabled = true;
+                checkbox.title = "Il Libretto contiene automaticamente tutti i canti.";
+            }
+
+            container.appendChild(wrapper);
+        });
+}
+
+function collectAssignments() {
+    const result = [];
+
+    archive.collections.forEach(collection => {
+        const checkbox = $("song-assignments").querySelector(
+            '.collection-assignment-check[data-collection-id="' + CSS.escape(collection.id) + '"]'
+        );
+
+        if (!checkbox || !checkbox.checked) return;
+
+        const select = $("song-assignments").querySelector(
+            '.collection-section-select[data-collection-id="' + CSS.escape(collection.id) + '"]'
+        );
+
+        const sectionId = select && select.value ? select.value : null;
+
+        if (sectionId) {
+            const section = getSection(sectionId);
+            if (!section || String(section.collectionId) !== String(collection.id)) {
+                return;
+            }
+        }
+
+        result.push({
+            collectionId:collection.id,
+            sectionId
+        });
+    });
+
+    return result;
+}
+
+function updateSongAssignments(songId,assignments) {
+    archive.placements = archive.placements.filter(
+        item => String(item.songId) !== String(songId)
+    );
+
+    assignments.forEach((assignment,index) => {
+        archive.placements.push({
+            id:makeId("placement"),
+            collectionId:assignment.collectionId,
+            sectionId:assignment.sectionId,
+            songId:String(songId),
+            position:index
+        });
+    });
+}
+
+/* =========================================================
+   PARTI DEL TESTO
+========================================================= */
+
+function addPartEditor(part = {}) {
+    const article = document.createElement("article");
+    article.className = "part-editor";
+
+    const header = document.createElement("div");
+    header.className = "part-header";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Parte";
+
+    const controls = document.createElement("div");
+    controls.className = "part-controls";
+
+    const up = document.createElement("button");
+    up.type = "button";
+    up.className = "button";
+    up.textContent = "↑";
+    up.title = "Sposta in alto";
+    up.addEventListener("click",() => {
+        const previous = article.previousElementSibling;
+        if (previous) {
+            article.parentNode.insertBefore(article,previous);
+            renumberParts();
+        }
+    });
+
+    const down = document.createElement("button");
+    down.type = "button";
+    down.className = "button";
+    down.textContent = "↓";
+    down.title = "Sposta in basso";
+    down.addEventListener("click",() => {
+        const next = article.nextElementSibling;
+        if (next) {
+            article.parentNode.insertBefore(next,article);
+            renumberParts();
+        }
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button danger";
+    remove.textContent = "Rimuovi";
+    remove.addEventListener("click",() => {
+        article.remove();
+        renumberParts();
+    });
+
+    controls.append(up,down,remove);
+    header.append(heading,controls);
+
+    const typeField = document.createElement("div");
+    typeField.className = "field";
+
+    const typeLabel = document.createElement("label");
+    typeLabel.textContent = "Tipo";
+
+    const typeSelect = document.createElement("select");
+    typeSelect.className = "part-type";
+
+    [
+        ["strofa","Strofa"],
+        ["ritornello","Ritornello"],
+        ["intro","Introduzione"],
+        ["bridge","Bridge"],
+        ["finale","Finale"],
+        ["altro","Altro"]
+    ].forEach(([value,label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        typeSelect.appendChild(option);
+    });
+
+    typeSelect.value = part.part_type || "strofa";
+    typeField.append(typeLabel,typeSelect);
+
+    const labelField = document.createElement("div");
+    labelField.className = "field";
+
+    const labelTitle = document.createElement("label");
+    labelTitle.textContent = "Titolo della parte";
+
+    const labelInput = document.createElement("input");
+    labelInput.className = "part-label";
+    labelInput.value = part.part_label || "";
+    labelInput.placeholder = "Es. STROFA 1";
+
+    labelField.append(labelTitle,labelInput);
+
+    const contentField = document.createElement("div");
+    contentField.className = "field";
+
+    const contentLabel = document.createElement("label");
+    contentLabel.textContent = "Testo";
+
+    const textarea = document.createElement("textarea");
+    textarea.className = "part-content";
+    textarea.value = part.content || "";
+    textarea.placeholder = "Scrivi il testo della parte...";
+
+    contentField.append(contentLabel,textarea);
+
+    article.append(header,typeField,labelField,contentField);
+    $("parts-container").appendChild(article);
+
+    renumberParts();
+}
+
+function renumberParts() {
+    [...$("parts-container").children].forEach((article,index) => {
+        article.querySelector(".part-header strong").textContent = "Parte " + (index + 1);
+    });
+}
+
+function collectParts() {
+    return [...$("parts-container").querySelectorAll(".part-editor")].map((article,index) => {
+        const type = article.querySelector(".part-type").value;
+        const label = article.querySelector(".part-label").value.trim();
+
+        const defaults = {
+            strofa:"STROFA",
+            ritornello:"RITORNELLO",
+            intro:"INTRODUZIONE",
+            bridge:"BRIDGE",
+            finale:"FINALE",
+            altro:"PARTE"
+        };
+
+        return {
+            part_type:type,
+            part_label:label || (
+                (defaults[type] || "PARTE") +
+                (type === "strofa" || type === "ritornello" ? " " + (index + 1) : "")
+            ),
+            content:article.querySelector(".part-content").value,
+            position:index
+        };
+    });
+}
+
+/* =========================================================
+   MATERIALI: PDF E AUDIO
+========================================================= */
+
+function getExtension(name) {
+    return String(name || "").split(".").pop().toLowerCase();
+}
+
+function createStoredName(file) {
+    const extension = getExtension(file.name);
+    return "sml_" + Date.now() + "_" +
+        Math.random().toString(36).slice(2,10) +
+        (extension ? "." + extension : "");
+}
+
+function getSongMaterials(category) {
+    const song = editingSongId ? getSong(editingSongId) : null;
+    if (!song) return [];
+
+    return song.materials.filter(material => {
+        const value = String(material.category || "").toLowerCase();
+
+        if (category === "pdf") {
+            return ["pdf","spartiti","spartito"].includes(value);
+        }
+
+        return value === "audio";
+    });
+}
+
+function getPendingList(category) {
+    return pendingAssets[category];
+}
+
+function addFiles(category,files) {
+    const list = [...files];
+
+    if (!list.length) return;
+
+    list.forEach(file => {
+        const extension = getExtension(file.name);
+
+        if (category === "pdf") {
+            if (extension !== "pdf") {
+                showStatus("Puoi aggiungere soltanto file PDF nell'area spartiti.","error");
+                return;
+            }
+        }
+
+        if (category === "audio" && !AUDIO_EXTENSIONS.includes(extension)) {
+            showStatus("Formato audio non supportato: " + file.name,"error");
+            return;
+        }
+
+        if (category === "images" && !IMAGE_EXTENSIONS.includes(extension)) {
+            showStatus("Formato immagine non supportato: " + file.name,"error");
+            return;
+        }
+
+        const duplicate = pendingAssets[category].some(
+            item => item.file.name === file.name && item.file.size === file.size
+        );
+
+        if (duplicate) return;
+
+        pendingAssets[category].push({
+            id:makeId("asset"),
+            assetId:makeId("blob"),
+            file,
+            original_name:file.name,
+            stored_name:createStoredName(file),
+            category
+        });
+    });
+
+    renderAllAssets();
+}
+
+function renderMaterialList(category,containerId) {
+    const container = $(containerId);
+    container.replaceChildren();
+
+    const existing = getSongMaterials(category);
+    const pending = getPendingList(category);
+
+    if (!existing.length && !pending.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Nessun file aggiunto.";
+        container.appendChild(empty);
+        return;
+    }
+
+    existing.forEach(material => {
+        const row = document.createElement("div");
+        row.className = "asset-row";
+
+        const info = document.createElement("div");
+        info.className = "asset-info";
+
+        const name = document.createElement("strong");
+        name.textContent = material.original_name || material.stored_name || "Materiale";
+
+        const small = document.createElement("small");
+        small.textContent = "Già presente nell'archivio";
+
+        info.append(name,small);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Rimuovi";
+
+        remove.addEventListener("click",() => {
+            const song = getSong(editingSongId);
+            if (!song) return;
+
+            const index = song.materials.indexOf(material);
+            if (index >= 0) {
+                song.materials.splice(index,1);
+                removedAssets.add(material.assetId || material.stored_name || "");
+                renderAllAssets();
+            }
+        });
+
+        row.append(info,remove);
+        container.appendChild(row);
+    });
+
+    pending.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "asset-row";
+
+        const info = document.createElement("div");
+        info.className = "asset-info";
+
+        const name = document.createElement("strong");
+        name.textContent = item.original_name;
+
+        const small = document.createElement("small");
+        small.textContent = "Nuovo file · " + (item.file.size / 1024 / 1024).toFixed(2) + " MB";
+
+        info.append(name,small);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Rimuovi";
+
+        remove.addEventListener("click",() => {
+            pendingAssets[category] = pendingAssets[category].filter(
+                entry => entry.id !== item.id
+            );
+            renderAllAssets();
+        });
+
+        row.append(info,remove);
+        container.appendChild(row);
+    });
+}
+
+function renderAllAssets() {
+    renderMaterialList("pdf","pdf-list");
+    renderMaterialList("audio","audio-list");
+    renderImages();
+}
+
+/* =========================================================
+   IMMAGINI
+========================================================= */
+
+function imageToDataURL(file) {
+    return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+    });
+}
+
+function getCurrentImages() {
+    const song = editingSongId ? getSong(editingSongId) : null;
+    return song ? song.images : [];
+}
+
+function getImageSource(image) {
+    if (typeof image === "string") return image;
+
+    return image?.data ||
+        image?.dataUrl ||
+        image?.src ||
+        image?.url ||
+        image?.content ||
+        "";
+}
+
+async function addImageFiles(files) {
+    for (const file of [...files]) {
+        if (!file.type.startsWith("image/")) continue;
+
+        try {
+            const data = await imageToDataURL(file);
+            pendingAssets.images.push({
+                id:makeId("image"),
+                original_name:file.name || "Immagine incollata",
+                data
+            });
+        } catch (error) {
+            console.error(error);
+            showStatus("Non è stato possibile leggere un'immagine.","error");
+        }
+    }
+
+    renderImages();
+}
+
+function renderImages() {
+    const container = $("image-list");
+    container.replaceChildren();
+
+    const existing = getCurrentImages();
+    const pending = pendingAssets.images;
+
+    if (!existing.length && !pending.length) {
+        container.innerHTML = '<p class="empty">Nessuna immagine aggiunta.</p>';
+        return;
+    }
+
+    existing.forEach((image,index) => {
+        const source = getImageSource(image);
+        const item = document.createElement("div");
+        item.className = "image-item";
+
+        const img = document.createElement("img");
+        img.src = source;
+        img.alt = image.original_name || "Immagine del canto";
+
+        const name = document.createElement("small");
+        name.textContent = image.original_name || "Immagine";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Rimuovi";
+
+        remove.addEventListener("click",() => {
+            const song = getSong(editingSongId);
+            if (!song) return;
+
+            song.images.splice(index,1);
+            renderImages();
+        });
+
+        item.append(img,name,remove);
+        container.appendChild(item);
+    });
+
+    pending.forEach(image => {
+        const item = document.createElement("div");
+        item.className = "image-item";
+
+        const img = document.createElement("img");
+        img.src = image.data;
+        img.alt = image.original_name;
+
+        const name = document.createElement("small");
+        name.textContent = image.original_name;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "button danger";
+        remove.textContent = "Rimuovi";
+
+        remove.addEventListener("click",() => {
+            pendingAssets.images = pendingAssets.images.filter(
+                entry => entry.id !== image.id
+            );
+            renderImages();
+        });
+
+        item.append(img,name,remove);
+        container.appendChild(item);
+    });
+}
+
+/* =========================================================
+   DRAG & DROP E CTRL+V
+========================================================= */
+
+function setupDropZone(zoneId,inputId,category) {
+    const zone = $(zoneId);
+    const input = $(inputId);
+
+    zone.addEventListener("click",() => input.click());
+
+    input.addEventListener("change",() => {
+        if (category === "images") {
+            addImageFiles(input.files);
+        } else {
+            addFiles(category,input.files);
+        }
+        input.value = "";
+    });
+
+    zone.addEventListener("dragover",event => {
+        event.preventDefault();
+        zone.classList.add("dragover");
+    });
+
+    zone.addEventListener("dragleave",() => {
+        zone.classList.remove("dragover");
+    });
+
+    zone.addEventListener("drop",event => {
+        event.preventDefault();
+        zone.classList.remove("dragover");
+
+        const files = event.dataTransfer?.files;
+        if (!files) return;
+
+        if (category === "images") {
+            addImageFiles(files);
+        } else {
+            addFiles(category,files);
+        }
+    });
+}
+
+document.addEventListener("paste",event => {
+    if (!$("editor-screen") || $("editor-screen").classList.contains("hidden")) return;
+
+    const items = [...(event.clipboardData?.items || [])];
+    const images = [];
+
+    items.forEach(item => {
+        if (item.type.startsWith("image/")) {
+            const file = item.getAsFile();
+            if (file) images.push(file);
+        }
+    });
+
+    if (images.length) {
+        event.preventDefault();
+        addImageFiles(images);
+        showStatus("Immagine incollata nel canto.");
+    }
+});
+
+/* =========================================================
+   EDITOR CANTO
+========================================================= */
+
+function resetPendingAssets() {
+    pendingAssets = {
+        pdf:[],
+        audio:[],
+        images:[]
+    };
+    removedAssets.clear();
+}
+
+function resetSongEditor() {
+    editingSongId = null;
+    resetPendingAssets();
+
+    $("song-form").reset();
+    $("song-id").value = "";
+    $("editor-heading").textContent = "Nuovo canto";
+    $("save-song").textContent = "Salva canto";
+    $("parts-container").replaceChildren();
+
+    renderSongAssignments(null);
+    renderAllAssets();
+}
+
+function newSong() {
+    resetSongEditor();
+    showScreen("editor");
+}
+
+function editSong(id) {
+    const song = getSong(id);
+    if (!song) return;
+
+    editingSongId = song.id;
+    resetPendingAssets();
+
+    $("song-id").value = song.id;
+    $("song-number").value = song.number ?? "";
+    $("song-title").value = song.title || "";
+    $("song-description").value = song.description || "";
+    $("editor-heading").textContent = "Modifica canto";
+    $("save-song").textContent = "Salva modifiche";
+
+    $("parts-container").replaceChildren();
+    song.parts.forEach(part => addPartEditor(part));
+
+    renderSongAssignments(song.id);
+    renderAllAssets();
+
+    showScreen("editor");
+}
+
+async function saveSong(event) {
+    event.preventDefault();
+
+    const title = $("song-title").value.trim();
+
+    if (!title) {
+        showStatus("Inserisci il titolo del canto.","error");
+        return;
+    }
+
+    if (!ready) {
+        showStatus("Archivio non ancora pronto.","error");
+        return;
+    }
+
+    const assignments = collectAssignments();
+
+    if (!assignments.length) {
+        showStatus("Assegna il canto ad almeno una raccolta.","error");
+        return;
+    }
+
+    const wasEditing = editingSongId !== null;
+    let song;
+
+    if (wasEditing) {
+        song = getSong(editingSongId);
+        if (!song) {
+            showStatus("Canto non trovato.","error");
+            return;
+        }
+    } else {
+        song = {
+            id:makeId("song"),
+            title:"",
+            description:"",
+            parts:[],
+            materials:[],
+            images:[]
+        };
+        archive.songs.push(song);
+    }
+
+    song.title = title;
+    song.number = $("song-number").value.trim();
+    song.description = $("song-description").value.trim();
+    song.parts = collectParts();
+
+    const newMaterials = [];
+
+    for (const category of ["pdf","audio"]) {
+        for (const item of pendingAssets[category]) {
+            try {
+                await saveAsset(item.assetId,item.file);
+
+                newMaterials.push({
+                    category:category === "pdf" ? "spartiti" : "audio",
+                    original_name:item.original_name,
+                    stored_name:item.stored_name,
+                    assetId:item.assetId,
+                    path:"materials/" + category + "/" + item.stored_name
+                });
+            } catch (error) {
+                console.error(error);
+                showStatus("Errore nel salvataggio di " + item.original_name,"error");
+                if (!wasEditing) {
+                    archive.songs = archive.songs.filter(
+                        entry => String(entry.id) !== String(song.id)
+                    );
+                }
+                return;
+            }
+        }
+    }
+
+    song.materials = [
+        ...(Array.isArray(song.materials) ? song.materials : []),
+        ...newMaterials
+    ];
+
+    song.images = [
+        ...(Array.isArray(song.images) ? song.images : []),
+        ...pendingAssets.images.map(image => ({
+            original_name:image.original_name,
+            data:image.data
+        }))
+    ];
+
+    updateSongAssignments(song.id,assignments);
+
+    if (saveAndRefresh()) {
+        resetSongEditor();
+        showScreen("songs");
+        showStatus(wasEditing ? "Modifiche del canto salvate." : "Nuovo canto aggiunto.");
+    }
+}
+
+function deleteSong(id) {
+    const song = getSong(id);
+    if (!song) return;
+
+    if (!confirm(
+        'Eliminare definitivamente "' + song.title + '"?\n' +
+        "Il canto verrà rimosso da tutte le raccolte."
+    )) return;
+
+    const assetIds = (song.materials || [])
+        .map(material => material.assetId)
+        .filter(Boolean);
+
+    archive.songs = archive.songs.filter(
+        item => String(item.id) !== String(id)
+    );
+
+    archive.placements = archive.placements.filter(
+        item => String(item.songId) !== String(id)
+    );
+
+    assetIds.forEach(assetId => deleteAsset(assetId).catch(console.error));
+
+    if (saveAndRefresh()) {
+        showStatus("Canto eliminato dall'archivio.");
+    }
+}
+
+/* =========================================================
+   ESPORTAZIONE JSON
+========================================================= */
+
+function downloadBlob(blob,filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),2000);
+}
+
+function exportJSON() {
+    if (!ready) {
+        showExportStatus("Archivio non ancora caricato.","error");
+        return;
+    }
+
+    if (!saveArchive()) return;
+
+    const blob = new Blob(
+        [JSON.stringify(archive,null,2)],
+        {type:"application/json;charset=utf-8"}
+    );
+
+    downloadBlob(blob,"archivio-musicale.json");
+    showExportStatus("File JSON generato.");
+}
+
+/* =========================================================
+   RECUPERO MATERIALI ESISTENTI
+========================================================= */
+
+async function fetchExistingMaterial(material,category) {
+    const candidates = [];
+
+    if (material.path) candidates.push(material.path);
+
+    if (material.stored_name) {
+        candidates.push(
+            "./materials/" + category + "/" + encodeURIComponent(material.stored_name),
+            "./pdf/" + encodeURIComponent(material.stored_name),
+            "./uploads/" + encodeURIComponent(material.stored_name)
+        );
+    }
+
+    for (const path of candidates) {
+        try {
+            const response = await fetch(path);
+            if (response.ok) {
+                return await response.blob();
+            }
+        } catch (error) {
+            console.warn("Materiale non recuperato:",path);
+        }
+    }
+
+    return null;
+}
+
+function dataURLToBlob(dataURL) {
+    const parts = dataURL.split(",");
+    const match = parts[0].match(/:(.*?);/);
+    const mime = match ? match[1] : "application/octet-stream";
+    const binary = atob(parts[1] || "");
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i=0;i<binary.length;i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return new Blob([bytes],{type:mime});
+}
+
+/* =========================================================
+   ESPORTAZIONE ZIP
+========================================================= */
+
+async function createZip() {
+    if (!ready) {
+        showExportStatus("Archivio non ancora caricato.","error");
+        return;
+    }
+
+    if (!window.JSZip) {
+        showExportStatus("Libreria ZIP non disponibile.","error");
+        return;
+    }
+
+    if (!saveArchive()) return;
+
+    const button = $("export-zip");
+    button.disabled = true;
+    button.textContent = "Preparazione...";
+
+    try {
+        const zip = new JSZip();
+
+        zip.file(
+            "data/archivio-musicale.json",
+            JSON.stringify(archive,null,2)
+        );
+
+        let included = 0;
+        const missing = [];
+
+        for (const song of archive.songs) {
+            for (const material of song.materials || []) {
+                const categoryValue = String(material.category || "").toLowerCase();
+
+                const category = ["audio"].includes(categoryValue)
+                    ? "audio"
+                    : "pdf";
+
+                let blob = null;
+
+                if (material.assetId) {
+                    const stored = await getAsset(material.assetId);
+                    if (stored?.blob) blob = stored.blob;
+                }
+
+                if (!blob) {
+                    blob = await fetchExistingMaterial(material,category);
+                }
+
+                if (blob) {
+                    const filename = material.stored_name ||
+                        createStoredName({name:material.original_name || "materiale.pdf"});
+
+                    const path = "materials/" + category + "/" + filename;
+
+                    zip.file(path,blob);
+                    material.path = path;
+                    included++;
+                } else {
+                    missing.push(material.original_name || material.stored_name || "File senza nome");
+                }
+            }
+
+            for (const image of song.images || []) {
+                const data = getImageSource(image);
+                if (!data || !data.startsWith("data:")) continue;
+
+                try {
+                    const blob = dataURLToBlob(data);
+                    const filename = image.stored_name ||
+                        createStoredName({name:image.original_name || "immagine.png"});
+
+                    const path = "materials/images/" + filename;
+
+                    zip.file(path,blob);
+
+                    image.path = path;
+                    included++;
+                } catch (error) {
+                    console.warn("Immagine non esportata:",error);
+                }
+            }
+        }
+
+        zip.file(
+            "data/archivio-musicale.json",
+            JSON.stringify(archive,null,2)
+        );
+
+        const readme = [
+            "SACRED MUSIC LIBRARY",
+            "Pacchetto archivio musicale",
+            "",
+            "Contenuto:",
+            "- data/archivio-musicale.json",
+            "- materials/pdf/",
+            "- materials/audio/",
+            "- materials/images/",
+            "",
+            "Il file JSON contiene la struttura delle raccolte,",
+            "delle sezioni, dei canti e dei relativi materiali.",
+            "",
+            "Prima di pubblicare il pacchetto, verifica i file mancanti",
+            "segnalati durante l'esportazione."
+        ].join("\n");
+
+        zip.file("LEGGIMI.txt",readme);
+
+        const blob = await zip.generateAsync({
+            type:"blob",
+            compression:"DEFLATE",
+            compressionOptions:{level:6}
+        });
+
+        downloadBlob(blob,"pacchetto-archivio.zip");
+
+        let message = "Pacchetto ZIP generato. Materiali inclusi: " + included + ".";
+
+        if (missing.length) {
+            message += " Attenzione: " + missing.length +
+                " materiali preesistenti non sono stati trovati. " +
+                "Controlla i percorsi dei file prima della pubblicazione. " +
+                "Primi file mancanti: " + missing.slice(0,5).join(", ");
+        }
+
+        showExportStatus(message,missing.length ? "error" : "success");
+
+    } catch (error) {
+        console.error(error);
+        showExportStatus(
+            "Errore durante la creazione del pacchetto ZIP: " + error.message,
+            "error"
+        );
+    } finally {
+        button.disabled = false;
+        button.textContent = "Genera pacchetto-archivio.zip";
+    }
+}
+
+/* =========================================================
+   EVENTI
+========================================================= */
+
+$("open-collections").addEventListener("click",() => {
+    renderCollections();
+    showScreen("collections");
+});
+
+$("open-songs").addEventListener("click",() => {
+    renderSongs();
+    showScreen("songs");
+});
+
+$("open-export").addEventListener("click",() => {
+    showScreen("export");
+});
+
+document.querySelectorAll("[data-back]").forEach(button => {
+    button.addEventListener("click",() => {
+        const target = button.dataset.back;
+        if (target === "collections") {
+            renderCollections();
+            renderSections();
+        }
+        showScreen(target);
+    });
+});
+
+$("new-collection").addEventListener("click",newCollection);
+$("collection-form").addEventListener("submit",saveCollection);
+
+$("section-collection-select").addEventListener("change",renderSections);
+$("new-section").addEventListener("click",newSection);
+$("section-form").addEventListener("submit",saveSection);
+
+$("new-song").addEventListener("click",newSong);
+$("song-form").addEventListener("submit",saveSong);
+$("editor-back").addEventListener("click",() => {
+    resetSongEditor();
+    showScreen("songs");
+});
+$("cancel-song").addEventListener("click",() => {
+    resetSongEditor();
+    showScreen("songs");
+});
+
+$("add-part").addEventListener("click",() => addPartEditor());
+
+$("song-search").addEventListener("input",renderSongs);
+$("song-filter-collection").addEventListener("change",renderSongs);
+
+$("export-json").addEventListener("click",exportJSON);
+$("export-zip").addEventListener("click",createZip);
+
+setupDropZone("pdf-drop","pdf-input","pdf");
+setupDropZone("audio-drop","audio-input","audio");
+setupDropZone("image-drop","image-input","images");
+
+loadArchive();
+
+})();
+</script>
+
+</body>
+</html>
