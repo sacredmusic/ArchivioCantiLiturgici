@@ -1387,12 +1387,6 @@ function renderSongAssignments(songId = null) {
                 wrapper.appendChild(sectionWrap);
             }
 
-            if (collection.id === "libretto") {
-                checkbox.checked = true;
-                checkbox.disabled = true;
-                checkbox.title = "Il Libretto contiene automaticamente tutti i canti.";
-            }
-
             container.appendChild(wrapper);
         });
 }
