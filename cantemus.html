@@ -1,26 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Cantemus Domino - Sacred Music Library">
-
     <title>Cantemus Domino · Sacred Music Library</title>
-
     <link rel="stylesheet" href="style.css">
 
     <style>
         .cantemus-searches {
             display: grid;
-            grid-template-columns: minmax(240px, 0.75fr) minmax(320px, 1.5fr);
+            grid-template-columns: minmax(240px, .75fr) minmax(320px, 1.5fr);
             gap: 20px;
             margin-bottom: 35px;
-            align-items: stretch;
         }
-
         .cantemus-search-box {
             background: var(--card-background, #fff);
             border: 1px solid var(--border-color, #e8ded3);
@@ -28,41 +22,17 @@
             padding: 20px;
             min-width: 0;
         }
-
-        .cantemus-search-box h2 {
-            margin: 0 0 7px;
-            font-size: 1.2rem;
-        }
-
+        .cantemus-search-box h2 { margin: 0 0 7px; font-size: 1.2rem; }
         .cantemus-search-box > p {
             margin: 0 0 15px;
-            font-size: 0.9rem;
+            font-size: .9rem;
             color: var(--muted, #817477);
             line-height: 1.5;
         }
-
-        .cantemus-search-controls {
-            display: flex;
-            gap: 9px;
-            align-items: center;
-        }
-
-        .cantemus-search-controls input {
-            flex: 1;
-            min-width: 0;
-            width: 100%;
-        }
-
-        .cantemus-search-controls .button {
-            flex-shrink: 0;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        #associa-results {
-            margin-top: 12px;
-        }
-
+        .cantemus-search-controls { display: flex; gap: 9px; align-items: center; }
+        .cantemus-search-controls input { flex: 1; min-width: 0; width: 100%; }
+        .cantemus-search-controls .button { flex-shrink: 0; white-space: nowrap; cursor: pointer; }
+        #associa-results { margin-top: 12px; }
         .associa-result {
             display: block;
             padding: 12px 14px;
@@ -71,45 +41,24 @@
             border-radius: 8px;
             text-decoration: none;
             color: inherit;
-            transition: background 0.2s, border-color 0.2s;
         }
-
-        .associa-result:hover {
-            background: #f8f3eb;
-            border-color: #c6a36a;
-        }
-
-        .associa-result strong {
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .associa-result small {
-            color: var(--muted, #817477);
-        }
-
-        #cantemus-songs {
-            margin-top: 30px;
-        }
-
-        .archive-letter-group {
-            margin-bottom: 38px;
-        }
-
-        .archive-letter-title {
+        .associa-result:hover { background: #f8f3eb; border-color: #c6a36a; }
+        .associa-result strong { display: block; margin-bottom: 4px; }
+        .associa-result small { color: var(--muted, #817477); }
+        #cantemus-songs { margin-top: 30px; }
+        .archive-section-group { margin-bottom: 42px; }
+        .archive-section-title {
             margin: 0 0 17px;
             padding-bottom: 9px;
             border-bottom: 1px solid var(--border-color, #e8ded3);
             color: var(--primary-color, #511629);
             font-size: 1.65rem;
         }
-
         .archive-songs-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
         }
-
         .song-card {
             display: flex;
             align-items: center;
@@ -122,36 +71,16 @@
             background: #fff;
             color: inherit;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            transition: transform .2s, box-shadow .2s, border-color .2s;
         }
-
         .song-card:hover {
             transform: translateY(-2px);
             border-color: #c6a36a;
-            box-shadow: 0 5px 16px rgba(53, 16, 29, 0.08);
+            box-shadow: 0 5px 16px rgba(53, 16, 29, .08);
         }
-
-        .song-card h2 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        .song-card small {
-            display: block;
-            margin-top: 5px;
-            color: var(--muted, #817477);
-            font-size: 0.75rem;
-        }
-
-        .song-card span {
-            flex-shrink: 0;
-            color: #762d43;
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
-
+        .song-card h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+        .song-card small { display: block; margin-top: 5px; color: var(--muted, #817477); font-size: .75rem; }
+        .song-card > span { flex-shrink: 0; color: #762d43; font-size: .85rem; white-space: nowrap; }
         .cantemus-message {
             padding: 20px;
             color: var(--muted, #817477);
@@ -161,159 +90,79 @@
             border-radius: 10px;
             line-height: 1.7;
         }
-
         @media (max-width: 800px) {
-            .cantemus-searches {
-                grid-template-columns: 1fr 1.4fr;
-            }
-
-            .archive-songs-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .cantemus-searches { grid-template-columns: 1fr 1.4fr; }
+            .archive-songs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
         @media (max-width: 600px) {
-            .cantemus-searches {
-                grid-template-columns: 1fr;
-            }
-
-            .archive-songs-grid {
-                grid-template-columns: 1fr;
-            }
+            .cantemus-searches, .archive-songs-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-
 <header class="site-header">
     <div class="header-inner">
-
         <a href="index.html" class="brand">
             <span class="brand-symbol">♫</span>
             <span class="brand-text"><strong>SML</strong></span>
         </a>
-
         <nav class="main-nav">
             <a href="index.html">Home</a>
             <a href="archivio.html" aria-current="page">Archivio canti</a>
             <a href="scalette.html">Scalette della Messa</a>
             <a href="turni.html">Turni animazione</a>
         </nav>
-
     </div>
 </header>
 
 <main class="page-container">
-
     <section class="page-heading">
-
         <p class="eyebrow">SACRED MUSIC LIBRARY</p>
-
         <h1>Cantemus Domino</h1>
-
         <p>
             Consulta l'archivio dei canti, cerca un titolo
             oppure individua rapidamente un canto tramite ASSOCIA.
         </p>
-
-        <a href="archivio.html" class="button">
-            ← Torna alle raccolte
-        </a>
-
+        <a href="archivio.html" class="button">← Torna alle raccolte</a>
     </section>
-
-    <!-- RICERCHE -->
 
     <section class="cantemus-searches">
-
         <div class="cantemus-search-box">
-
             <p class="eyebrow">RICERCA RAPIDA</p>
-
             <h2>Associa</h2>
-
-            <p>
-                Cerca un canto tramite numero o titolo.
-            </p>
-
+            <p>Cerca un canto tramite numero o titolo.</p>
             <div class="cantemus-search-controls">
-
-                <input
-                    type="search"
-                    id="associa-search"
+                <input type="search" id="associa-search"
                     placeholder="Numero o titolo..."
-                    aria-label="Cerca un canto con Associa"
-                    autocomplete="off"
-                >
-
-                <button
-                    type="button"
-                    class="button"
-                    id="associa-button"
-                >
-                    Cerca
-                </button>
-
+                    aria-label="Cerca un canto con Associa" autocomplete="off">
+                <button type="button" class="button" id="associa-button">Cerca</button>
             </div>
-
             <div id="associa-results" aria-live="polite"></div>
-
         </div>
 
         <div class="cantemus-search-box">
-
             <p class="eyebrow">ARCHIVIO CANTEMUS</p>
-
             <h2>Cerca nell'archivio</h2>
-
-            <p>
-                Filtra tutti i canti in base al titolo.
-            </p>
-
+            <p>Filtra tutti i canti in base al titolo.</p>
             <div class="cantemus-search-controls">
-
-                <input
-                    type="search"
-                    id="archive-search"
+                <input type="search" id="archive-search"
                     placeholder="Scrivi il titolo di un canto..."
-                    aria-label="Cerca nell'archivio Cantemus"
-                    autocomplete="off"
-                >
-
+                    aria-label="Cerca nell'archivio Cantemus" autocomplete="off">
             </div>
-
         </div>
-
     </section>
-
-    <!-- ELENCO ALFABETICO -->
 
     <section class="archive-section">
-
         <div class="section-heading">
-
             <p class="eyebrow">RACCOLTA MUSICALE</p>
-
             <h2>Tutti i canti</h2>
-
-            <p>
-                I canti sono organizzati alfabeticamente
-                per titolo.
-            </p>
-
+            <p>I canti sono organizzati per sezione.</p>
         </div>
-
         <div id="cantemus-songs">
-
-            <p class="cantemus-message">
-                Caricamento dei canti...
-            </p>
-
+            <p class="cantemus-message">Caricamento dei canti...</p>
         </div>
-
     </section>
-
 </main>
 
 <footer class="site-footer">
@@ -322,25 +171,20 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
     "use strict";
 
-    const songsContainer = document.getElementById("cantemus-songs");
+    const COLLECTION_ID = "cantemus-domino";
+    const DATA_URL = "data/archivio-musicale.json";
 
+    const songsContainer = document.getElementById("cantemus-songs");
     const associaInput = document.getElementById("associa-search");
     const associaButton = document.getElementById("associa-button");
     const associaResults = document.getElementById("associa-results");
-
     const archiveSearch = document.getElementById("archive-search");
 
     let sections = [];
     let songs = [];
-
-    /*
-    =====================================================
-    NORMALIZZAZIONE TESTO
-    =====================================================
-    */
+    let placements = [];
 
     function normalizeText(value) {
         return String(value || "")
@@ -350,114 +194,27 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
     }
 
-    /*
-    =====================================================
-    CARICAMENTO DATI STATICI
-    =====================================================
-    */
-
-    async function loadCantemusData() {
-
-        try {
-
-            const response = await fetch("data/cantemus.json", {
-                method: "GET",
-                cache: "no-store"
-            });
-
-            if (!response.ok) {
-                throw new Error(
-                    "File data/cantemus.json non trovato."
-                );
-            }
-
-            const data = await response.json();
-
-            sections = Array.isArray(data.sections)
-                ? data.sections
-                : [];
-
-            /*
-            I canti vengono recuperati direttamente
-            dalle rispettive sezioni.
-            */
-
-            songs = [];
-
-            sections.forEach(function (section) {
-
-                if (!Array.isArray(section.songs)) {
-                    return;
-                }
-
-                section.songs.forEach(function (song) {
-
-                    songs.push({
-                        ...song,
-                        section_id: section.id,
-                        section_title: section.title
-                    });
-
-                });
-
-            });
-
-            renderSongs();
-
-        } catch (error) {
-
-            console.error("Errore Cantemus Domino:", error);
-
-            songsContainer.replaceChildren();
-
-            const message = document.createElement("p");
-            message.className = "cantemus-message";
-
-            message.textContent =
-                "Non è stato possibile caricare i canti. " +
-                "Verifica che il file data/cantemus.json sia presente " +
-                "nella cartella data del sito.";
-
-            songsContainer.appendChild(message);
-
-        }
-
+    function getSection(sectionId) {
+        return sections.find(section =>
+            String(section.id) === String(sectionId)
+        ) || null;
     }
-
-    /*
-    =====================================================
-    RECUPERA LA SEZIONE DI UN CANTO
-    =====================================================
-    */
 
     function getSongSection(song) {
-
-        return sections.find(function (section) {
-
-            return String(section.id) === String(song.section_id);
-
-        });
-
+        const placement = placements.find(item =>
+            String(item.songId) === String(song.id)
+        );
+        return placement ? getSection(placement.sectionId) : null;
     }
 
-    /*
-    =====================================================
-    CREA IL COLLEGAMENTO AL CANTO
-    =====================================================
-    */
-
     function createSongLink(song) {
-
         const link = document.createElement("a");
-
         link.className = "song-card";
-
         link.href = "cantemus-dettaglio.html?canto=" +
             encodeURIComponent(song.id);
 
         const content = document.createElement("div");
-
-        const title = document.createElement("h2");
+        const title = document.createElement("h3");
 
         title.textContent =
             (song.number ? song.number + " · " : "") +
@@ -466,255 +223,205 @@ document.addEventListener("DOMContentLoaded", function () {
         content.appendChild(title);
 
         const section = getSongSection(song);
-
         if (section) {
-
             const sectionName = document.createElement("small");
-
             sectionName.textContent = section.title || "Cantemus Domino";
-
             content.appendChild(sectionName);
-
         }
 
         const action = document.createElement("span");
-
         action.textContent = "Apri →";
 
-        link.appendChild(content);
-        link.appendChild(action);
-
+        link.append(content, action);
         return link;
-
     }
-
-    /*
-    =====================================================
-    VISUALIZZAZIONE ALFABETICA
-    =====================================================
-    */
 
     function renderSongs() {
-
         const query = normalizeText(archiveSearch.value);
-
         songsContainer.replaceChildren();
 
-        let filteredSongs = songs.filter(function (song) {
-
-            const title = normalizeText(song.title);
-            const number = normalizeText(song.number);
-            const description = normalizeText(song.description);
-
-            return (
-                title.includes(query) ||
-                number.includes(query) ||
-                description.includes(query)
-            );
-
+        const filteredSongs = songs.filter(song => {
+            return normalizeText(song.title).includes(query) ||
+                normalizeText(song.number).includes(query) ||
+                normalizeText(song.description).includes(query);
         });
 
-        filteredSongs.sort(function (a, b) {
-
-            return String(a.title || "").localeCompare(
-                String(b.title || ""),
-                "it",
-                { sensitivity: "base" }
-            );
-
-        });
-
-        if (filteredSongs.length === 0) {
-
+        if (!filteredSongs.length) {
             const empty = document.createElement("p");
-
             empty.className = "cantemus-message";
-
-            empty.textContent = songs.length === 0
-                ? "L'archivio Cantemus non contiene ancora canti."
-                : "Nessun canto trovato nell'archivio.";
-
+            empty.textContent = songs.length
+                ? "Nessun canto trovato nell'archivio."
+                : "La raccolta Cantemus Domino non contiene ancora canti.";
             songsContainer.appendChild(empty);
-
             return;
-
         }
 
-        const groups = {};
+        const groups = new Map();
 
-        filteredSongs.forEach(function (song) {
+        filteredSongs.forEach(song => {
+            const section = getSongSection(song);
+            const key = section ? String(section.id) : "__senza_sezione__";
 
-            const title = String(song.title || "Senza titolo").trim();
-
-            const firstLetter = title.charAt(0).toUpperCase();
-
-            const letter = /[A-ZÀ-Ü]/i.test(firstLetter)
-                ? firstLetter
-                : "#";
-
-            if (!groups[letter]) {
-                groups[letter] = [];
+            if (!groups.has(key)) {
+                groups.set(key, {
+                    section: section,
+                    songs: []
+                });
             }
-
-            groups[letter].push(song);
-
+            groups.get(key).songs.push(song);
         });
 
-        Object.keys(groups).sort(function (a, b) {
+        const orderedGroups = Array.from(groups.values()).sort((a, b) => {
+            if (!a.section) return 1;
+            if (!b.section) return -1;
+            return Number(a.section.position || 0) -
+                Number(b.section.position || 0);
+        });
 
-            return a.localeCompare(b, "it");
-
-        }).forEach(function (letter) {
-
+        orderedGroups.forEach(groupData => {
             const group = document.createElement("section");
-
-            group.className = "archive-letter-group";
+            group.className = "archive-section-group";
 
             const heading = document.createElement("h2");
-
-            heading.className = "archive-letter-title";
-
-            heading.textContent = letter;
+            heading.className = "archive-section-title";
+            heading.textContent = groupData.section
+                ? groupData.section.title
+                : "Altri canti";
 
             const grid = document.createElement("div");
-
             grid.className = "archive-songs-grid";
 
-            groups[letter].forEach(function (song) {
+            groupData.songs.sort((a, b) =>
+                Number(a.position || 0) - Number(b.position || 0) ||
+                String(a.title || "").localeCompare(
+                    String(b.title || ""), "it",
+                    { sensitivity: "base" }
+                )
+            );
 
+            groupData.songs.forEach(song => {
                 grid.appendChild(createSongLink(song));
-
             });
 
-            group.appendChild(heading);
-            group.appendChild(grid);
-
+            group.append(heading, grid);
             songsContainer.appendChild(group);
-
         });
-
     }
 
-    /*
-    =====================================================
-    RICERCA ASSOCIA
-    =====================================================
-    */
-
     function searchAssocia() {
-
         const query = normalizeText(associaInput.value);
-
         associaResults.replaceChildren();
 
         if (!query) {
-
             const message = document.createElement("p");
-
             message.textContent = "Inserisci un numero o un titolo.";
-
             associaResults.appendChild(message);
-
             return;
-
         }
 
-        const results = songs.filter(function (song) {
-
+        const results = songs.filter(song => {
             const number = normalizeText(song.number);
             const title = normalizeText(song.title);
-
-            return (
-                number === query ||
-                title === query ||
-                number.includes(query) ||
-                title.includes(query)
-            );
-
+            return number === query || title === query ||
+                number.includes(query) || title.includes(query);
         });
 
-        if (results.length === 0) {
+        results.sort((a, b) =>
+            String(a.title || "").localeCompare(
+                String(b.title || ""), "it",
+                { sensitivity: "base" }
+            )
+        );
 
+        if (!results.length) {
             const message = document.createElement("p");
-
             message.textContent = "Nessun canto trovato.";
-
             associaResults.appendChild(message);
-
             return;
-
         }
 
-        results.sort(function (a, b) {
-
-            return String(a.title || "").localeCompare(
-                String(b.title || ""),
-                "it",
-                { sensitivity: "base" }
-            );
-
-        });
-
-        results.forEach(function (song) {
-
-            const section = getSongSection(song);
-
+        results.forEach(song => {
             const link = document.createElement("a");
-
             link.className = "associa-result";
-
             link.href = "cantemus-dettaglio.html?canto=" +
                 encodeURIComponent(song.id);
 
             const title = document.createElement("strong");
-
             title.textContent =
                 (song.number ? song.number + " · " : "") +
                 (song.title || "Canto senza titolo");
 
             const detail = document.createElement("small");
-
+            const section = getSongSection(song);
             detail.textContent = section
                 ? section.title
                 : "Cantemus Domino";
 
-            link.appendChild(title);
-            link.appendChild(detail);
-
+            link.append(title, detail);
             associaResults.appendChild(link);
-
         });
-
     }
 
-    /*
-    =====================================================
-    EVENTI
-    =====================================================
-    */
+    async function loadCantemusData() {
+        try {
+            const response = await fetch(DATA_URL, { cache: "no-store" });
+            if (!response.ok) {
+                throw new Error("File archivio-musicale.json non trovato.");
+            }
+
+            const data = await response.json();
+
+            sections = (Array.isArray(data.sections) ? data.sections : [])
+                .filter(section =>
+                    String(section.collectionId) === COLLECTION_ID
+                );
+
+            const allSongs = Array.isArray(data.songs) ? data.songs : [];
+            const allPlacements = Array.isArray(data.placements)
+                ? data.placements
+                : [];
+
+            placements = allPlacements.filter(placement =>
+                String(placement.collectionId) === COLLECTION_ID
+            );
+
+            const songIds = new Set(
+                placements.map(placement => String(placement.songId))
+            );
+
+            songs = allSongs
+                .filter(song => songIds.has(String(song.id)))
+                .map(song => {
+                    const placement = placements.find(item =>
+                        String(item.songId) === String(song.id)
+                    );
+                    return {
+                        ...song,
+                        position: placement ? placement.position : 0
+                    };
+                });
+
+            renderSongs();
+        } catch (error) {
+            console.error("Errore Cantemus Domino:", error);
+            songsContainer.innerHTML = "";
+            const message = document.createElement("p");
+            message.className = "cantemus-message";
+            message.textContent =
+                "Non è stato possibile caricare i canti. " +
+                "Verifica che data/archivio-musicale.json sia presente.";
+            songsContainer.appendChild(message);
+        }
+    }
 
     associaButton.addEventListener("click", searchAssocia);
-
-    associaInput.addEventListener("keydown", function (event) {
-
-        if (event.key === "Enter") {
-            searchAssocia();
-        }
-
+    associaInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") searchAssocia();
     });
-
     archiveSearch.addEventListener("input", renderSongs);
 
-    /*
-    =====================================================
-    AVVIO
-    =====================================================
-    */
-
     loadCantemusData();
-
 });
 </script>
-
 </body>
 </html>

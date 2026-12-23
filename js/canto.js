@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async function () {
 
     const songDetail = document.getElementById("song-detail");
@@ -15,6 +16,51 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "'": "&#039;"
             }[char];
         });
+    }
+
+    async function loadSong() {
+
+        // 1. Cerca nel nuovo archivio musicale
+        try {
+            const response = await fetch("data/archivio-musicale.json");
+
+            if (response.ok) {
+                const archive = await response.json();
+
+                const songs = Array.isArray(archive.songs)
+                    ? archive.songs
+                    : [];
+
+                const song = songs.find(
+                    item => String(item.id) === songId
+                );
+
+                if (song) return song;
+            }
+
+        } catch (error) {
+            console.warn("Nuovo archivio non disponibile:", error);
+        }
+
+        // 2. Se non trovato, cerca nel vecchio archivio del Libretto
+        try {
+            const response = await fetch("data/songs.json");
+
+            if (response.ok) {
+                const songs = await response.json();
+
+                if (Array.isArray(songs)) {
+                    return songs.find(
+                        item => String(item.id) === songId
+                    ) || null;
+                }
+            }
+
+        } catch (error) {
+            console.warn("Vecchio archivio non disponibile:", error);
+        }
+
+        return null;
     }
 
     function getUploadUrl(filename) {
@@ -45,16 +91,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     function renderMaterial(material) {
         const filename = material.stored_name || "";
-        const hasFile = Boolean(filename);
-        const type = getMaterialType(material);
         const title = escapeHTML(material.original_name || "Materiale");
         const category = escapeHTML(material.category || "");
 
-        if (!hasFile) {
-            return "";
-        }
+        if (!filename) return "";
 
         const url = getUploadUrl(filename);
+        const type = getMaterialType(material);
 
         if (type === "audio") {
             return `
@@ -99,6 +142,25 @@ document.addEventListener("DOMContentLoaded", async function () {
         `;
     }
 
+    function renderImage(image) {
+        if (!image || !image.data) return "";
+
+        const title = escapeHTML(
+            image.original_name || "Immagine del canto"
+        );
+
+        return `
+            <figure class="song-image">
+                <img
+                    src="${image.data}"
+                    alt="${title}"
+                    loading="lazy"
+                >
+                <figcaption>${title}</figcaption>
+            </figure>
+        `;
+    }
+
     function addStyles() {
         if (document.getElementById("song-detail-styles")) return;
 
@@ -134,12 +196,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
             .song-lyrics,
-            .song-materials {
+            .song-materials,
+            .song-images {
                 margin-top: 36px;
             }
 
             .song-lyrics > h2,
-            .song-materials > h2 {
+            .song-materials > h2,
+            .song-images > h2 {
                 font-size: 1.4rem;
                 margin-bottom: 20px;
             }
@@ -251,6 +315,37 @@ document.addEventListener("DOMContentLoaded", async function () {
                 font-size: 1.2rem;
             }
 
+            .song-images-list {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .song-image {
+                width: 100%;
+                margin: 0;
+                padding: 14px;
+                border: 1px solid #eae7e0;
+                border-radius: 12px;
+                background: #fff;
+            }
+
+            .song-image img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: none;
+                object-fit: contain;
+                border-radius: 8px;
+            }
+
+            .song-image figcaption {
+                color: #89857d;
+                font-size: 0.82rem;
+                margin-top: 10px;
+                overflow-wrap: anywhere;
+            }
+
             @media (max-width: 600px) {
                 .lyric-part {
                     padding: 18px;
@@ -265,6 +360,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                     width: 42px;
                     height: 42px;
                 }
+
+                .song-image {
+                    padding: 8px;
+                }
             }
         `;
 
@@ -277,17 +376,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     try {
-        const response = await fetch("data/songs.json");
-
-        if (!response.ok) {
-            throw new Error("Impossibile caricare l'archivio.");
-        }
-
-        const songs = await response.json();
-        const song = songs.find(item => String(item.id) === songId);
+        const song = await loadSong();
 
         if (!song) {
-            songDetail.innerHTML = "<h2>Canto non trovato</h2>";
+            songDetail.innerHTML = `
+                <h2>Canto non trovato</h2>
+                <p>Il canto richiesto non è presente negli archivi.</p>
+            `;
             return;
         }
 
@@ -305,11 +400,18 @@ document.addEventListener("DOMContentLoaded", async function () {
             .filter(Boolean)
             .join("");
 
+        const imagesHTML = (song.images || [])
+            .map(renderImage)
+            .filter(Boolean)
+            .join("");
+
         songDetail.innerHTML = `
             <section class="song-detail-header">
-                <p class="eyebrow">ARCHIVIO CANTI</p>
-                <h1>${escapeHTML(song.title)}</h1>
-                ${song.description ? `<p>${escapeHTML(song.description)}</p>` : ""}
+                <p class="eyebrow">SACRED MUSIC LIBRARY</p>
+                <h1>${escapeHTML(song.title || "Canto senza titolo")}</h1>
+                ${song.description
+                    ? `<p>${escapeHTML(song.description)}</p>`
+                    : ""}
             </section>
 
             <section class="song-lyrics">
@@ -318,6 +420,15 @@ document.addEventListener("DOMContentLoaded", async function () {
                     ${partsHTML || "<p>Nessun testo disponibile.</p>"}
                 </div>
             </section>
+
+            ${imagesHTML ? `
+                <section class="song-images">
+                    <h2>Immagini</h2>
+                    <div class="song-images-list">
+                        ${imagesHTML}
+                    </div>
+                </section>
+            ` : ""}
 
             ${materialsHTML ? `
                 <section class="song-materials">
