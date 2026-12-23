@@ -4,62 +4,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Componi ed esporta la scaletta musicale della celebrazione con Sacred Music Library.">
-
+    <meta name="description" content="Gestisci e componi le scalette musicali delle celebrazioni.">
     <title>Scalette della Messa · Sacred Music Library</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 
     <style>
         .schedule-page {
-            max-width: 1250px;
+            max-width: 1150px;
         }
 
         .schedule-intro {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 38px;
         }
 
         .schedule-intro h1 {
             font-family: 'Cormorant Garamond', serif;
             color: var(--bordeaux);
             font-size: clamp(38px, 5vw, 55px);
-            line-height: 1.15;
             margin: 10px 0;
         }
 
-        .schedule-intro > p:last-child {
+        .schedule-intro p:last-child {
             color: var(--muted);
             font-size: 14px;
         }
 
-        .schedule-panel {
+        /* SCHERMATA INIZIALE */
+
+        .schedule-home {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .home-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 235px;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .home-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(53,16,29,.07);
+        }
+
+        .home-card-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f0e9;
+            color: var(--bordeaux);
+            border-radius: 10px;
+            margin-bottom: 19px;
+        }
+
+        .home-card-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .home-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--bordeaux);
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .home-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .home-card-button {
+            margin-top: auto;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            min-height: 45px;
+            padding: 11px 18px;
+            border-radius: 6px;
+            border: 1px solid var(--bordeaux);
+            background: var(--bordeaux);
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .home-card-button:hover {
+            background: var(--bordeaux-light);
+        }
+
+        .home-card-button.secondary {
+            background: white;
+            color: var(--bordeaux);
+        }
+
+        .home-card-button.secondary:hover {
+            background: #faf5f0;
+        }
+
+        /* SEZIONI INTERNE */
+
+        .schedule-section {
+            display: none;
+            margin-bottom: 35px;
+        }
+
+        .schedule-section.active {
+            display: block;
+        }
+
+        .section-panel {
             background: white;
             border: 1px solid var(--border);
             border-top: 4px solid var(--gold);
             border-radius: 10px;
             padding: 28px;
-            margin-bottom: 30px;
+            margin-bottom: 22px;
         }
 
-        .schedule-panel-title {
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
             font-family: 'Cormorant Garamond', serif;
             color: var(--bordeaux);
             font-size: 31px;
-            margin-bottom: 8px;
+            margin: 0;
         }
 
-        .schedule-panel-description {
+        .section-heading p {
             color: var(--muted);
             font-size: 12px;
-            margin-bottom: 22px;
+            margin-top: 5px;
         }
+
+        .back-button {
+            background: white;
+            color: var(--bordeaux);
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: #faf5f0;
+        }
+
+        /* ARCHIVIO */
+
+        .saved-schedule-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .saved-schedule-item {
+            background: #fcfaf7;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 19px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .saved-schedule-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--bordeaux);
+            margin: 0 0 6px;
+        }
+
+        .saved-schedule-info p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .saved-schedule-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: auto;
+        }
+
+        .saved-schedule-actions button {
+            flex: 1;
+            min-width: 75px;
+            padding: 9px 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: white;
+            color: var(--bordeaux);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .saved-schedule-actions button:hover {
+            background: var(--bordeaux);
+            color: white;
+        }
+
+        .saved-schedule-actions button.delete {
+            color: #b52d35;
+        }
+
+        .saved-schedule-actions button.delete:hover {
+            background: #b52d35;
+            color: white;
+        }
+
+        .saved-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 38px 20px;
+            background: #faf7f2;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* COMPOSITORE */
 
         .celebration-grid {
             display: grid;
@@ -107,7 +304,7 @@
             padding: 19px;
             margin: 0;
             min-width: 0;
-            box-shadow: 0 3px 12px rgba(53, 16, 29, 0.04);
+            box-shadow: 0 3px 12px rgba(53,16,29,.04);
         }
 
         .schedule-page .moment-heading {
@@ -260,24 +457,13 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-            min-height: 48px;
-            padding: 13px 23px;
+            min-height: 46px;
+            padding: 12px 20px;
             border-radius: 6px;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: background .2s, transform .2s;
-        }
-
-        .schedule-export-button:hover {
-            transform: translateY(-2px);
-        }
-
-        .schedule-export-button svg {
-            width: 19px;
-            height: 19px;
-            flex-shrink: 0;
         }
 
         #export-word {
@@ -286,18 +472,10 @@
             border: 1px solid var(--bordeaux);
         }
 
-        #export-word:hover {
-            background: var(--bordeaux-light);
-        }
-
         #export-pdf {
             background: white;
             color: #b52d35;
             border: 1px solid #b52d35;
-        }
-
-        #export-pdf:hover {
-            background: #fff1f1;
         }
 
         #edit-schedule {
@@ -306,47 +484,44 @@
             border: 1px solid #92702e;
         }
 
-        #edit-schedule:hover {
-            background: #faf5e9;
+        #save-schedule {
+            background: var(--bordeaux);
+            color: white;
+            border: 1px solid var(--bordeaux);
         }
 
-        .schedule-export-button:disabled {
-            opacity: .6;
-            cursor: wait;
-            transform: none;
-        }
-
-        #export-message {
+        #export-message,
+        #save-message {
             width: 100%;
             color: var(--bordeaux);
             font-size: 12px;
             margin-top: 8px;
         }
 
-        @media (max-width: 1000px) {
+        @media (max-width: 850px) {
             .schedule-page #schedule-builder {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 650px) {
+            .schedule-home,
+            .saved-schedule-list,
             .schedule-page #schedule-builder,
             .celebration-grid {
                 grid-template-columns: 1fr;
             }
 
-            .schedule-panel {
-                padding: 18px;
-            }
+            .home-card { padding: 23px; }
+
+            .section-panel { padding: 18px; }
 
             .schedule-export-actions {
                 flex-direction: column;
                 align-items: stretch;
             }
 
-            .schedule-export-button {
-                width: 100%;
-            }
+            .schedule-export-button { width: 100%; }
         }
     </style>
 </head>
@@ -355,7 +530,6 @@
 
 <header class="site-header">
     <div class="header-inner">
-
         <a href="index.html" class="brand">
             <span class="brand-symbol">♫</span>
             <span class="brand-text">
@@ -369,7 +543,6 @@
             <a href="scalette.html" aria-current="page">Scalette della Messa</a>
             <a href="turni.html">Turni animazione</a>
         </nav>
-
     </div>
 </header>
 
@@ -377,152 +550,197 @@
 
     <section class="schedule-intro">
         <p class="eyebrow">AREA ORGANIZZATIVA</p>
-
         <h1>Scalette della Messa</h1>
-
         <p>
-            Seleziona i canti dalle raccolte disponibili,
-            organizza strofe e ritornelli
-            ed esporta la scaletta nel formato desiderato.
+            Organizza le celebrazioni, consulta le scalette salvate
+            e prepara nuove composizioni musicali.
         </p>
     </section>
 
-    <!-- CELEBRAZIONE -->
+    <!-- SCHERMATA PRINCIPALE -->
 
-    <section class="schedule-panel">
+    <section id="schedule-home" class="schedule-home">
 
-        <h2 class="schedule-panel-title">
-            01 · La celebrazione
-        </h2>
-
-        <p class="schedule-panel-description">
-            Inserisci il titolo e la data della Messa.
-        </p>
-
-        <div class="celebration-grid">
-
-            <div class="celebration-field">
-                <label for="celebration-title">
-                    Titolo della celebrazione
-                </label>
-
-                <input
-                    type="text"
-                    id="celebration-title"
-                    placeholder="Es. III Domenica di Avvento"
-                >
+        <article class="home-card">
+            <div class="home-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+                    <path d="M4 5.5v12M8 7h8M8 11h8M8 15h5"/>
+                </svg>
             </div>
 
-            <div class="celebration-field">
-                <label for="celebration-date">
-                    Data
-                </label>
+            <h2>Scalette create in precedenza</h2>
 
-                <input type="date" id="celebration-date">
+            <p>
+                Consulta l'archivio delle celebrazioni già preparate.
+                Apri una scaletta per visualizzarla, modificarla,
+                esportarla o eliminarla.
+            </p>
+
+            <button type="button" class="home-card-button"
+                    id="open-archive">
+                Apri archivio
+                <span>→</span>
+            </button>
+        </article>
+
+        <article class="home-card">
+            <div class="home-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
             </div>
 
+            <h2>Crea una nuova scaletta</h2>
+
+            <p>
+                Prepara una nuova celebrazione scegliendo i canti,
+                organizzando strofe e ritornelli e componendo
+                la sequenza musicale della Messa.
+            </p>
+
+            <button type="button" class="home-card-button secondary"
+                    id="open-composer">
+                Crea scaletta
+                <span>→</span>
+            </button>
+        </article>
+
+    </section>
+
+    <!-- ARCHIVIO DELLE SCALETTE -->
+
+    <section id="archive-section" class="schedule-section">
+
+        <div class="section-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Scalette salvate</h2>
+                    <p>Le tue composizioni precedenti.</p>
+                </div>
+
+                <button type="button" class="back-button"
+                        id="back-from-archive">
+                    ← Indietro
+                </button>
+            </div>
+
+            <div id="saved-schedule-list" class="saved-schedule-list">
+                <div class="saved-empty">
+                    Caricamento delle scalette salvate...
+                </div>
+            </div>
         </div>
 
     </section>
 
-    <!-- COMPOSIZIONE SCALETTA -->
+    <!-- COMPOSITORE -->
 
-    <section class="schedule-panel">
+    <section id="composer-section" class="schedule-section">
 
-        <h2 class="schedule-panel-title">
-            02 · Componi la scaletta
-        </h2>
+        <div class="section-panel">
+            <div class="section-heading">
+                <div>
+                    <h2 id="composer-heading">Nuova scaletta</h2>
+                    <p>
+                        Seleziona i canti e organizza i momenti
+                        della celebrazione.
+                    </p>
+                </div>
 
-        <p class="schedule-panel-description">
-            Seleziona una raccolta e scegli un canto
-            per ciascun momento della Messa.
-            Aggiungi strofe e ritornelli nell'ordine desiderato.
-        </p>
-
-        <div id="schedule-builder">
-            <div class="empty-state">
-                <h2>Caricamento dei canti...</h2>
-                <p>Attendi qualche istante.</p>
+                <button type="button" class="back-button"
+                        id="back-from-composer">
+                    ← Indietro
+                </button>
             </div>
         </div>
 
-    </section>
+        <section class="section-panel">
+            <h2 class="section-heading">
+                <span>La celebrazione</span>
+            </h2>
 
-    <!-- ESPORTAZIONE -->
+            <p class="schedule-panel-description">
+                Inserisci il titolo e la data della Messa.
+            </p>
 
-    <section class="schedule-panel">
+            <div class="celebration-grid">
+                <div class="celebration-field">
+                    <label for="celebration-title">
+                        Titolo della celebrazione
+                    </label>
+                    <input type="text" id="celebration-title"
+                           placeholder="Es. III Domenica di Avvento">
+                </div>
 
-        <h2 class="schedule-panel-title">
-            03 · Esporta la scaletta
-        </h2>
+                <div class="celebration-field">
+                    <label for="celebration-date">Data</label>
+                    <input type="date" id="celebration-date">
+                </div>
+            </div>
+        </section>
 
-        <p class="schedule-panel-description">
-            Esporta la scaletta in Word o PDF,
-            oppure aprila per modificarne il contenuto.
-        </p>
+        <section class="section-panel">
+            <h2 class="section-heading">
+                <span>Componi la scaletta</span>
+            </h2>
 
-        <div class="schedule-export-actions">
+            <p class="schedule-panel-description">
+                Seleziona una raccolta e scegli un canto per ciascun
+                momento della Messa. Aggiungi strofe e ritornelli
+                nell'ordine desiderato.
+            </p>
 
-            <button
-                id="export-word"
-                type="button"
-                class="schedule-export-button"
-            >
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <path d="M14 2v6h6"/>
-                    <path d="M8 13l2 5 2-5 2 5 2-5"/>
-                </svg>
-                Esporta Word
-            </button>
+            <div id="schedule-builder">
+                <div class="empty-state">
+                    <h2>Caricamento dei canti...</h2>
+                    <p>Attendi qualche istante.</p>
+                </div>
+            </div>
+        </section>
 
-            <button
-                id="export-pdf"
-                type="button"
-                class="schedule-export-button"
-            >
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <path d="M14 2v6h6"/>
-                    <path d="M8 16h1.5a1.5 1.5 0 0 0 0-3H8v5"/>
-                    <path d="M14 18v-5h1a2.5 2.5 0 0 1 0 5z"/>
-                </svg>
-                Esporta PDF
-            </button>
+        <section class="section-panel">
+            <h2 class="section-heading">
+                <span>Salva ed esporta</span>
+            </h2>
 
-            <button
-                id="edit-schedule"
-                type="button"
-                class="schedule-export-button"
-            >
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.8"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M12 20h9"/>
-                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-                </svg>
-                Modifica
-            </button>
+            <p class="schedule-panel-description">
+                Salva la composizione nell'archivio oppure esportala
+                in Word o PDF.
+            </p>
 
-            <p id="export-message" aria-live="polite"></p>
+            <div class="schedule-export-actions">
 
-        </div>
+                <button id="save-schedule" type="button"
+                        class="schedule-export-button">
+                    Salva scaletta
+                </button>
+
+                <button id="export-word" type="button"
+                        class="schedule-export-button">
+                    Esporta Word
+                </button>
+
+                <button id="export-pdf" type="button"
+                        class="schedule-export-button">
+                    Esporta PDF
+                </button>
+
+                <button id="edit-schedule" type="button"
+                        class="schedule-export-button">
+                    Modifica documento
+                </button>
+
+                <p id="save-message" aria-live="polite"></p>
+                <p id="export-message" aria-live="polite"></p>
+
+            </div>
+        </section>
 
     </section>
 
@@ -532,38 +750,57 @@
     <p>Sacred Music Library · Archivio Canti Liturgici</p>
 </footer>
 
-<!-- Librerie per l'esportazione -->
-
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-<!-- Gestione della composizione -->
-
-<script src="js/scalette.js?v=6"></script>
-
-<!-- Esportazione Word e PDF -->
-
+<script src="js/scalette.js?v=7"></script>
 <script src="js/esporta-scaletta.js?v=2"></script>
-
-<!-- Apertura editor con salvataggio automatico -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
-    const editButton = document.getElementById("edit-schedule");
-    const message = document.getElementById("export-message");
+    const home = document.getElementById("schedule-home");
+    const archive = document.getElementById("archive-section");
+    const composer = document.getElementById("composer-section");
 
-    if (!editButton) return;
+    function showSection(section) {
+        home.style.display = section === "home" ? "grid" : "none";
+        archive.classList.toggle("active", section === "archive");
+        composer.classList.toggle("active", section === "composer");
+    }
+
+    document.getElementById("open-archive").addEventListener("click", function () {
+        showSection("archive");
+
+        if (typeof window.renderSavedSchedules === "function") {
+            window.renderSavedSchedules();
+        }
+    });
+
+    document.getElementById("open-composer").addEventListener("click", function () {
+        showSection("composer");
+
+        if (typeof window.startNewSchedule === "function") {
+            window.startNewSchedule();
+        }
+    });
+
+    document.getElementById("back-from-archive").addEventListener("click", function () {
+        showSection("home");
+    });
+
+    document.getElementById("back-from-composer").addEventListener("click", function () {
+        showSection("home");
+    });
+
+    const editButton = document.getElementById("edit-schedule");
+    const message = document.getElementById("save-message");
 
     editButton.addEventListener("click", function () {
-
         if (typeof window.getCurrentSchedule !== "function") {
-            if (message) {
-                message.textContent =
-                    "Attendi il caricamento dei canti prima di modificare la scaletta.";
-            }
+            message.textContent =
+                "Attendi il caricamento dei canti prima di modificare la scaletta.";
             return;
         }
 
@@ -579,10 +816,8 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (!hasContent) {
-                if (message) {
-                    message.textContent =
-                        "Inserisci almeno un momento nella scaletta prima di modificarla.";
-                }
+                message.textContent =
+                    "Inserisci almeno un momento nella scaletta prima di modificarla.";
                 return;
             }
 
@@ -595,11 +830,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } catch (error) {
             console.error("Errore apertura editor:", error);
-
-            if (message) {
-                message.textContent =
-                    "Impossibile salvare la scaletta. Riprova.";
-            }
+            message.textContent =
+                "Impossibile aprire la scaletta. Riprova.";
         }
     });
 });

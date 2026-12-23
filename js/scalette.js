@@ -3,12 +3,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     "use strict";
 
     const container = document.getElementById("schedule-builder");
-    const exportButton = document.getElementById("export-word");
     const saveButton = document.getElementById("save-schedule");
 
     if (!container) return;
 
     const CURRENT_KEY = "sml_current_schedule";
+    const ARCHIVE_KEY = "sml_schedules_archive_v1";
+    const MIGRATION_KEY = "sml_schedules_archive_migrated_v1";
 
     const standardMoments = [
         "Ingresso", "Kyrie", "Gloria", "Salmo",
@@ -22,19 +23,37 @@ document.addEventListener("DOMContentLoaded", async function () {
     let collections = [];
     let ready = false;
     let nextCustomId = 1;
+    let activeScheduleId = null;
 
-    let state = standardMoments.map((moment, index) => ({
-        uid: "standard-" + index,
-        index,
-        moment,
-        isCustom: false,
-        source: "all",
-        songId: "",
-        search: "",
-        selectedParts: [],
-        includeTitle: false,
-        open: index === 0
-    }));
+    let state = createEmptyState();
+
+    // =========================================
+    // STATO INIZIALE
+    // =========================================
+
+    function createEmptyState() {
+        return standardMoments.map((moment, index) => ({
+            uid: "standard-" + index,
+            index,
+            moment,
+            isCustom: false,
+            source: "all",
+            songId: "",
+            search: "",
+            selectedParts: [],
+            includeTitle: false,
+            open: index === 0
+        }));
+    }
+
+    function createId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            return window.crypto.randomUUID();
+        }
+
+        return "schedule-" + Date.now() + "-" +
+            Math.random().toString(36).slice(2, 10);
+    }
 
     // =========================================
     // STILE
@@ -224,6 +243,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             font-size: 13px;
             color: #71676a;
             white-space: pre-line;
+            overflow-wrap: anywhere;
         }
 
         .part-add {
@@ -344,6 +364,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             grid-column: 1 / -1;
             padding: 20px;
             color: #8c243a;
+        }
+
+        .archive-card {
+            min-width: 0;
+        }
+
+        .archive-card-preview {
+            color: #806b72;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .archive-card-actions button {
+            min-height: 36px;
         }
 
         @media (max-width: 900px) {
@@ -500,7 +535,252 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // CARICAMENTO ARCHIVI
+    // ARCHIVIO MULTIPLO
+    // =========================================
+
+    function getSavedSchedules() {
+        try {
+            const raw = localStorage.getItem(ARCHIVE_KEY);
+
+            if (!raw) return [];
+
+            const parsed = JSON.parse(raw);
+
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error("Errore lettura archivio scalette:", error);
+            return [];
+        }
+    }
+
+    function writeSavedSchedules(schedules) {
+        localStorage.setItem(ARCHIVE_KEY, JSON.stringify(schedules));
+    }
+
+    function hasScheduleContent(schedule) {
+        if (!schedule || !Array.isArray(schedule.moments)) {
+            return false;
+        }
+
+        return schedule.moments.some(item =>
+            item &&
+            (
+                Boolean(item.songId) ||
+                item.includeTitle === true
+            )
+        );
+    }
+
+    function migrateOldSchedule() {
+        if (localStorage.getItem(MIGRATION_KEY) === "1") {
+            return;
+        }
+
+        let oldSchedule = null;
+
+        try {
+            const raw = localStorage.getItem(CURRENT_KEY);
+
+            if (raw) {
+                oldSchedule = JSON.parse(raw);
+            }
+        } catch (error) {
+            console.error("Errore lettura vecchia scaletta:", error);
+        }
+
+        const schedules = getSavedSchedules();
+
+        if (hasScheduleContent(oldSchedule)) {
+            const alreadyPresent = schedules.some(schedule =>
+                schedule.legacy === true
+            );
+
+            if (!alreadyPresent) {
+                schedules.push({
+                    id: createId(),
+                    title: String(oldSchedule.title || "").trim() ||
+                        "Scaletta precedente",
+                    date: oldSchedule.date || "",
+                    moments: oldSchedule.moments,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    legacy: true
+                });
+
+                writeSavedSchedules(schedules);
+            }
+        }
+
+        localStorage.setItem(MIGRATION_KEY, "1");
+    }
+
+    function getScheduleTitle(schedule) {
+        return String(schedule.title || "").trim() ||
+            "Celebrazione senza titolo";
+    }
+
+    function formatScheduleDate(dateValue) {
+        if (!dateValue) return "Data non specificata";
+
+        const parts = String(dateValue).split("-");
+
+        if (parts.length === 3) {
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        return String(dateValue);
+    }
+
+    function getSchedulePreview(schedule) {
+        const moments = Array.isArray(schedule.moments)
+            ? schedule.moments
+            : [];
+
+        const selected = moments.filter(item =>
+            item && (item.songId || item.includeTitle)
+        );
+
+        if (!selected.length) {
+            return "Nessun canto inserito.";
+        }
+
+        const names = selected.slice(0, 3).map(item =>
+            String(item.moment || "Momento")
+        );
+
+        let preview = names.join(" · ");
+
+        if (selected.length > 3) {
+            preview += ` · +${selected.length - 3} altri`;
+        }
+
+        return preview;
+    }
+
+    function showSaveMessage(message, isError = false) {
+        const element = document.getElementById("save-message");
+
+        if (!element) return;
+
+        element.textContent = message;
+        element.style.color = isError ? "#b00020" : "#511629";
+    }
+
+    // =========================================
+    // VISUALIZZAZIONE ARCHIVIO
+    // =========================================
+
+    window.renderSavedSchedules = function () {
+        const list = document.getElementById("saved-schedule-list");
+
+        if (!list) return;
+
+        const schedules = getSavedSchedules()
+            .slice()
+            .sort((a, b) =>
+                String(b.updatedAt || b.createdAt || "")
+                    .localeCompare(String(a.updatedAt || a.createdAt || ""))
+            );
+
+        if (!schedules.length) {
+            list.innerHTML = `
+                <div class="saved-empty">
+                    <strong>Non hai ancora salvato nessuna scaletta.</strong>
+                    <p>
+                        Crea una nuova scaletta e premi
+                        "Salva scaletta" per inserirla qui.
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = schedules.map(schedule => `
+            <article class="saved-schedule-item archive-card"
+                data-schedule-id="${escapeHTML(schedule.id)}">
+
+                <div class="saved-schedule-info">
+                    <h3>${escapeHTML(getScheduleTitle(schedule))}</h3>
+
+                    <p>
+                        ${escapeHTML(formatScheduleDate(schedule.date))}
+                    </p>
+                </div>
+
+                <p class="archive-card-preview">
+                    ${escapeHTML(getSchedulePreview(schedule))}
+                </p>
+
+                <div class="saved-schedule-actions archive-card-actions">
+                    <button type="button" data-archive-action="open">
+                        Apri
+                    </button>
+
+                    <button type="button" data-archive-action="delete"
+                        class="delete">
+                        Elimina
+                    </button>
+                </div>
+            </article>
+        `).join("");
+    };
+
+    const archiveList = document.getElementById("saved-schedule-list");
+
+    if (archiveList) {
+        archiveList.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-archive-action]");
+
+            if (!button) return;
+
+            const card = button.closest("[data-schedule-id]");
+
+            if (!card) return;
+
+            const scheduleId = card.dataset.scheduleId;
+            const action = button.dataset.archiveAction;
+
+            if (action === "open") {
+                openSavedSchedule(scheduleId);
+                return;
+            }
+
+            if (action === "delete") {
+                deleteSavedSchedule(scheduleId);
+            }
+        });
+    }
+
+    function deleteSavedSchedule(scheduleId) {
+        const schedules = getSavedSchedules();
+        const schedule = schedules.find(item =>
+            String(item.id) === String(scheduleId)
+        );
+
+        if (!schedule) return;
+
+        const confirmed = window.confirm(
+            `Vuoi eliminare la scaletta "${getScheduleTitle(schedule)}"?\n\n` +
+            "Questa operazione non può essere annullata."
+        );
+
+        if (!confirmed) return;
+
+        const updated = schedules.filter(item =>
+            String(item.id) !== String(scheduleId)
+        );
+
+        writeSavedSchedules(updated);
+
+        if (activeScheduleId === scheduleId) {
+            activeScheduleId = null;
+        }
+
+        window.renderSavedSchedules();
+    }
+
+    // =========================================
+    // CARICAMENTO ARCHIVI CANTI
     // =========================================
 
     async function loadData() {
@@ -689,6 +969,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         return item.selectedParts.map((partIndex, position) => {
             const part = song.parts[Number(partIndex)];
+
             if (!part) return "";
 
             return `
@@ -972,7 +1253,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // DATI PER L'ESPORTAZIONE E IL SALVATAGGIO
+    // DATI DELLA SCALLETTA CORRENTE
     // =========================================
 
     window.getCurrentSchedule = function () {
@@ -1008,25 +1289,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =========================================
-    // RIPRISTINO DELLA COMPOSIZIONE PRECEDENTE
+    // CARICAMENTO DI UNA SCALLETTA NELL'EDITOR
     // =========================================
 
-    function restoreSavedSchedule() {
-        let saved;
-
-        try {
-            const raw = localStorage.getItem(CURRENT_KEY);
-
-            if (!raw) return;
-
-            saved = JSON.parse(raw);
-        } catch (error) {
-            console.error("Impossibile leggere la scaletta salvata:", error);
-            return;
-        }
-
-        if (!saved || !Array.isArray(saved.moments) || !saved.moments.length) {
-            return;
+    function restoreScheduleData(saved) {
+        if (!saved || !Array.isArray(saved.moments)) {
+            return false;
         }
 
         const restoredState = saved.moments
@@ -1034,15 +1302,18 @@ document.addEventListener("DOMContentLoaded", async function () {
             .map((item, index) => {
                 let source = String(item.source || "all");
 
-                if (
-                    source.startsWith("collection-") &&
-                    (
-                        !Number.isInteger(Number(source.replace("collection-", ""))) ||
-                        Number(source.replace("collection-", "")) < 0 ||
-                        Number(source.replace("collection-", "")) >= collections.length
-                    )
-                ) {
-                    source = "all";
+                if (source.startsWith("collection-")) {
+                    const collectionIndex = Number(
+                        source.replace("collection-", "")
+                    );
+
+                    if (
+                        !Number.isInteger(collectionIndex) ||
+                        collectionIndex < 0 ||
+                        collectionIndex >= collections.length
+                    ) {
+                        source = "all";
+                    }
                 }
 
                 if (source === "cantemus" && !cantemusSongs.length) {
@@ -1052,7 +1323,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                 const restoredItem = {
                     uid: String(item.uid || "restored-" + index),
                     index,
-                    moment: String(item.moment || standardMoments[index] || "Momento"),
+                    moment: String(
+                        item.moment || standardMoments[index] || "Momento"
+                    ),
                     isCustom: Boolean(item.isCustom),
                     source,
                     songId: item.songId === null || item.songId === undefined
@@ -1066,7 +1339,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                     open: index === 0
                 };
 
-                const song = getSong(restoredItem.source, restoredItem.songId);
+                const song = getSong(
+                    restoredItem.source,
+                    restoredItem.songId
+                );
 
                 if (!song) {
                     restoredItem.songId = "";
@@ -1083,19 +1359,21 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return restoredItem;
             });
 
-        if (restoredState.length) {
-            state = restoredState;
+        if (!restoredState.length) {
+            return false;
         }
+
+        state = restoredState;
 
         const titleInput = document.getElementById("celebration-title");
         const dateInput = document.getElementById("celebration-date");
 
-        if (titleInput && saved.title !== undefined) {
-            titleInput.value = saved.title;
+        if (titleInput) {
+            titleInput.value = saved.title || "";
         }
 
-        if (dateInput && saved.date !== undefined) {
-            dateInput.value = saved.date;
+        if (dateInput) {
+            dateInput.value = saved.date || "";
         }
 
         const customNumbers = state
@@ -1106,7 +1384,170 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         nextCustomId = Math.max(0, ...customNumbers) + 1;
 
-        console.log("Composizione precedente ripristinata.");
+        render();
+
+        return true;
+    }
+
+    // =========================================
+    // APERTURA DI UNA SCALETTA SALVATA
+    // =========================================
+
+    function openSavedSchedule(scheduleId) {
+        const schedules = getSavedSchedules();
+
+        const schedule = schedules.find(item =>
+            String(item.id) === String(scheduleId)
+        );
+
+        if (!schedule) {
+            alert("La scaletta selezionata non è stata trovata.");
+            return;
+        }
+
+        if (!restoreScheduleData(schedule)) {
+            alert("Non è stato possibile caricare questa scaletta.");
+            return;
+        }
+
+        activeScheduleId = String(schedule.id);
+
+        localStorage.setItem(
+            CURRENT_KEY,
+            JSON.stringify(window.getCurrentSchedule())
+        );
+
+        const heading = document.getElementById("composer-heading");
+
+        if (heading) {
+            heading.textContent = "Modifica scaletta";
+        }
+
+        const home = document.getElementById("schedule-home");
+        const archive = document.getElementById("archive-section");
+        const composer = document.getElementById("composer-section");
+
+        if (home) home.style.display = "none";
+        if (archive) archive.classList.remove("active");
+        if (composer) composer.classList.add("active");
+
+        showSaveMessage(
+            "Stai modificando: " + getScheduleTitle(schedule)
+        );
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================
+    // NUOVA SCALETTA
+    // =========================================
+
+    window.startNewSchedule = function () {
+        if (!ready) return;
+
+        activeScheduleId = null;
+        state = createEmptyState();
+        nextCustomId = 1;
+
+        const titleInput = document.getElementById("celebration-title");
+        const dateInput = document.getElementById("celebration-date");
+        const heading = document.getElementById("composer-heading");
+
+        if (titleInput) titleInput.value = "";
+        if (dateInput) dateInput.value = "";
+
+        if (heading) {
+            heading.textContent = "Nuova scaletta";
+        }
+
+        render();
+
+        localStorage.setItem(
+            CURRENT_KEY,
+            JSON.stringify(window.getCurrentSchedule())
+        );
+
+        showSaveMessage("Stai creando una nuova scaletta.");
+    };
+
+    // =========================================
+    // SALVATAGGIO NELL'ARCHIVIO
+    // =========================================
+
+    function saveScheduleToArchive() {
+        if (!ready) return;
+
+        const current = window.getCurrentSchedule();
+
+        if (!hasScheduleContent(current)) {
+            showSaveMessage(
+                "Inserisci almeno un canto o seleziona un momento da includere.",
+                true
+            );
+            return;
+        }
+
+        const schedules = getSavedSchedules();
+        const now = new Date().toISOString();
+
+        if (activeScheduleId) {
+            const index = schedules.findIndex(schedule =>
+                String(schedule.id) === String(activeScheduleId)
+            );
+
+            if (index !== -1) {
+                schedules[index] = {
+                    ...schedules[index],
+                    title: current.title,
+                    date: current.date,
+                    moments: current.moments,
+                    updatedAt: now
+                };
+
+                writeSavedSchedules(schedules);
+                persistCurrentSchedule();
+
+                showSaveMessage("Modifiche salvate nella scaletta esistente.");
+
+                window.renderSavedSchedules();
+                return;
+            }
+
+            // Se la scaletta non esiste più nell'archivio,
+            // non sovrascriviamo nessun'altra scheda.
+            activeScheduleId = null;
+        }
+
+        const newSchedule = {
+            id: createId(),
+            title: current.title,
+            date: current.date,
+            moments: current.moments,
+            createdAt: now,
+            updatedAt: now
+        };
+
+        schedules.push(newSchedule);
+
+        writeSavedSchedules(schedules);
+
+        activeScheduleId = String(newSchedule.id);
+
+        persistCurrentSchedule();
+
+        const heading = document.getElementById("composer-heading");
+
+        if (heading) {
+            heading.textContent = "Modifica scaletta";
+        }
+
+        showSaveMessage("Nuova scaletta salvata nell'archivio.");
+
+        window.renderSavedSchedules();
+    }
+
+    if (saveButton) {
+        saveButton.addEventListener("click", saveScheduleToArchive);
     }
 
     // =========================================
@@ -1114,16 +1555,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =========================================
 
     window.addEventListener("pageshow", function (event) {
-        // Il browser può conservare la pagina in memoria (BFCache).
-        // In quel caso DOMContentLoaded non viene eseguito di nuovo:
-        // leggiamo quindi la composizione aggiornata da localStorage.
         if (!event.persisted || !ready) return;
 
         try {
-            restoreSavedSchedule();
-            render();
+            const raw = localStorage.getItem(CURRENT_KEY);
 
-            console.log("Scaletta aggiornata dopo il ritorno dall'editor.");
+            if (!raw) return;
+
+            const saved = JSON.parse(raw);
+
+            if (restoreScheduleData(saved)) {
+                console.log("Scaletta aggiornata dopo il ritorno dall'editor.");
+            }
         } catch (error) {
             console.error("Errore aggiornamento scaletta:", error);
         }
@@ -1157,8 +1600,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (songSelect.value !== item.songId) {
             item.songId = "";
             item.selectedParts = [];
+
             updateParts(card, item);
             updateCardSummary(card, item);
+
             persistCurrentSchedule();
         }
     });
@@ -1189,6 +1634,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             updateParts(card, item);
             updateCardSummary(card, item);
+
             persistCurrentSchedule();
             return;
         }
@@ -1199,12 +1645,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             updateParts(card, item);
             updateCardSummary(card, item);
+
             persistCurrentSchedule();
             return;
         }
 
         if (target.dataset.role === "include-title") {
             item.includeTitle = target.checked;
+
             updateCardSummary(card, item);
             persistCurrentSchedule();
         }
@@ -1237,12 +1685,15 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         const button = event.target.closest("button[data-action]");
+
         if (!button) return;
 
         const card = button.closest(".schedule-moment");
+
         if (!card) return;
 
         const item = getItem(card);
+
         if (!item) return;
 
         const action = button.dataset.action;
@@ -1252,6 +1703,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (!item.isCustom) return;
 
             state = state.filter(entry => entry.uid !== item.uid);
+
             render();
             persistCurrentSchedule();
             return;
@@ -1376,7 +1828,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // SALVATAGGIO DEI DETTAGLI DELLA CELEBRAZIONE
+    // SALVATAGGIO AUTOMATICO DEI DETTAGLI
     // =========================================
 
     ["celebration-title", "celebration-date"].forEach(id => {
@@ -1389,59 +1841,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // PULSANTE DI SALVATAGGIO MANUALE
-    // =========================================
-
-    if (saveButton) {
-        saveButton.addEventListener("click", function () {
-            if (!ready) return;
-
-            try {
-                persistCurrentSchedule();
-
-                const message = document.getElementById("save-message");
-
-                if (message) {
-                    message.textContent = "Scaletta salvata nel browser.";
-                    message.style.color = "#511629";
-                }
-            } catch (error) {
-                console.error("Errore salvataggio:", error);
-
-                const message = document.getElementById("save-message");
-
-                if (message) {
-                    message.textContent = "Impossibile salvare la scaletta.";
-                    message.style.color = "#b00020";
-                }
-            }
-        });
-    }
-
-    // =========================================
     // AVVIO
     // =========================================
 
     try {
-        if (exportButton) {
-            exportButton.disabled = true;
-        }
-
         await loadData();
 
-        restoreSavedSchedule();
-
-        render();
+        // Recupera la vecchia scaletta nell'archivio,
+        // senza cancellare i dati precedenti.
+        migrateOldSchedule();
 
         ready = true;
 
-        if (exportButton) {
-            exportButton.disabled = false;
-        }
+        // La schermata iniziale resta pulita.
+        // La vecchia composizione viene recuperata nell'archivio.
+        render();
+
+        window.renderSavedSchedules();
 
         console.log("Canti disponibili:", archiveSongs.length);
         console.log("Canti Cantemus:", cantemusSongs.length);
         console.log("Raccolte disponibili:", collections.length);
+        console.log("Scalette salvate:", getSavedSchedules().length);
 
     } catch (error) {
         console.error("Errore caricamento scaletta:", error);
