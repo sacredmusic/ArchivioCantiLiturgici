@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -51,8 +51,8 @@
         }
 
         main {
-            max-width: 1050px;
-            margin: 35px auto;
+            width: min(1050px, calc(100% - 290px));
+            margin: 35px 250px 35px auto;
             padding: 0 20px 50px;
         }
 
@@ -91,7 +91,7 @@
             font-weight: 600;
         }
 
-        button:hover { opacity: .88; }
+        button:hover:not(:disabled) { opacity: .88; }
 
         button:disabled {
             opacity: .45;
@@ -108,6 +108,145 @@
             color: #26734d;
             font-size: 13px;
             font-weight: 600;
+        }
+
+        /* LEGENDA FISSA */
+
+        .legend-panel {
+            position: fixed;
+            z-index: 1000;
+            top: 105px;
+            right: 18px;
+            width: 215px;
+            max-height: calc(100vh - 125px);
+            overflow-y: auto;
+            padding: 16px;
+            background: #fff;
+            border: 1px solid #dfe5ec;
+            border-radius: 10px;
+            box-shadow: 0 5px 22px rgba(30, 45, 70, .12);
+        }
+
+        .legend-panel h2 {
+            margin: 0 0 5px;
+            color: #243b64;
+            font-size: 15px;
+        }
+
+        .legend-description {
+            margin: 0 0 13px;
+            color: #778294;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .legend-section-title {
+            margin: 13px 0 7px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e7ebf0;
+            color: #667085;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .legend-button {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 9px;
+            margin: 5px 0;
+            padding: 9px 10px;
+            border: 1px solid #e2e7ed;
+            border-radius: 6px;
+            background: #fff;
+            color: #344054;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .legend-button.active {
+            border-color: #315b91;
+            background: #edf3fa;
+        }
+
+        .legend-button:focus-visible,
+        .custom-color-input:focus-visible,
+        .custom-title-input:focus-visible {
+            outline: 2px solid #315b91;
+            outline-offset: 2px;
+        }
+
+        .legend-symbol {
+            display: inline-flex;
+            width: 23px;
+            height: 23px;
+            flex: 0 0 23px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d7dde5;
+            border-radius: 5px;
+            background: #f8fafc;
+            color: #243b64;
+            font-size: 13px;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+            border: 1px solid rgba(0,0,0,.2);
+            border-radius: 4px;
+        }
+
+        .legend-color-solo { background: #fff2a8; }
+        .legend-color-men { background: #cceaff; }
+        .legend-color-women { background: #ffd9e8; }
+
+        .custom-color-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .custom-color-input {
+            width: 43px;
+            height: 35px;
+            padding: 2px;
+            border: 1px solid #d7dde5;
+            border-radius: 5px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .custom-title-input {
+            width: 100%;
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid #d7dde5;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        .custom-apply-button {
+            width: 100%;
+            margin-top: 7px;
+            padding: 10px;
+            background: #315b91;
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .legend-hint {
+            margin: 12px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid #e7ebf0;
+            color: #778294;
+            font-size: 10px;
+            line-height: 1.5;
         }
 
         .editor-paper {
@@ -186,6 +325,12 @@
             color: #111;
         }
 
+        .part-content span[style*="background-color"] {
+            border-radius: 2px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+
         .part-controls {
             display: flex;
             flex-wrap: wrap;
@@ -208,30 +353,61 @@
             font-size: 11px;
         }
 
-        .part-controls button.active {
-            border-color: #315b91;
-            background: #e5eef9;
-            color: #234b7d;
-        }
-
         .part-controls .delete-part {
             margin-left: auto;
             color: #a52e2e;
         }
 
-        .color-swatch {
-            display: inline-block;
-            width: 11px;
-            height: 11px;
-            flex: 0 0 11px;
-            border: 1px solid rgba(0, 0, 0, .2);
-            border-radius: 2px;
+        .available-parts {
+            margin: 16px 0 24px;
+            padding: 15px;
+            border: 1px dashed #cbd4df;
+            border-radius: 7px;
+            background: #f8fafc;
         }
 
-        .color-swatch-solo { background: #fff2a8; }
-        .color-swatch-men { background: #cceaff; }
-        .color-swatch-women { background: #ffd9e8; }
-        .color-swatch-none { background: #fff; }
+        .available-parts h3 {
+            margin: 0 0 5px;
+            color: #315b91;
+            font-size: 13px;
+        }
+
+        .available-parts-description {
+            margin: 0 0 12px;
+            color: #697586;
+            font-size: 11px;
+        }
+
+        .available-part-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-top: 1px solid #e5eaf0;
+        }
+
+        .available-part-name {
+            min-width: 0;
+            color: #344054;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .available-part-row button {
+            flex-shrink: 0;
+            padding: 7px 10px;
+            border: 1px solid #315b91;
+            background: #fff;
+            color: #315b91;
+            font-size: 11px;
+        }
+
+        .available-part-row button:disabled {
+            border-color: #b8c2ce;
+            background: #edf0f4;
+            color: #7a8492;
+        }
 
         .empty-message {
             padding: 35px 10px;
@@ -239,7 +415,30 @@
             text-align: center;
         }
 
-        @media (max-width: 650px) {
+        @media (max-width: 1050px) {
+            main {
+                width: auto;
+                margin: 30px 245px 30px 15px;
+                padding: 0 10px 40px;
+            }
+
+            .editor-paper { padding: 35px 25px; }
+        }
+
+        @media (max-width: 700px) {
+            .legend-panel {
+                position: static;
+                width: auto;
+                max-height: none;
+                margin: 15px 12px;
+            }
+
+            main {
+                width: auto;
+                margin: 20px 12px;
+                padding: 0 0 30px;
+            }
+
             header { padding: 15px; }
 
             .header-inner {
@@ -247,22 +446,24 @@
                 flex-direction: column;
             }
 
-            main {
-                margin-top: 25px;
-                padding: 0 12px 30px;
-            }
-
             .editor-paper { padding: 28px 18px; }
 
             .toolbar button { flex: 1 1 100%; }
+
+            .available-part-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
 
         @media print {
-            header, .page-heading, .toolbar, .message, .part-controls {
+            header, .page-heading, .toolbar, .message,
+            .part-controls, .available-parts, .legend-panel {
                 display: none !important;
             }
 
             main {
+                width: 100%;
                 max-width: none;
                 margin: 0;
                 padding: 0;
@@ -281,14 +482,87 @@
 <header>
     <div class="header-inner">
         <a class="brand" href="index.html">Sacred Music Library</a>
-        <a class="back-link" href="componi-scaletta.html">← Torna al compositore</a>
+        <a class="back-link" href="scalette.html">← Torna alle scalette</a>
     </div>
 </header>
+
+<!-- LEGENDA FISSA -->
+<aside class="legend-panel" id="legend-panel">
+    <h2>Legenda</h2>
+    <p class="legend-description">
+        Seleziona una porzione del testo e scegli come evidenziarla.
+    </p>
+
+    <div class="legend-section-title">Formattazione</div>
+
+    <button type="button" class="legend-button" data-format="bold">
+        <span class="legend-symbol"><b>B</b></span>
+        Grassetto
+    </button>
+
+    <button type="button" class="legend-button" data-format="italic">
+        <span class="legend-symbol"><i>I</i></span>
+        Corsivo
+    </button>
+
+    <button type="button" class="legend-button" data-format="underline">
+        <span class="legend-symbol"><u>U</u></span>
+        Sottolineato
+    </button>
+
+    <div class="legend-section-title">Colori dei cantori</div>
+
+    <button type="button" class="legend-button" data-highlight="#FFF2A8">
+        <span class="legend-color legend-color-solo"></span>
+        Solista
+    </button>
+
+    <button type="button" class="legend-button" data-highlight="#CCEAFF">
+        <span class="legend-color legend-color-men"></span>
+        Uomini
+    </button>
+
+    <button type="button" class="legend-button" data-highlight="#FFD9E8">
+        <span class="legend-color legend-color-women"></span>
+        Donne
+    </button>
+
+    <div class="legend-section-title">Colore personalizzato</div>
+
+    <input
+        type="text"
+        id="custom-color-title"
+        class="custom-title-input"
+        maxlength="35"
+        placeholder="Titolo della categoria (es. Assemblea)"
+    >
+
+    <div class="custom-color-row">
+        <input
+            type="color"
+            id="custom-color-value"
+            class="custom-color-input"
+            value="#D9D2FF"
+            aria-label="Scegli il colore personalizzato"
+        >
+        <span style="font-size:11px;color:#667085;">Scegli il colore</span>
+    </div>
+
+    <button type="button" class="custom-apply-button" id="apply-custom-color">
+        Applica colore personalizzato
+    </button>
+
+    <p class="legend-hint">
+        Il colore viene applicato soltanto al testo selezionato.
+        Puoi usare più colori nella stessa strofa.
+        Per applicarlo, evidenzia prima le parole con il mouse.
+    </p>
+</aside>
 
 <main>
     <div class="page-heading">
         <h1>Modifica la scaletta</h1>
-        <p>Modifica i testi, assegna i colori e prepara il documento da esportare.</p>
+        <p>Seleziona il testo e utilizza la legenda per formattarlo e colorarlo.</p>
     </div>
 
     <div class="toolbar">
@@ -313,14 +587,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const CURRENT_KEY = "sml_current_schedule";
     const EDITOR_KEY = "sml_schedule_editor";
+    const CUSTOM_LEGEND_KEY = "sml_custom_legend";
 
     const paper = document.getElementById("editor-paper");
     const message = document.getElementById("editor-message");
     const saveButton = document.getElementById("save-editor");
     const wordButton = document.getElementById("export-word");
     const pdfButton = document.getElementById("export-pdf");
+    const customTitleInput = document.getElementById("custom-color-title");
+    const customColorInput = document.getElementById("custom-color-value");
+    const customApplyButton = document.getElementById("apply-custom-color");
 
     let documentData = null;
+    let archiveSongs = [];
+    let cantemusSongs = [];
+    let editorReady = false;
 
     const COLOR_VALUES = {
         solo: "FFF2A8",
@@ -334,6 +615,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         men: "color-men",
         women: "color-women",
         none: "color-none"
+    };
+
+    let customLegend = {
+        title: "",
+        color: "#D9D2FF"
     };
 
     function showMessage(text, isError = false) {
@@ -367,7 +653,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     async function loadJSON(path, optional = false) {
         try {
-            const response = await fetch(path);
+            const response = await fetch(path, { cache: "no-store" });
 
             if (!response.ok) {
                 if (optional) return [];
@@ -391,7 +677,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (Array.isArray(data.songs)) return data.songs;
         if (Array.isArray(data.canti)) return data.canti;
 
-        // Supporta anche Cantemus organizzato in sezioni.
         if (Array.isArray(data.sections)) {
             return data.sections.flatMap(section => {
                 if (Array.isArray(section.songs)) return section.songs;
@@ -418,14 +703,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         };
     }
 
-    function findSong(songId, songs, cantemus) {
-        let found = songs.find(song => String(song.id) === String(songId));
-
-        if (!found) {
-            found = cantemus.find(song => String(song.id) === String(songId));
+    function findSong(songId, source) {
+        if (songId === null || songId === undefined || songId === "") {
+            return null;
         }
 
-        return found || null;
+        const list = source === "cantemus" ? cantemusSongs : archiveSongs;
+
+        return list.find(song => String(song.id) === String(songId)) || null;
     }
 
     function escapeHTML(value) {
@@ -435,6 +720,28 @@ document.addEventListener("DOMContentLoaded", async function () {
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    }
+
+    function normalizeHexColor(value) {
+        if (!value) return null;
+
+        const hex = String(value).trim().match(/^#?([0-9a-f]{6})$/i);
+        if (hex) return "#" + hex[1].toUpperCase();
+
+        const rgb = String(value).match(
+            /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i
+        );
+
+        if (rgb) {
+            const values = rgb.slice(1).map(Number);
+            if (values.some(number => number < 0 || number > 255)) return null;
+
+            return "#" + values.map(number =>
+                number.toString(16).padStart(2, "0")
+            ).join("").toUpperCase();
+        }
+
+        return null;
     }
 
     function sanitizeHTML(html) {
@@ -453,9 +760,22 @@ document.addEventListener("DOMContentLoaded", async function () {
                         return;
                     }
 
+                    let backgroundColor = null;
+
+                    if (child.tagName === "SPAN") {
+                        backgroundColor = normalizeHexColor(
+                            child.style.backgroundColor ||
+                            child.getAttribute("data-highlight")
+                        );
+                    }
+
                     Array.from(child.attributes).forEach(attribute => {
                         child.removeAttribute(attribute.name);
                     });
+
+                    if (child.tagName === "SPAN" && backgroundColor) {
+                        child.style.backgroundColor = backgroundColor;
+                    }
 
                     cleanNode(child);
                 } else if (child.nodeType !== Node.TEXT_NODE) {
@@ -474,47 +794,86 @@ document.addEventListener("DOMContentLoaded", async function () {
         return element.innerText || element.textContent || "";
     }
 
-    function getInitialParts(moment, songs, cantemus, oldMoment) {
-        if (oldMoment && Array.isArray(oldMoment.parts)) {
-            return oldMoment.parts.map((part, index) => ({
-                originalIndex: part.originalIndex ?? index,
-                label: part.label || "Parte " + (index + 1),
-                content: part.content || "",
-                html: sanitizeHTML(part.html || part.content || ""),
-                color: COLOR_CLASSES[part.color] ? part.color : "none"
-            }));
-        }
-
-        const song = findSong(moment.songId, songs, cantemus);
+    function getInitialParts(moment, oldMoment) {
+        const song = findSong(moment.songId, moment.source);
         if (!song) return [];
 
         const normalized = normalizeSong(song);
 
         const selected = Array.isArray(moment.selectedParts)
-            ? moment.selectedParts
+            ? moment.selectedParts.map(Number)
             : normalized.parts.map((_, index) => index);
 
-        return selected
-            .map(originalIndex => {
-                const part = normalized.parts[originalIndex];
-                if (!part) return null;
+        const previousParts = oldMoment &&
+            String(oldMoment.songId) === String(moment.songId) &&
+            String(oldMoment.source) === String(moment.source) &&
+            Array.isArray(oldMoment.parts)
+                ? oldMoment.parts
+                : [];
 
+        return selected.map(originalIndex => {
+            const sourcePart = normalized.parts[originalIndex];
+            if (!sourcePart) return null;
+
+            const previousPart = previousParts.find(part =>
+                Number(part.originalIndex) === originalIndex
+            );
+
+            if (previousPart) {
                 return {
                     originalIndex,
-                    label: part.part_label,
-                    content: part.content,
-                    html: escapeHTML(part.content).replace(/\n/g, "<br>"),
-                    color: "none"
+                    label: sourcePart.part_label,
+                    content: previousPart.content || sourcePart.content,
+                    html: sanitizeHTML(
+                        previousPart.html ||
+                        escapeHTML(previousPart.content || sourcePart.content).replace(/\n/g, "<br>")
+                    ),
+                    color: COLOR_CLASSES[previousPart.color]
+                        ? previousPart.color
+                        : "none"
                 };
-            })
-            .filter(Boolean);
+            }
+
+            return {
+                originalIndex,
+                label: sourcePart.part_label,
+                content: sourcePart.content,
+                html: escapeHTML(sourcePart.content).replace(/\n/g, "<br>"),
+                color: "none"
+            };
+        }).filter(Boolean);
     }
 
-    function loadEditor(songs, cantemus) {
+    function getSelectedMoments(schedule) {
+        return schedule.moments.filter(moment =>
+            Boolean(moment.songId) || moment.includeTitle !== false
+        );
+    }
+
+    function loadCustomLegend() {
+        const saved = readJSON(CUSTOM_LEGEND_KEY);
+
+        if (saved && typeof saved === "object") {
+            customLegend.title = String(saved.title || "").slice(0, 35);
+            customLegend.color = normalizeHexColor(saved.color) || "#D9D2FF";
+        }
+
+        customTitleInput.value = customLegend.title;
+        customColorInput.value = customLegend.color;
+    }
+
+    function saveCustomLegend() {
+        customLegend.title = customTitleInput.value.trim().slice(0, 35);
+        customLegend.color = normalizeHexColor(customColorInput.value) || "#D9D2FF";
+
+        localStorage.setItem(CUSTOM_LEGEND_KEY, JSON.stringify(customLegend));
+    }
+
+    function loadEditor() {
         const schedule = readJSON(CURRENT_KEY);
 
         if (!schedule || !Array.isArray(schedule.moments)) {
-            paper.innerHTML = '<div class="empty-message">Non è stata trovata una scaletta. Torna al compositore e creane una.</div>';
+            paper.innerHTML = '<div class="empty-message">Non è stata trovata una scaletta. Torna alla pagina Scalette della Messa e creane una.</div>';
             return false;
         }
 
@@ -523,39 +882,88 @@ document.addEventListener("DOMContentLoaded", async function () {
             ? previous.moments
             : [];
 
-        const selectedMoments = schedule.moments.filter(moment =>
-            Boolean(moment.songId) || moment.includeTitle !== false
-        );
-
         documentData = {
             title: schedule.title || "",
             date: schedule.date || "",
             dateText: formatDate(schedule.date),
 
-            moments: selectedMoments.map(moment => {
+            moments: getSelectedMoments(schedule).map(moment => {
                 const oldMoment = previousMoments.find(old =>
                     old.uid && moment.uid
                         ? old.uid === moment.uid
                         : old.index === moment.index
                 );
 
-                const song = findSong(moment.songId, songs, cantemus);
+                const song = findSong(moment.songId, moment.source);
 
                 return {
                     uid: moment.uid,
                     index: moment.index,
                     moment: moment.moment || "Momento",
-                    songId: moment.songId,
+                    source: String(moment.source || "all"),
+                    songId: moment.songId === null || moment.songId === undefined
+                        ? ""
+                        : String(moment.songId),
                     songTitle: song
                         ? (song.title || song.titolo || "Canto senza titolo")
                         : (oldMoment?.songTitle || ""),
-                    parts: getInitialParts(moment, songs, cantemus, oldMoment)
+                    parts: getInitialParts(moment, oldMoment)
                 };
             })
         };
 
         renderDocument();
         return true;
+    }
+
+    function getAvailableParts(moment) {
+        const song = findSong(moment.songId, moment.source);
+        if (!song) return [];
+
+        return normalizeSong(song).parts.map((part, index) => ({
+            originalIndex: index,
+            label: part.part_label,
+            content: part.content
+        }));
+    }
+
+    function renderAvailableParts(moment, momentIndex) {
+        const available = getAvailableParts(moment);
+
+        if (!available.length) return "";
+
+        return `
+            <div class="available-parts">
+                <h3>Aggiungi strofe e ritornelli</h3>
+                <p class="available-parts-description">
+                    Puoi reinserire qui una parte del canto che avevi eliminato
+                    oppure aggiungerne una nuova.
+                </p>
+
+                ${available.map(part => {
+                    const alreadyAdded = moment.parts.some(existing =>
+                        Number(existing.originalIndex) === part.originalIndex
+                    );
+
+                    return `
+                        <div class="available-part-row">
+                            <span class="available-part-name">
+                                ${escapeHTML(part.label)}
+                            </span>
+
+                            <button
+                                type="button"
+                                data-add-part="${part.originalIndex}"
+                                data-moment-index="${momentIndex}"
+                                ${alreadyAdded ? "disabled" : ""}
+                            >
+                                ${alreadyAdded ? "Già presente" : "+ Aggiungi"}
+                            </button>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        `;
     }
 
     function renderDocument() {
@@ -592,34 +1000,15 @@ document.addEventListener("DOMContentLoaded", async function () {
                              spellcheck="false">${sanitizeHTML(part.html || escapeHTML(part.content).replace(/\n/g, "<br>"))}</div>
 
                         <div class="part-controls">
-                            <button type="button" data-command="bold" title="Grassetto"><b>B</b></button>
-                            <button type="button" data-command="italic" title="Corsivo"><i>I</i></button>
-                            <button type="button" data-command="underline" title="Sottolineato"><u>U</u></button>
-
-                            <button type="button" data-color="solo" class="${color === "solo" ? "active" : ""}">
-                                <span class="color-swatch color-swatch-solo"></span> Solista
-                            </button>
-
-                            <button type="button" data-color="men" class="${color === "men" ? "active" : ""}">
-                                <span class="color-swatch color-swatch-men"></span> Uomini
-                            </button>
-
-                            <button type="button" data-color="women" class="${color === "women" ? "active" : ""}">
-                                <span class="color-swatch color-swatch-women"></span> Donne
-                            </button>
-
-                            <button type="button" data-color="none" class="${color === "none" ? "active" : ""}">
-                                <span class="color-swatch color-swatch-none"></span> Nessuno
-                            </button>
-
-                            <button type="button" data-move="-1" title="Sposta in alto">↑</button>
-                            <button type="button" data-move="1" title="Sposta in basso">↓</button>
-                            <button type="button" class="delete-part" data-delete="true">Elimina</button>
+                            <button type="button" data-move="-1" title="Sposta in alto">↑ Sposta su</button>
+                            <button type="button" data-move="1" title="Sposta in basso">↓ Sposta giù</button>
+                            <button type="button" class="delete-part" data-delete="true">Elimina parte</button>
                         </div>
                     </div>
                 `;
             });
 
+            html += renderAvailableParts(moment, momentIndex);
             html += "</section>";
         });
 
@@ -660,6 +1049,33 @@ document.addEventListener("DOMContentLoaded", async function () {
         return true;
     }
 
+    function syncCurrentSchedule() {
+        const current = readJSON(CURRENT_KEY);
+
+        if (!current || !Array.isArray(current.moments)) {
+            throw new Error("La composizione principale non è disponibile.");
+        }
+
+        documentData.moments.forEach(editorMoment => {
+            const currentMoment = current.moments.find(moment =>
+                moment.uid && editorMoment.uid
+                    ? moment.uid === editorMoment.uid
+                    : Number(moment.index) === Number(editorMoment.index)
+            );
+
+            if (!currentMoment) {
+                console.warn("Momento non trovato:", editorMoment.moment);
+                return;
+            }
+
+            currentMoment.selectedParts = editorMoment.parts.map(part =>
+                String(part.originalIndex)
+            );
+        });
+
+        localStorage.setItem(CURRENT_KEY, JSON.stringify(current));
+    }
+
     function saveEditor() {
         if (!documentData || !readEditorFromDOM()) {
             showMessage("Non è presente una scaletta da salvare.", true);
@@ -668,20 +1084,168 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
             localStorage.setItem(EDITOR_KEY, JSON.stringify(documentData));
-            showMessage("Modifiche salvate correttamente.");
+            syncCurrentSchedule();
+            saveCustomLegend();
+
+            showMessage("Modifiche salvate e sincronizzate con le scalette.");
             return true;
         } catch (error) {
-            console.error(error);
-            showMessage("Impossibile salvare le modifiche nel browser.", true);
+            console.error("Errore durante il salvataggio:", error);
+            showMessage("Impossibile salvare o sincronizzare le modifiche.", true);
             return false;
         }
     }
 
     saveButton.addEventListener("click", saveEditor);
 
+    paper.addEventListener("input", function (event) {
+        if (event.target.closest(".part-content")) {
+            saveEditor();
+        }
+    });
+
+    paper.addEventListener("focusout", function (event) {
+        if (event.target.closest(".part-content")) {
+            saveEditor();
+        }
+    });
+
+    // Mantiene la selezione del testo quando si clicca sulla legenda.
+    document.querySelectorAll(".legend-panel button").forEach(button => {
+        button.addEventListener("mousedown", function (event) {
+            event.preventDefault();
+        });
+    });
+
+    function getSelectedEditorRange() {
+        const selection = window.getSelection();
+
+        if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+            return null;
+        }
+
+        const range = selection.getRangeAt(0);
+        const container = range.commonAncestorContainer;
+        const element = container.nodeType === Node.ELEMENT_NODE
+            ? container
+            : container.parentElement;
+
+        const content = element ? element.closest(".part-content") : null;
+
+        if (!content || !paper.contains(content)) return null;
+
+        return { selection, range, content };
+    }
+
+    function applyHighlight(color) {
+        const selected = getSelectedEditorRange();
+
+        if (!selected) {
+            showMessage("Prima seleziona una porzione di testo all'interno di una strofa.", true);
+            return;
+        }
+
+        try {
+            const fragment = selected.range.extractContents();
+            const span = document.createElement("span");
+
+            span.style.backgroundColor = color;
+            span.appendChild(fragment);
+            selected.range.insertNode(span);
+
+            const newRange = document.createRange();
+            newRange.selectNodeContents(span);
+
+            selected.selection.removeAllRanges();
+            selected.selection.addRange(newRange);
+
+            saveEditor();
+            showMessage("Colore applicato al testo selezionato.");
+        } catch (error) {
+            console.error("Errore applicazione colore:", error);
+            showMessage("Non è stato possibile applicare il colore. Riprova selezionando il testo.", true);
+        }
+    }
+
+    function applyFormatting(command) {
+        const selected = getSelectedEditorRange();
+
+        if (!selected) {
+            showMessage("Prima seleziona il testo da formattare.", true);
+            return;
+        }
+
+        selected.selection.removeAllRanges();
+        selected.selection.addRange(selected.range);
+
+        document.execCommand(command, false, null);
+        saveEditor();
+    }
+
+    document.querySelectorAll("[data-format]").forEach(button => {
+        button.addEventListener("click", function () {
+            applyFormatting(button.dataset.format);
+        });
+    });
+
+    document.querySelectorAll("[data-highlight]").forEach(button => {
+        button.addEventListener("click", function () {
+            applyHighlight(button.dataset.highlight);
+        });
+    });
+
+    customApplyButton.addEventListener("click", function () {
+        const title = customTitleInput.value.trim();
+
+        if (!title) {
+            showMessage("Inserisci prima il titolo della categoria personalizzata.", true);
+            customTitleInput.focus();
+            return;
+        }
+
+        saveCustomLegend();
+        applyHighlight(customLegend.color);
+    });
+
+    customTitleInput.addEventListener("change", saveCustomLegend);
+    customColorInput.addEventListener("change", saveCustomLegend);
+
     paper.addEventListener("click", function (event) {
         const button = event.target.closest("button");
         if (!button) return;
+
+        if (button.hasAttribute("data-add-part")) {
+            const momentIndex = Number(button.dataset.momentIndex);
+            const originalIndex = Number(button.dataset.addPart);
+
+            readEditorFromDOM();
+
+            const moment = documentData.moments[momentIndex];
+            if (!moment) return;
+
+            const available = getAvailableParts(moment);
+            const selectedPart = available.find(part =>
+                part.originalIndex === originalIndex
+            );
+
+            if (!selectedPart) return;
+
+            if (moment.parts.some(part =>
+                Number(part.originalIndex) === originalIndex
+            )) return;
+
+            moment.parts.push({
+                originalIndex,
+                label: selectedPart.label,
+                content: selectedPart.content,
+                html: escapeHTML(selectedPart.content).replace(/\n/g, "<br>"),
+                color: "none"
+            });
+
+            renderDocument();
+            saveEditor();
+            return;
+        }
 
         const partElement = button.closest(".song-part");
         const momentElement = button.closest(".moment");
@@ -694,32 +1258,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (!moment) return;
 
-        if (button.dataset.command) {
-            const content = partElement.querySelector(".part-content");
-            content.focus();
-            document.execCommand(button.dataset.command, false, null);
-            return;
-        }
-
-        if (button.dataset.color) {
-            const color = button.dataset.color;
-
-            partElement.dataset.color = color;
-            partElement.classList.remove(
-                "color-solo", "color-men", "color-women", "color-none"
-            );
-            partElement.classList.add(COLOR_CLASSES[color]);
-
-            partElement.querySelectorAll("[data-color]").forEach(control => {
-                control.classList.toggle(
-                    "active",
-                    control.dataset.color === color
-                );
-            });
-
-            return;
-        }
-
         if (button.dataset.move) {
             readEditorFromDOM();
 
@@ -731,6 +1269,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             moment.parts.splice(newIndex, 0, part);
 
             renderDocument();
+            saveEditor();
             return;
         }
 
@@ -739,8 +1278,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             readEditorFromDOM();
             moment.parts.splice(partIndex, 1);
+
             renderDocument();
+            saveEditor();
         }
+    });
+
+    window.addEventListener("pagehide", function () {
+        if (editorReady && documentData) saveEditor();
     });
 
     function getFilename() {
@@ -769,7 +1314,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================================
-    // ESPORTAZIONE WORD - DUE COLONNE AUTOMATICHE
+    // ESPORTAZIONE WORD
     // =====================================================
 
     function htmlToWordRuns(html, docx) {
@@ -781,12 +1326,22 @@ document.addEventListener("DOMContentLoaded", async function () {
         function walk(node, styles) {
             if (node.nodeType === Node.TEXT_NODE) {
                 if (node.textContent) {
-                    runs.push(new docx.TextRun({
+                    const options = {
                         text: node.textContent,
                         bold: styles.bold,
                         italics: styles.italics,
                         underline: styles.underline ? {} : undefined
-                    }));
+                    };
+
+                    if (styles.background) {
+                        options.shading = {
+                            type: docx.ShadingType.CLEAR,
+                            fill: styles.background.replace("#", ""),
+                            color: "auto"
+                        };
+                    }
+
+                    runs.push(new docx.TextRun(options));
                 }
                 return;
             }
@@ -805,6 +1360,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (node.tagName === "B" || node.tagName === "STRONG") nextStyles.bold = true;
                 if (node.tagName === "I" || node.tagName === "EM") nextStyles.italics = true;
                 if (node.tagName === "U") nextStyles.underline = true;
+
+                if (node.tagName === "SPAN") {
+                    nextStyles.background = normalizeHexColor(
+                        node.style.backgroundColor
+                    ) || nextStyles.background;
+                }
             }
 
             Array.from(node.childNodes).forEach(child => walk(child, nextStyles));
@@ -819,7 +1380,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         walk(template.content, {
             bold: false,
             italics: false,
-            underline: false
+            underline: false,
+            background: null
         });
 
         return runs.length ? runs : [new docx.TextRun("")];
@@ -924,18 +1486,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             const doc = new Document({
                 sections: [
                     {
-                        properties: {
-                            page: pageSettings
-                        },
+                        properties: { page: pageSettings },
                         children: [titleParagraph, dateParagraph]
                     },
                     {
                         properties: {
                             type: SectionType.CONTINUOUS,
-                            column: {
-                                count: 2,
-                                space: 420
-                            },
+                            column: { count: 2, space: 420 },
                             page: pageSettings
                         },
                         children: body
@@ -954,7 +1511,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // =====================================================
-    // ESPORTAZIONE PDF - DUE COLONNE E PAGINE AUTOMATICHE
+    // ESPORTAZIONE PDF
     // =====================================================
 
     function getTextSegments(html) {
@@ -970,7 +1527,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                         text: node.textContent,
                         bold: styles.bold,
                         italic: styles.italic,
-                        underline: styles.underline
+                        underline: styles.underline,
+                        background: styles.background
                     });
                 }
                 return;
@@ -984,7 +1542,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                     text: "\n",
                     bold: false,
                     italic: false,
-                    underline: false
+                    underline: false,
+                    background: null
                 });
                 return;
             }
@@ -995,6 +1554,12 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (node.tagName === "B" || node.tagName === "STRONG") next.bold = true;
                 if (node.tagName === "I" || node.tagName === "EM") next.italic = true;
                 if (node.tagName === "U") next.underline = true;
+
+                if (node.tagName === "SPAN") {
+                    next.background = normalizeHexColor(
+                        node.style.backgroundColor
+                    ) || next.background;
+                }
             }
 
             Array.from(node.childNodes).forEach(child => walk(child, next));
@@ -1006,7 +1571,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                     text: "\n",
                     bold: false,
                     italic: false,
-                    underline: false
+                    underline: false,
+                    background: null
                 });
             }
         }
@@ -1014,7 +1580,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         walk(template.content, {
             bold: false,
             italic: false,
-            underline: false
+            underline: false,
+            background: null
         });
 
         return segments;
@@ -1040,7 +1607,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             const pageWidth = 210;
             const pageHeight = 297;
             const margin = 14;
-            const topMargin = 15;
             const bottomMargin = 14;
             const columnGap = 8;
             const columnWidth = (pageWidth - margin * 2 - columnGap) / 2;
@@ -1066,9 +1632,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             function ensureSpace(requiredHeight) {
                 const availableHeight = contentBottom - contentTop;
 
-                if (requiredHeight > availableHeight) {
-                    return false;
-                }
+                if (requiredHeight > availableHeight) return false;
 
                 if (y + requiredHeight > contentBottom) {
                     nextColumn();
@@ -1136,11 +1700,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                         let width = measure(remaining, style);
 
                         if (currentWidth + width <= maxWidth) {
-                            currentLine.push({
-                                text: remaining,
-                                style,
-                                width
-                            });
+                            currentLine.push({ text: remaining, style, width });
                             currentWidth += width;
                             return;
                         }
@@ -1150,32 +1710,20 @@ document.addEventListener("DOMContentLoaded", async function () {
                             continue;
                         }
 
-                        // Divide anche parole molto lunghe che non entrano
-                        // nella larghezza disponibile.
                         let fitting = "";
 
                         for (const character of remaining) {
                             const candidate = fitting + character;
 
-                            if (measure(candidate, style) > maxWidth && fitting) {
-                                break;
-                            }
-
+                            if (measure(candidate, style) > maxWidth && fitting) break;
                             fitting = candidate;
                         }
 
-                        if (!fitting) {
-                            fitting = remaining.charAt(0);
-                        }
+                        if (!fitting) fitting = remaining.charAt(0);
 
                         width = measure(fitting, style);
 
-                        currentLine.push({
-                            text: fitting,
-                            style,
-                            width
-                        });
-
+                        currentLine.push({ text: fitting, style, width });
                         currentWidth += width;
                         remaining = remaining.slice(fitting.length);
 
@@ -1198,12 +1746,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                             if (!currentLine.length) return;
 
                             const width = measure(piece, segment);
+
                             if (currentWidth + width <= maxWidth) {
-                                currentLine.push({
-                                    text: piece,
-                                    style: segment,
-                                    width
-                                });
+                                currentLine.push({ text: piece, style: segment, width });
                                 currentWidth += width;
                             } else {
                                 pushLine();
@@ -1216,9 +1761,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     });
                 });
 
-                if (currentLine.length || !lines.length) {
-                    lines.push(currentLine);
-                }
+                if (currentLine.length || !lines.length) lines.push(currentLine);
 
                 return lines;
             }
@@ -1234,10 +1777,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 const innerWidth = columnWidth - padding * 2;
 
                 const lines = wrapSegments(segments, fontSize, innerWidth);
-                const color = COLOR_VALUES[part.color] || "FFFFFF";
+                const partColor = COLOR_VALUES[part.color] || "FFFFFF";
 
-                // La parte viene divisa in blocchi di righe:
-                // ogni blocco può proseguire nella colonna o pagina successiva.
                 let lineIndex = 0;
 
                 while (lineIndex < lines.length) {
@@ -1252,45 +1793,49 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                     const remainingLines = lines.length - lineIndex;
                     const linesInBlock = Math.min(remainingLines, availableLines);
-
-                    const blockHeight =
-                        linesInBlock * lineHeight + padding * 2 + 1;
+                    const blockHeight = linesInBlock * lineHeight + padding * 2 + 1;
 
                     pdf.setFillColor(
-                        parseInt(color.slice(0, 2), 16),
-                        parseInt(color.slice(2, 4), 16),
-                        parseInt(color.slice(4, 6), 16)
+                        parseInt(partColor.slice(0, 2), 16),
+                        parseInt(partColor.slice(2, 4), 16),
+                        parseInt(partColor.slice(4, 6), 16)
                     );
 
                     if (part.color && part.color !== "none") {
-                        pdf.rect(
-                            columnX[column],
-                            y,
-                            columnWidth,
-                            blockHeight,
-                            "F"
-                        );
+                        pdf.rect(columnX[column], y, columnWidth, blockHeight, "F");
                     }
 
                     for (let i = 0; i < linesInBlock; i++) {
                         const line = lines[lineIndex + i];
                         let x = columnX[column] + padding;
-                        const lineY = y + padding + lineHeight * 0.72;
+                        const lineY = y + padding + (i + 0.72) * lineHeight;
 
                         line.forEach(segment => {
                             setFont(segment.style, fontSize);
+
+                            if (segment.style.background) {
+                                const hex = segment.style.background.replace("#", "");
+                                const red = parseInt(hex.slice(0, 2), 16);
+                                const green = parseInt(hex.slice(2, 4), 16);
+                                const blue = parseInt(hex.slice(4, 6), 16);
+
+                                pdf.setFillColor(red, green, blue);
+                                pdf.rect(
+                                    x,
+                                    lineY - 3.2,
+                                    segment.width,
+                                    lineHeight,
+                                    "F"
+                                );
+                            }
+
                             pdf.setTextColor(0, 0, 0);
                             pdf.text(segment.text, x, lineY);
 
                             if (segment.style.underline) {
                                 pdf.setDrawColor(0, 0, 0);
                                 pdf.setLineWidth(0.2);
-                                pdf.line(
-                                    x,
-                                    lineY + 0.5,
-                                    x + segment.width,
-                                    lineY + 0.5
-                                );
+                                pdf.line(x, lineY + 0.5, x + segment.width, lineY + 0.5);
                             }
 
                             x += segment.width;
@@ -1300,13 +1845,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                     y += blockHeight + 2;
                     lineIndex += linesInBlock;
 
-                    if (lineIndex < lines.length) {
-                        nextColumn();
-                    }
+                    if (lineIndex < lines.length) nextColumn();
                 }
             }
 
-            // Titolo e data occupano tutta la larghezza della prima pagina.
             pdf.setFont("helvetica", "bold");
             pdf.setFontSize(16);
             pdf.setTextColor(32, 39, 53);
@@ -1335,7 +1877,6 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
             }
 
-            // Il corpo inizia sotto il titolo, nella prima colonna.
             y = Math.max(contentTop, titleY + 10);
             column = 0;
 
@@ -1345,22 +1886,10 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
             documentData.moments.forEach(moment => {
-                writeHeading(
-                    moment.moment,
-                    11,
-                    [49, 91, 145],
-                    3,
-                    2
-                );
+                writeHeading(moment.moment, 11, [49, 91, 145], 3, 2);
 
                 if (moment.songTitle) {
-                    writeHeading(
-                        moment.songTitle,
-                        9.5,
-                        [45, 55, 70],
-                        0,
-                        2
-                    );
+                    writeHeading(moment.songTitle, 9.5, [45, 55, 70], 0, 2);
                 }
 
                 moment.parts.forEach(writePart);
@@ -1386,20 +1915,24 @@ document.addEventListener("DOMContentLoaded", async function () {
     pdfButton.disabled = true;
 
     try {
+        loadCustomLegend();
+
         const songsData = await loadJSON("data/songs.json", false);
         const cantemusData = await loadJSON("data/cantemus.json", true);
 
-        const songs = getSongList(songsData);
-        const cantemus = getSongList(cantemusData);
+        archiveSongs = getSongList(songsData);
+        cantemusSongs = getSongList(cantemusData);
 
-        const loaded = loadEditor(songs, cantemus);
+        const loaded = loadEditor();
 
         if (loaded) {
+            editorReady = true;
+
             saveButton.disabled = false;
             wordButton.disabled = false;
             pdfButton.disabled = false;
         } else {
-            showMessage("Crea prima una scaletta nel compositore.", true);
+            showMessage("Crea prima una scaletta nella pagina Scalette della Messa.", true);
         }
     } catch (error) {
         console.error(error);
@@ -1407,7 +1940,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         paper.innerHTML = `
             <div class="empty-message">
                 Non è stato possibile caricare i dati della scaletta.
-                <br>Controlla di aver creato e salvato una scaletta nel compositore.
+                <br>Controlla di aver creato una scaletta nella pagina Scalette della Messa.
             </div>
         `;
 
@@ -1417,3 +1950,4 @@ document.addEventListener("DOMContentLoaded", async function () {
 </script>
 </body>
 </html>
+```

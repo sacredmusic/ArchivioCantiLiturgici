@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", async function () {
     "use strict";
 
@@ -6,6 +7,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     const saveButton = document.getElementById("save-schedule");
 
     if (!container) return;
+
+    const CURRENT_KEY = "sml_current_schedule";
 
     const standardMoments = [
         "Ingresso", "Kyrie", "Gloria", "Salmo",
@@ -42,9 +45,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     style.textContent = `
         #schedule-builder {
             display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr) !important;
             align-items: start;
-            gap: 16px;
+            gap: 18px;
             width: 100% !important;
             max-width: none !important;
             box-sizing: border-box;
@@ -58,6 +61,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             display: block;
             width: 100%;
             max-width: none;
+            min-width: 0;
             box-sizing: border-box;
             margin: 0 0 12px;
             border: 1px solid #e5dce0;
@@ -69,11 +73,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         .moment-heading {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
             width: 100%;
             min-height: 76px;
             box-sizing: border-box;
-            padding: 17px 24px;
+            padding: 17px 20px;
             background: #faf7f8;
             transition: background .2s;
         }
@@ -108,7 +112,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             color: #806b72;
             font-size: 13px;
             text-align: right;
-            max-width: 240px;
+            max-width: 180px;
         }
 
         .moment-title-option {
@@ -145,9 +149,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         .schedule-fields {
             display: grid;
-            grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.3fr) minmax(220px, 1.5fr);
-            gap: 18px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
             width: 100%;
+            min-width: 0;
             margin-bottom: 22px;
         }
 
@@ -168,6 +173,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         .custom-moment-form select {
             width: 100%;
             min-width: 0;
+            max-width: 100%;
             box-sizing: border-box;
             padding: 12px;
             border: 1px solid #ded3d7;
@@ -230,9 +236,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             cursor: pointer;
         }
 
-        .part-add:hover {
+        .part-add:hover:not(:disabled) {
             background: #511629;
             color: white;
+        }
+
+        .part-add:disabled {
+            opacity: .55;
+            cursor: default;
         }
 
         .selected-sequence {
@@ -253,6 +264,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         .sequence-item > span {
             flex: 1;
+            min-width: 0;
         }
 
         .sequence-controls {
@@ -299,7 +311,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         .custom-moment-fields {
             display: grid;
-            grid-template-columns: minmax(180px, 1.5fr) minmax(180px, 1fr) auto;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
             align-items: end;
             gap: 14px;
         }
@@ -334,15 +346,13 @@ document.addEventListener("DOMContentLoaded", async function () {
             color: #8c243a;
         }
 
-        @media (max-width: 1100px) {
-            #schedule-builder {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
         @media (max-width: 900px) {
+            #schedule-builder {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
             .schedule-fields {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .schedule-fields label:last-child {
@@ -361,10 +371,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         @media (max-width: 600px) {
-            #schedule-builder {
-                grid-template-columns: 1fr;
-            }
-
             .schedule-fields,
             .custom-moment-fields {
                 grid-template-columns: 1fr;
@@ -934,14 +940,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     function getItem(card) {
+        if (!card) return null;
+
         return state.find(item =>
             item.uid === card.dataset.momentId
         );
     }
 
     function updateParts(card, item) {
-        card.querySelector('[data-role="parts-container"]').innerHTML =
-            renderParts(item);
+        const partsContainer = card.querySelector('[data-role="parts-container"]');
+
+        if (partsContainer) {
+            partsContainer.innerHTML = renderParts(item);
+        }
     }
 
     function updateCardSummary(card, item) {
@@ -953,8 +964,170 @@ document.addEventListener("DOMContentLoaded", async function () {
                 ? "Titolo incluso nella scaletta"
                 : "Non incluso nella scaletta";
 
-        card.querySelector(".moment-summary").textContent = summary;
+        const summaryElement = card.querySelector(".moment-summary");
+
+        if (summaryElement) {
+            summaryElement.textContent = summary;
+        }
     }
+
+    // =========================================
+    // DATI PER L'ESPORTAZIONE E IL SALVATAGGIO
+    // =========================================
+
+    window.getCurrentSchedule = function () {
+        return {
+            title: document.getElementById("celebration-title")?.value.trim() || "",
+            date: document.getElementById("celebration-date")?.value || "",
+
+            moments: state.map((item, index) => ({
+                uid: item.uid,
+                index,
+                moment: item.moment,
+                isCustom: item.isCustom,
+                source: item.source,
+                songId: item.songId,
+                selectedParts: [...item.selectedParts],
+                includeTitle: item.includeTitle,
+                showEmpty: item.includeTitle
+            }))
+        };
+    };
+
+    function persistCurrentSchedule() {
+        if (!ready) return;
+
+        try {
+            localStorage.setItem(
+                CURRENT_KEY,
+                JSON.stringify(window.getCurrentSchedule())
+            );
+        } catch (error) {
+            console.error("Errore nel salvataggio automatico:", error);
+        }
+    }
+
+    // =========================================
+    // RIPRISTINO DELLA COMPOSIZIONE PRECEDENTE
+    // =========================================
+
+    function restoreSavedSchedule() {
+        let saved;
+
+        try {
+            const raw = localStorage.getItem(CURRENT_KEY);
+
+            if (!raw) return;
+
+            saved = JSON.parse(raw);
+        } catch (error) {
+            console.error("Impossibile leggere la scaletta salvata:", error);
+            return;
+        }
+
+        if (!saved || !Array.isArray(saved.moments) || !saved.moments.length) {
+            return;
+        }
+
+        const restoredState = saved.moments
+            .filter(item => item && typeof item === "object")
+            .map((item, index) => {
+                let source = String(item.source || "all");
+
+                if (
+                    source.startsWith("collection-") &&
+                    (
+                        !Number.isInteger(Number(source.replace("collection-", ""))) ||
+                        Number(source.replace("collection-", "")) < 0 ||
+                        Number(source.replace("collection-", "")) >= collections.length
+                    )
+                ) {
+                    source = "all";
+                }
+
+                if (source === "cantemus" && !cantemusSongs.length) {
+                    source = "all";
+                }
+
+                const restoredItem = {
+                    uid: String(item.uid || "restored-" + index),
+                    index,
+                    moment: String(item.moment || standardMoments[index] || "Momento"),
+                    isCustom: Boolean(item.isCustom),
+                    source,
+                    songId: item.songId === null || item.songId === undefined
+                        ? ""
+                        : String(item.songId),
+                    search: "",
+                    selectedParts: Array.isArray(item.selectedParts)
+                        ? item.selectedParts.map(String)
+                        : [],
+                    includeTitle: Boolean(item.includeTitle),
+                    open: index === 0
+                };
+
+                const song = getSong(restoredItem.source, restoredItem.songId);
+
+                if (!song) {
+                    restoredItem.songId = "";
+                    restoredItem.selectedParts = [];
+                } else {
+                    restoredItem.selectedParts =
+                        restoredItem.selectedParts.filter(partIndex =>
+                            Number.isInteger(Number(partIndex)) &&
+                            Number(partIndex) >= 0 &&
+                            Number(partIndex) < (song.parts || []).length
+                        );
+                }
+
+                return restoredItem;
+            });
+
+        if (restoredState.length) {
+            state = restoredState;
+        }
+
+        const titleInput = document.getElementById("celebration-title");
+        const dateInput = document.getElementById("celebration-date");
+
+        if (titleInput && saved.title !== undefined) {
+            titleInput.value = saved.title;
+        }
+
+        if (dateInput && saved.date !== undefined) {
+            dateInput.value = saved.date;
+        }
+
+        const customNumbers = state
+            .map(item => {
+                const match = item.uid.match(/^custom-(\d+)$/);
+                return match ? Number(match[1]) : 0;
+            });
+
+        nextCustomId = Math.max(0, ...customNumbers) + 1;
+
+        console.log("Composizione precedente ripristinata.");
+    }
+
+    // =========================================
+    // SINCRONIZZAZIONE AL RITORNO DALL'EDITOR
+    // =========================================
+
+    window.addEventListener("pageshow", function (event) {
+        // Il browser può conservare la pagina in memoria (BFCache).
+        // In quel caso DOMContentLoaded non viene eseguito di nuovo:
+        // leggiamo quindi la composizione aggiornata da localStorage.
+        if (!event.persisted || !ready) return;
+
+        try {
+            restoreSavedSchedule();
+            render();
+
+            console.log("Scaletta aggiornata dopo il ritorno dall'editor.");
+        } catch (error) {
+            console.error("Errore aggiornamento scaletta:", error);
+        }
+    });
 
     // =========================================
     // RICERCA IN TEMPO REALE
@@ -986,6 +1159,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             item.selectedParts = [];
             updateParts(card, item);
             updateCardSummary(card, item);
+            persistCurrentSchedule();
         }
     });
 
@@ -1015,6 +1189,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             updateParts(card, item);
             updateCardSummary(card, item);
+            persistCurrentSchedule();
+            return;
         }
 
         if (target.dataset.role === "song") {
@@ -1023,11 +1199,14 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             updateParts(card, item);
             updateCardSummary(card, item);
+            persistCurrentSchedule();
+            return;
         }
 
         if (target.dataset.role === "include-title") {
             item.includeTitle = target.checked;
             updateCardSummary(card, item);
+            persistCurrentSchedule();
         }
     });
 
@@ -1074,6 +1253,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             state = state.filter(entry => entry.uid !== item.uid);
             render();
+            persistCurrentSchedule();
             return;
         }
 
@@ -1126,6 +1306,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         updateParts(card, item);
+        persistCurrentSchedule();
     });
 
     container.addEventListener("keydown", function (event) {
@@ -1180,6 +1361,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         state.splice(position + 1, 0, newMoment);
 
         render();
+        persistCurrentSchedule();
 
         const newCard = container.querySelector(
             `[data-moment-id="${newMoment.uid}"]`
@@ -1194,30 +1376,20 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     // =========================================
-    // DATI PER L'ESPORTAZIONE
+    // SALVATAGGIO DEI DETTAGLI DELLA CELEBRAZIONE
     // =========================================
 
-    window.getCurrentSchedule = function () {
-        return {
-            title: document.getElementById("celebration-title")?.value.trim() || "",
-            date: document.getElementById("celebration-date")?.value || "",
+    ["celebration-title", "celebration-date"].forEach(id => {
+        const field = document.getElementById(id);
 
-            moments: state.map((item, index) => ({
-                uid: item.uid,
-                index,
-                moment: item.moment,
-                isCustom: item.isCustom,
-                source: item.source,
-                songId: item.songId,
-                selectedParts: [...item.selectedParts],
-                includeTitle: item.includeTitle,
-                showEmpty: item.includeTitle
-            }))
-        };
-    };
+        if (field) {
+            field.addEventListener("input", persistCurrentSchedule);
+            field.addEventListener("change", persistCurrentSchedule);
+        }
+    });
 
     // =========================================
-    // SALVATAGGIO LOCALE
+    // PULSANTE DI SALVATAGGIO MANUALE
     // =========================================
 
     if (saveButton) {
@@ -1225,12 +1397,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (!ready) return;
 
             try {
-                const schedule = window.getCurrentSchedule();
-
-                localStorage.setItem(
-                    "sml_current_schedule",
-                    JSON.stringify(schedule)
-                );
+                persistCurrentSchedule();
 
                 const message = document.getElementById("save-message");
 
@@ -1261,6 +1428,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
 
         await loadData();
+
+        restoreSavedSchedule();
 
         render();
 

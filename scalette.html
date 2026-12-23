@@ -540,23 +540,68 @@
 
 <!-- Gestione della composizione -->
 
-<script src="js/scalette.js?v=5"></script>
+<script src="js/scalette.js?v=6"></script>
 
 <!-- Esportazione Word e PDF -->
 
 <script src="js/esporta-scaletta.js?v=2"></script>
 
-<!-- Apertura editor -->
+<!-- Apertura editor con salvataggio automatico -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const editButton = document.getElementById("edit-schedule");
+    "use strict";
 
-    if (editButton) {
-        editButton.addEventListener("click", function () {
+    const editButton = document.getElementById("edit-schedule");
+    const message = document.getElementById("export-message");
+
+    if (!editButton) return;
+
+    editButton.addEventListener("click", function () {
+
+        if (typeof window.getCurrentSchedule !== "function") {
+            if (message) {
+                message.textContent =
+                    "Attendi il caricamento dei canti prima di modificare la scaletta.";
+            }
+            return;
+        }
+
+        try {
+            const schedule = window.getCurrentSchedule();
+
+            if (!schedule || !Array.isArray(schedule.moments)) {
+                throw new Error("Dati della scaletta non disponibili.");
+            }
+
+            const hasContent = schedule.moments.some(item =>
+                item.songId || item.includeTitle === true
+            );
+
+            if (!hasContent) {
+                if (message) {
+                    message.textContent =
+                        "Inserisci almeno un momento nella scaletta prima di modificarla.";
+                }
+                return;
+            }
+
+            localStorage.setItem(
+                "sml_current_schedule",
+                JSON.stringify(schedule)
+            );
+
             window.location.href = "modifica-scaletta.html";
-        });
-    }
+
+        } catch (error) {
+            console.error("Errore apertura editor:", error);
+
+            if (message) {
+                message.textContent =
+                    "Impossibile salvare la scaletta. Riprova.";
+            }
+        }
+    });
 });
 </script>
 

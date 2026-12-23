@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!value) return "";
 
         const parts = value.split("-");
-
         if (parts.length !== 3) return value;
 
         const year = Number(parts[0]);
@@ -85,6 +84,17 @@ document.addEventListener("DOMContentLoaded", function () {
         return String(name || "Momento").toUpperCase();
     }
 
+    function getFilename(title, extension) {
+        const filename = (title || "Scaletta_Messa")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-zA-Z0-9_-]+/g, "_")
+            .replace(/^_+|_+$/g, "")
+            .slice(0, 70);
+
+        return `${filename || "Scaletta_Messa"}.${extension}`;
+    }
+
     // =========================================
     // CARICAMENTO ARCHIVI
     // =========================================
@@ -133,9 +143,14 @@ document.addEventListener("DOMContentLoaded", function () {
             list = data.cantemusSongs;
         } else if (
             item.source === "all" ||
-            String(item.source).startsWith("collection-")
+            String(item.source || "").startsWith("collection-")
         ) {
             list = data.archiveSongs;
+        } else {
+            list = [
+                ...data.archiveSongs,
+                ...data.cantemusSongs
+            ];
         }
 
         return list.find(song =>
@@ -157,17 +172,6 @@ document.addEventListener("DOMContentLoaded", function () {
             label.includes("chorus") ||
             label.includes("rit.")
         );
-    }
-
-    function getFilename(title, extension) {
-        const filename = (title || "Scaletta_Messa")
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[^a-zA-Z0-9_-]+/g, "_")
-            .replace(/^_+|_+$/g, "")
-            .slice(0, 70);
-
-        return `${filename || "Scaletta_Messa"}.${extension}`;
     }
 
     function getCurrentData() {
@@ -212,7 +216,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ? findSong(item, data)
             : null;
 
-        // MOMENTO LITURGICO
         if (item.includeTitle !== false) {
             elements.push({
                 text: getMomentName(item),
@@ -220,11 +223,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        if (!song) {
-            return elements;
-        }
+        if (!song) return elements;
 
-        // TITOLO DEL CANTO
         const title = song.title ||
             song.titolo ||
             "Canto senza titolo";
@@ -238,7 +238,6 @@ document.addEventListener("DOMContentLoaded", function () {
             type: "song"
         });
 
-        // STROFE E RITORNELLI
         const selectedParts = Array.isArray(item.selectedParts)
             ? item.selectedParts
             : [];
@@ -249,7 +248,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!Array.isArray(song.parts)) return;
 
             const part = song.parts[index];
-
             if (!part) return;
 
             const content = String(
@@ -380,7 +378,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const headerContent = [];
 
-            // TITOLO CENTRATO
             if (schedule.title) {
                 headerContent.push(
                     createWordParagraph(schedule.title, window.docx, {
@@ -393,7 +390,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
             }
 
-            // DATA A DESTRA
             if (schedule.date) {
                 headerContent.push(
                     createWordParagraph(
@@ -544,6 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let y = marginTop;
 
         // INTESTAZIONE
+
         if (schedule.title) {
             pdf.setFont("helvetica", "bold");
             pdf.setFontSize(16);
@@ -561,7 +558,6 @@ document.addEventListener("DOMContentLoaded", function () {
             y += titleLines.length * 7 + 3;
         }
 
-        // DATA A DESTRA
         if (schedule.date) {
             pdf.setFont("helvetica", "normal");
             pdf.setFontSize(10);
@@ -581,7 +577,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const contentStartY = y;
 
-        // GESTIONE COLONNE
+        // GESTIONE COLONNE E PAGINE
+
         function nextColumn() {
             if (columnIndex === 0) {
                 columnIndex = 1;
@@ -593,8 +590,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        function ensureSpace(height) {
-            if (y + height > pageHeight - marginBottom) {
+        function ensureLineSpace(lineHeight) {
+            if (y + lineHeight > pageHeight - marginBottom) {
                 nextColumn();
             }
         }
@@ -629,20 +626,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 availableWidth
             );
 
-            const totalHeight = lines.length * lineHeight;
+            // Ogni riga viene controllata singolarmente.
+            // In questo modo anche i testi lunghi possono
+            // proseguire correttamente nella colonna successiva.
 
-            ensureSpace(totalHeight);
+            lines.forEach(line => {
+                ensureLineSpace(lineHeight);
 
-            pdf.text(
-                lines,
-                columns[columnIndex] + indent,
-                y
-            );
+                pdf.text(
+                    line,
+                    columns[columnIndex] + indent,
+                    y
+                );
 
-            y += totalHeight + (options.after ?? 1);
+                y += lineHeight;
+            });
+
+            y += options.after ?? 1;
         }
 
-        // CONTENUTO
+        // CONTENUTO DELLA SCALETTA
+
         selectedMoments.forEach(item => {
             const elements = getMomentContent(item, data);
 
