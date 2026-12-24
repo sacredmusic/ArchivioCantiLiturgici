@@ -4422,26 +4422,6 @@
       "number": ""
     },
     {
-      "id": "cantemus-102a9f17-a9ed-41b0-8b07-bff1927c51a8",
-      "title": "adfs",
-      "description": "",
-      "parts": [],
-      "images": [],
-      "source": "cantemus",
-      "materials": [],
-      "number": ""
-    },
-    {
-      "id": "cantemus-6cab4f38-9e94-4416-b53c-5184359581cf",
-      "title": "asd",
-      "description": "",
-      "parts": [],
-      "images": [],
-      "source": "cantemus",
-      "materials": [],
-      "number": ""
-    },
-    {
       "id": "song-my0oleas-kuepyxs",
       "title": "Kyrie processionali",
       "description": "",
@@ -4601,6 +4581,647 @@
         }
       ],
       "number": "3"
+    },
+    {
+      "id": "song-my1jg71b-z14ir7og",
+      "title": "Benedirò il Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Benedirò il Signore in ogni tempo,\nsempre avrò sul labbro la sua lode.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Il Signore con me magnificate,\nesaltiamo insieme il suo nome.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Gustate quanto è buono il Signore,\ne com'è felice chi lo invoca!",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115323601_bwicu023.png",
+          "assetId": "image-asset-my1jfr9t-5ohbqofx",
+          "size": 549833,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115323601_bwicu023.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115336568_snb4dt64.png",
+          "assetId": "image-asset-my1jg1a0-inhyc9qs",
+          "size": 279160,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115336568_snb4dt64.png"
+        }
+      ],
+      "number": "4"
+    },
+    {
+      "id": "song-my1jjknx-ebehaapi",
+      "title": "Lodate Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Lodate Dio, schiere beate del cielo,\nlodate Dio, genti di tutta la terra:\ncantate a lui, che l'universo creò,\nsomma sapienza e splendore.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Lodate Dio, Padre che dona ogni bene,\nlodate Dio, ricco di grazia e perdono:\ncantate a lui, che tanto gli uomini amò\nda dare l'unico Figlio.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Lodate Dio, uno e trino Signore,\nlodate Dio, mèta e premio dei buoni:\ncantate a lui, sorgente d'ogni bontà,\nper tutti i secoli. Amen!",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Altro testo Strofa 1",
+          "content": "LODE ALL'ALTISSIMO, lode al Signor della gloria!\nAl re dei secoli forza, onore, vittoria!\nCantate a lui, tutti acclamate con noi:\ncielo e terra, esultate!",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Lode all'Altissimo, re dell'immenso creato:\ncon ali d'aquila tutti i suoi figli ha portato.\nCi guiderà: ed ogni uomo saprà\nquanto è grande il suo amore!",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": " Lode all'Altissimo, che a noi dal cielo ha parlato\ne per gli uomini l'unico Figlio ha donato.\nMorto per noi, Cristo cici chi chiama con lui\noltre il peccato e la morte.",
+          "position": 5
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Lode all'Altissimo, Padre di grazia infinita,\nche dona agli umili pace, benessere, vita.\nDio regnerà: e tutto a lui canterà\ngloria nei secoli! Amen!",
+          "position": 6
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115471032_g1w1sflj.png",
+          "assetId": "image-asset-my1jix14-au79rvzq",
+          "size": 500130,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115471032_g1w1sflj.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115492787_laj4w0mp.png",
+          "assetId": "image-asset-my1jjdtf-bvx8bd92",
+          "size": 677650,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115492787_laj4w0mp.png"
+        }
+      ],
+      "number": "5"
+    },
+    {
+      "id": "song-my1jm1jd-j71v5oe3",
+      "title": "Terra tutta, dà lode a Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Antifona",
+          "content": "Terra tutta, dà lode a Dio,\ncanta il tuo Signor!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Servite Dio nell'allegrezza,\ncantate tutti: grande è il Signor!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Sì, il Signore è nostro Dio:\nlui ci ha creati noi siamo suoi.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Noi siamo il gregge che egli guida,\npopolo suo: gloria al Signor!",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Gloria al Padre, gloria al Figlio,\ngloria allo Spirito: lode al Signor!",
+          "position": 4
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115604669_9zzwrj26.png",
+          "assetId": "image-asset-my1jls59-p7xeuag4",
+          "size": 617605,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115604669_9zzwrj26.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115613393_twdfa81w.png",
+          "assetId": "image-asset-my1jlyvl-ykonp3b9",
+          "size": 102104,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115613393_twdfa81w.png"
+        }
+      ],
+      "number": "6"
+    },
+    {
+      "id": "song-my1jqke5-pt9fwgtf",
+      "title": "Noi canteremo gloria a te",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Noi canteremo gloria te,\nPadre che dai la vita,\nDio d'immensa carità,\nTrinità infinita.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": " Tutto il creato vive in te,\nsegno della tua gloria:\ntutta la storia ti darà\nonore e vittoria.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "La tua Parola venne a noi,\nannuncio del tuo dono:\nla tua promessa porterà\nsalvezza e perdono.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Dio si è fatto come noi,\nè nato da Maria:\negli nel mondo ormai sarà\nverità, vita e via.",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 5",
+          "content": "Cristo è apparso in mezzo a noi, \nDio ci ha visitato: \ntutta la terra adorerà \nquel Bimbo che ci è nato",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 6",
+          "content": "Cristo il Padre rivelò,\nper noi aprì il suo cielo:\negli un giorno tornerà\nglorioso nel suo regno.",
+          "position": 5
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 7",
+          "content": "Manda, Signore, in mezzo a noi,\nmanda il Consolatore:\nlo Spirito di santità,\nSpirito dell'amore.",
+          "position": 6
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 8",
+          "content": "Vieni, Signore, in mezzo ai tuoi,\nvieni nella tua casa:\ndona la pace e l'unità,\nraduna la tua Chiesa.",
+          "position": 7
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "TUTTA LA TERRA CANTI A TE",
+          "content": "1. TUTTA LA TERRA CANTI A TЕ,\nDio dell'universo,\ntutto il creato viene a te,\nannuncia la tua gloria.\n\n2. Unico Dio sei per noi,\nfatti dalla tua mano:\nPadre, noi siamo figli tuoi,\npopolo che tu guidi.\n\n3. Nella tua casa accoglierai\nl'inno delle nazioni.\nA chi ti cerca tu darai\ndi lodarti per sempre.\n\n4. Sì, ogni uomo lo dirà:\n<<Buono è il Signore Dio,\nl'amore suo è verità,\nnei secoli fedele».",
+          "position": 8
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115812442_4kbyyts5.png",
+          "assetId": "image-asset-my1jq8gq-kxv1e6qk",
+          "size": 494865,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115812442_4kbyyts5.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115824090_aiqq727l.png",
+          "assetId": "image-asset-my1jqhga-ayfg3d5i",
+          "size": 538071,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115824090_aiqq727l.png"
+        }
+      ],
+      "number": "7"
+    },
+    {
+      "id": "song-my1julq2-hap7wrfw",
+      "title": "Quando tu ci chiami, o Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Quando tu ci chiami, o Signore,\ngioisce il cuore se tu ci parli.\nOggi tu ci inviti alla tua mensa\ne noi cantiamo te, o Signore.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Benedirò il Signore ora e sempre, in ogni tempo:\nsulla mia bocca sempre avrò la sua lode.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Guardate al Signore e sarete illuminati:\ni vostri volti non saranno confusi.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Gustate e vedete quanto è buono il Signore:\nfelice l'uomo che in lui si rifugia.",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Temete il Signore, voi che siete suoi amici:\nnon mancherà di nulla chi cerca Dio.",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 5",
+          "content": "Il volto del Signore segue sempre l'uomo giusto:\nsarà vicino a chi ha il cuore ferito.",
+          "position": 5
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 6",
+          "content": "Il povero che grida il Signore lo ascolta, \nda ogni angoscia e dalla morte lo salva.",
+          "position": 6
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798115991740_bdokote3.png",
+          "assetId": "image-asset-my1ju2t8-nmusk2fj",
+          "size": 521741,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798115991740_bdokote3.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116002605_0mejbicm.png",
+          "assetId": "image-asset-my1jub71-hqu3mr8z",
+          "size": 466206,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116002605_0mejbicm.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116012472_wjsoyif8.png",
+          "assetId": "image-asset-my1juit4-9vc0aogg",
+          "size": 406898,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116012472_wjsoyif8.png"
+        }
+      ],
+      "number": "8"
+    },
+    {
+      "id": "song-my1jwzgf-rqcyj55o",
+      "title": "Lodate il Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Lodate il Signore, egli è buono:\neterna è la sua misericordia.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "O Padre nostro, guarda la tua Chiesa,\nche tu raccogli intorno a questo altare.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": " Il tuo perdono rendi a chi ha peccato\ne in te, Signore, cerca la salvezza.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Il sacrificio di Gesù ti offriamo,\nche dona al mondo festa, vita e pace.",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116114248_cjqi14dh.png",
+          "assetId": "image-asset-my1jwpc8-2bimiwgg",
+          "size": 547387,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116114248_cjqi14dh.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116124163_dz3mfok5.png",
+          "assetId": "image-asset-my1jwwzn-l0s3m4ay",
+          "size": 576336,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116124163_dz3mfok5.png"
+        }
+      ],
+      "number": "9"
+    },
+    {
+      "id": "song-my1k0jyi-hyolsyhs",
+      "title": "La creazione giubili",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "La creazione giubili insieme agli angeli,\nti lodi, ti glorifichi, o Dio altissimo.\nGradisci il coro unanime di tutte le tue opere:\nbeata sei tu, o Trinità, per tutti i secoli.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Sei Padre, Figlio e Spirito, e Dio unico:\nmistero imperscrutabile, inaccessibile.\nMa con amore provvido raggiungi tutti gli uomini:\nbeata sei tu, o Trinità, per tutti i secoli.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "In questo tempio amabile ci chiami e convochi\nper fare un solo popolo di figli docili.\nCi sveli e ci comunichi la vita tua ineffabile:\nbeata sei tu, o Trinità, per tutti i secoli.",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116272317_ugzn07px.png",
+          "assetId": "image-asset-my1k03b1-mv6zlvdp",
+          "size": 548900,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116272317_ugzn07px.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116284320_pg4q745m.png",
+          "assetId": "image-asset-my1k0ckg-svlxcetl",
+          "size": 688096,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116284320_pg4q745m.png"
+        }
+      ],
+      "number": "10"
+    },
+    {
+      "id": "song-my1k2wng-7foww5l8",
+      "title": "Salga a te, Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Salga a te, Signore, l'inno della Chiesa,\nl'inno della fede che ci unisce in te.\nSia gloria e lode alla Trinità!\nSanto, santo, santo, per l'eternità.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Una è la fede, una la speranza,\nuno è l'amore che ci unisce a te.\nL'universo canta: Lode a te, Gesù!\nGloria al nostro Dio, gloria a Cristo Re!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Fonte d'acqua viva per la nostra sete,\nfonte di ogni grazia per l'eternità.\nCristo, uomo e Dio, vive in mezzo a noi:\negli, nostra via, vita e verità.",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116381847_2zyrf4c7.png",
+          "assetId": "image-asset-my1k2ftj-705d3ibf",
+          "size": 499749,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116381847_2zyrf4c7.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116393376_z8kpg30e.png",
+          "assetId": "image-asset-my1k2ops-w3c0f0yx",
+          "size": 468203,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116393376_z8kpg30e.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116400769_hiu4okwc.png",
+          "assetId": "image-asset-my1k2uf5-dxdvv1kf",
+          "size": 144114,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116400769_hiu4okwc.png"
+        }
+      ],
+      "number": "11"
+    },
+    {
+      "id": "song-my1k63ie-jfcojout",
+      "title": "Venite tutti a udire",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Venite tutti a udire l'annuncio.\nAscolta, o Chiesa di Dio, la Voce:\naprite il cuore alla vera Parola,\nsola parola di vita eterna.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Aprite il cuore alla vera Parola,\nsola parola di vita eterna.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Come fanciulli cantate di gioia: \negli sarà l'assoluta salvezza! \nFino agli estremi confini del mondo\ndite che sta per tornare il Signore.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Signore, manda il tuo Spirito Santo\na rinnovare la faccia alla terra:\ntutto il creato ora geme e sospira  \nperché sia libero e salvo ancora.",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116529730_pvb4emkm.png",
+          "assetId": "image-asset-my1k5lxe-ydnl1n2w",
+          "size": 625507,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116529730_pvb4emkm.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116540648_mjgxh88r.png",
+          "assetId": "image-asset-my1k5uco-9jqszy79",
+          "size": 575915,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116540648_mjgxh88r.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116549433_atn3cc3x.png",
+          "assetId": "image-asset-my1k614p-6pdxdiyd",
+          "size": 410198,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116549433_atn3cc3x.png"
+        }
+      ],
+      "number": "12"
+    },
+    {
+      "id": "song-my1k8n2d-o5kpsccz",
+      "title": "Venite al Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Venite al Signore, venite al SIgnore: sarete illuminati;\ngustate e vedete, gustate e vedete com'è buono il Signore!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Benedirò il Signore in ogni tempo,\nsulla mia bocca sempre la sua lode.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Rendiamo grazie a Dio Signore nostro,\nlodiamo insieme il Nome suo santo",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116657689_uanefo0c.png",
+          "assetId": "image-asset-my1k8cnt-5etapway",
+          "size": 617958,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116657689_uanefo0c.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116667384_0j142obo.png",
+          "assetId": "image-asset-my1k8k54-rjz7q32a",
+          "size": 547407,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116667384_0j142obo.png"
+        }
+      ],
+      "number": "13"
+    },
+    {
+      "id": "song-my1kd36e-58mabiu2",
+      "title": "Sai dov'è, fratello mio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Sai dov'è, fratello mio, il Signore della luce?\nQui  verrà, e nel profondo parlerà per noi Gesù.\nSplenderà sui nostri volti, guiderà i nostri passi.\nQui dimora la parola: tu con noi l'ascolterai:\ncon stupore, nella notte, presso te la sentirai.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Sai perché, fratello mio, questa cena ci rallegra?\nQui verrà, e nel silenzio siederà con co noi Gesù. \nSpezzerà ancora il pane, pregherà con noi il Padre.\nNella gioia del convito lo vedrai in mezzo a noi; \nnell'affanno dell'attesa soffrirà vicino a te.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "C'è tra noi qualcuno, forse, che deluso s'allontana?\nQui verrà, e per la vita lotterà con noi Gesù.\nSalverà ancora l'uomo, vincerà il nostro dubbio;\nnon si spenga la speranza che Gesù per noi aprì.\nNel cammino dei fratelli lui sarà, e l'amerai.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Sai chi è, fratello mio, quest'amico che ritorna?\nCercherai, finché un giorno tu vedrai con noi Gesù. \nLui sarà la nostra gloria, chiamerà i nostri nomi.\nLà nel cielo della luce tutu con noi esulterai;\nla fatica dell'attesa finirà, e tu vivrai",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116856022_d5scfxfl.png",
+          "assetId": "image-asset-my1kclp2-pbrvvxqt",
+          "size": 604733,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116856022_d5scfxfl.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116867062_0g587w90.png",
+          "assetId": "image-asset-my1kcu7q-g44cutfh",
+          "size": 521704,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116867062_0g587w90.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798116875773_6ilc9lax.png",
+          "assetId": "image-asset-my1kd0xp-aqiemekm",
+          "size": 341870,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798116875773_6ilc9lax.png"
+        }
+      ],
+      "number": "14"
     }
   ],
   "placements": [
@@ -5277,20 +5898,6 @@
       "position": 0
     },
     {
-      "id": "placement-cantemus-a93c23c5-d2fb-4501-a28b-ac2df6de505d-102a9f17-a9ed-41b0-8b07-bff1927c51a8-0",
-      "collectionId": "cantemus-domino",
-      "sectionId": null,
-      "songId": "cantemus-102a9f17-a9ed-41b0-8b07-bff1927c51a8",
-      "position": 0
-    },
-    {
-      "id": "placement-cantemus-780f75e9-ab1c-403b-bde9-3d9a91e4b9b3-6cab4f38-9e94-4416-b53c-5184359581cf-0",
-      "collectionId": "cantemus-domino",
-      "sectionId": null,
-      "songId": "cantemus-6cab4f38-9e94-4416-b53c-5184359581cf",
-      "position": 0
-    },
-    {
       "id": "placement-my1geozh-kg2yxfh",
       "collectionId": "cantemus-domino",
       "sectionId": "section-my0n8c4k-4ajiv0w",
@@ -5309,6 +5916,83 @@
       "collectionId": "cantemus-domino",
       "sectionId": "section-my0n8c4k-4ajiv0w",
       "songId": "song-my1isnky-uc5nz52g",
+      "position": 0
+    },
+    {
+      "id": "placement-my1jg736-3hjfqb2h",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1jg71b-z14ir7og",
+      "position": 0
+    },
+    {
+      "id": "placement-my1jjkq8-x0zkudoi",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1jjknx-ebehaapi",
+      "position": 0
+    },
+    {
+      "id": "placement-my1jm1lr-1qmswa71",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1jm1jd-j71v5oe3",
+      "position": 0
+    },
+    {
+      "id": "placement-my1jqkg7-k6u1omle",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1jqke5-pt9fwgtf",
+      "position": 0
+    },
+    {
+      "id": "placement-my1julv4-3jhhylda",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1julq2-hap7wrfw",
+      "position": 0
+    },
+    {
+      "id": "placement-my1jwzik-7a78le79",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1jwzgf-rqcyj55o",
+      "position": 0
+    },
+    {
+      "id": "placement-my1k0k0q-h9lteq4g",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1k0jyi-hyolsyhs",
+      "position": 0
+    },
+    {
+      "id": "placement-my1k2wrq-eevs3ycv",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1k2wng-7foww5l8",
+      "position": 0
+    },
+    {
+      "id": "placement-my1k63ma-7mzx14lp",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1k63ie-jfcojout",
+      "position": 0
+    },
+    {
+      "id": "placement-my1k8n48-xqne3zn3",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1k8n2d-o5kpsccz",
+      "position": 0
+    },
+    {
+      "id": "placement-my1kd38u-qrqaqvav",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8c4k-4ajiv0w",
+      "songId": "song-my1kd36e-58mabiu2",
       "position": 0
     }
   ]
