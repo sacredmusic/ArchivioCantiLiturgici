@@ -5222,6 +5222,1886 @@
         }
       ],
       "number": "14"
+    },
+    {
+      "id": "song-my1ko84w-g60qykgf",
+      "title": "Buon pastore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "1.",
+          "content": "S: Buon pastore, che conosci le tue pecorelle, Signore, pietà\nT: Signore, pietà\nS: Tu, che vai in cerca della pecorella smarrita, Cristo, pietà\nT: Cristo, pietà\nS: Tu, che ci guidi ai pascoli eterni, Signore, pietà\nT: Signore, pietà.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "2.",
+          "content": "S: Tu, che hai parole di vita eterna, Signore, pietà\nT: Signore, pietà\nS: Tu, che sei mite e umile di cuore, Cristo, pietà\nT: Cristo, pietà\nS: Tu che per noi ti sei fatto obbediente fino alla morte, Signore, pietà\nT: Signore, pietà.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117387382_r3v8xlkt.png",
+          "assetId": "image-asset-my1knzp2-f00hum9w",
+          "size": 586809,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117387382_r3v8xlkt.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117395558_1n6n52u5.png",
+          "assetId": "image-asset-my1ko606-i00un3up",
+          "size": 297425,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117395558_1n6n52u5.png"
+        }
+      ],
+      "number": "15"
+    },
+    {
+      "id": "song-my1krmb2-ybbpv8dx",
+      "title": "Signore, tu che sei via",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Signore, tu che sei via per ricondurci al Padre, abbi pietà di noi!\nT: Signore, pietà!    oppure   Kyrie, eleison!\nS: Cristo, tu che sei verità per guidarci al bene, abbi pietà di noi!\nT: Cristo, pietà!    oppure   Christe, eleison!\nS: Signore, tu che sei vita per ravvivaci in te, abbi pietà d i noi!\nT: Signore, pietà!     oppure   Kyrie, eleison!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117545411_fw2ehg1y.png",
+          "assetId": "image-asset-my1krdmr-jr3yv9p1",
+          "size": 686918,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117545411_fw2ehg1y.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117553827_aofwgjk1.png",
+          "assetId": "image-asset-my1krk4j-uecj50sj",
+          "size": 691070,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117553827_aofwgjk1.png"
+        }
+      ],
+      "number": "16"
+    },
+    {
+      "id": "song-my1kux85-1fqd5gap",
+      "title": "Signore. mandato dal Padre",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Signore, mandato dal Padre a salvare i contriti di cuore, abbi pietà di noi!\nT: Signore, pietà!      oppure      Kyrie, eleison!\nS: Cristo, che  sei venuto a chiamare i peccatori, abbi pietà di noi!\nT: Cristo, pietà!      oppure      Christe, eleison!\nS: Signore, che intercedi per noi presso il Padre, abbi pietà di noi!\nT: Signore, pietà!      oppure      Kyrie, eleison!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117696576_fvmai5fx.png",
+          "assetId": "image-asset-my1kum9s-ayqini1l",
+          "size": 561984,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117696576_fvmai5fx.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117707186_88qw1yl6.png",
+          "assetId": "image-asset-my1kuugi-b2i1z2jx",
+          "size": 531407,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117707186_88qw1yl6.png"
+        }
+      ],
+      "number": "17"
+    },
+    {
+      "id": "song-my1kx8yf-befu64qe",
+      "title": "O Signore, abbi pietà",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "O Signore, abbi pietà. \nO Signore, abbi pietà\ndel tuo popolo.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Non adirarti, Signore,\nnon ricordarti più dei nostri paccati:\ntu ci hai redenti, o Salvatore.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Ti sei offerto per noi,\nper riscattarci da tutti i nostri peccati:\ntu ci hai redenti, o Salvatore.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Vieni a cercare i perduti\nper ricondurli ai pascoli eterni del cielo:\ntu ci hai redenti, o Salvatore.",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117815966_i8xjweu8.png",
+          "assetId": "image-asset-my1kx6e6-xnvzi06t",
+          "size": 699499,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117815966_i8xjweu8.png"
+        }
+      ],
+      "number": "18"
+    },
+    {
+      "id": "song-my1kzea0-q47lzjll",
+      "title": "Dio grande",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Dio grande, Dio santo e forte, santo e immortale, Signore, pietà.\nT: Signore, pietà.\nS: Tu, che vieni a salvarci, Cristo, pietà.\nT: Cristo, pietà.\nS: Tu, che tornerai alla fine dei tempi, Signore, pietà.\nT: Signore, pietà.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117911515_84mmzsbt.png",
+          "assetId": "image-asset-my1kz84b-z4n2kdfs",
+          "size": 556397,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117911515_84mmzsbt.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798117917175_f1083l10.png",
+          "assetId": "image-asset-my1kzchj-7ret45xe",
+          "size": 284052,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798117917175_f1083l10.png"
+        }
+      ],
+      "number": "19"
+    },
+    {
+      "id": "song-my1l5bg2-jp4eep2m",
+      "title": "Signore, fonte d'immensa bontà",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Signore, fonte d'immensa bontà, perdona al peccatore che si pente, pietà!\nT: Signore, luce feconda di bene, illumina il cammino di chi torna, pietà!\nS: Cristo, fonte di vita, Cristo, nostra salvezza, salvaci dal peccato che c'insidia, pietà!\nT: Cristo, segno di pace, Cristo, nostro conforto, donaci la speranza che ci salva, pietà!\nS: Signore, sole d'eterna bellezza, risana il cuore di chi volge al male, pietà!\nT: Signore, voce che penetra i cieli, sorreggi la preghiera di chi soffre, pietà!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118178897_1jwx2ab4.png",
+          "assetId": "image-asset-my1l4yfl-zbfdgixu",
+          "size": 704050,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118178897_1jwx2ab4.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118187747_4r4bzgs6.png",
+          "assetId": "image-asset-my1l559f-905a71mm",
+          "size": 601350,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118187747_4r4bzgs6.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118193518_xh67ctaf.png",
+          "assetId": "image-asset-my1l59pq-wg6i9k8h",
+          "size": 303389,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118193518_xh67ctaf.png"
+        }
+      ],
+      "number": "20"
+    },
+    {
+      "id": "song-my1layhs-7ibju4zo",
+      "title": "Figlio del Dio vivente",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Figlio del Dio vivente, abbi pietà di noi!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Tu, che per mezzo dello Spirito Santo\nhai offerto te stesso, innocente, \na Dio per purificarci dalle opere morte:",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Tu, che ti sei offerto per tutti gli uomini;\ntu, che sei morto una volta per sempre per i peccati,\ngiusto per gli ingiusti:",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Tu, che sei venuto in questo mondo\na guarire ciò che era malato\ne a cercare ciò che era perduto:",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Tu, che sei stato mandato dal Padre\nnon per giudicare il mondo,\nma perché il mondo si salvi per mezzo tuo:",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 5",
+          "content": "Tu, che sei mite e umile di cuore;\ntu, che chiami a te gli affaticati e oppressi;\ntu, che hai parole di perdono e di speranza:",
+          "position": 5
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 6",
+          "content": "Tu, che sei venuto nel mondo\nperché gli uomini abbiano la vita,\ne l'abbiano in abbondanza:",
+          "position": 6
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 7",
+          "content": "Buon Pastore, che dai la vita; \nGesù, verità che ci fa liberi;\nGesù, unica via che ci conduce al Padre:",
+          "position": 7
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 8",
+          "content": "Cristo Signore, risurrezione e vita, \nche anche dopo la morte\nfai vivere chi in te crede e spera:",
+          "position": 8
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 9",
+          "content": "Gesù, vite vera della vigna\nche il Padre coltiva e pota\nperché porti più frutto:",
+          "position": 9
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 10",
+          "content": "Tu, che sei morto e risorto\ne ora siedi alla alla destra del Padre\na intercedere per noi:",
+          "position": 10
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118444481_motgk4on.png",
+          "assetId": "image-asset-my1lancw-jby6t9ya",
+          "size": 498489,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118444481_motgk4on.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118454537_h274zwc7.png",
+          "assetId": "image-asset-my1lav49-oo53554l",
+          "size": 654321,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118454537_h274zwc7.png"
+        }
+      ],
+      "number": "21"
+    },
+    {
+      "id": "song-my1lbzj0-u1joaae9",
+      "title": "Kyrie, eleison",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Kyrie, eleison! Kyrie, eleison!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118504301_ir2h73wl.png",
+          "assetId": "image-asset-my1lbxil-dvs066dd",
+          "size": 479455,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118504301_ir2h73wl.png"
+        }
+      ],
+      "number": "22"
+    },
+    {
+      "id": "song-my1ldcv5-1bdo8iij",
+      "title": "Kyrie, eleison",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Kyrie, eleison\nT: Kyrie, eleison\nS: Christe, eleison\nT: Christe, eleison\nS: Kyrie, eleison\nT: Kyrie, eleison",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118568300_8bu35fj2.png",
+          "assetId": "image-asset-my1ldawc-8lm6s7tz",
+          "size": 298664,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118568300_8bu35fj2.png"
+        }
+      ],
+      "number": "23"
+    },
+    {
+      "id": "song-my1lg770-y6vdgio6",
+      "title": "Gloria, gloria",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria, gloria in excelsis Deo!\nGloria, gloria in excelsis Deo!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "1.",
+          "content": "E pace in terra agli uomini, amati dal Signore. Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. ",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "2.",
+          "content": "Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "3.",
+          "content": "Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118686795_li6mhgaf.png",
+          "assetId": "image-asset-my1lfubv-4ifio7ph",
+          "size": 593224,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118686795_li6mhgaf.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118697376_me5xn1cz.png",
+          "assetId": "image-asset-my1lg2hs-58iu2pbd",
+          "size": 514275,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118697376_me5xn1cz.png"
+        }
+      ],
+      "number": "24"
+    },
+    {
+      "id": "song-my1li8xg-n5k2mpzs",
+      "title": "Gloria a Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Gloria a Dio nell’alto dei cieli e pace in terra agli uomini, amati dal Signore. Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi. Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.\n\nAmen",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118755000_xp90zv5h.png",
+          "assetId": "image-asset-my1lhayg-gt1opo6t",
+          "size": 532160,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118755000_xp90zv5h.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118764305_bwkrhg2l.png",
+          "assetId": "image-asset-my1lhi4x-31g92mso",
+          "size": 816485,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118764305_bwkrhg2l.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118772681_8v9uw95s.png",
+          "assetId": "image-asset-my1lholl-9er3sqmz",
+          "size": 283739,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118772681_8v9uw95s.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118780277_q7dh0c3r.png",
+          "assetId": "image-asset-my1lhugl-11u67a1d",
+          "size": 611155,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118780277_q7dh0c3r.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118788918_482mm4x5.png",
+          "assetId": "image-asset-my1li14m-pd2w5utv",
+          "size": 601706,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118788918_482mm4x5.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118796666_vgohy7j8.png",
+          "assetId": "image-asset-my1li73u-zcpttfgn",
+          "size": 581390,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118796666_vgohy7j8.png"
+        }
+      ],
+      "number": "25"
+    },
+    {
+      "id": "song-my1lk4mo-llktrym1",
+      "title": "Gloria a Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Gloria a Dio nell’alto dei cieli e pace in terra agli uomini, amati dal Signore. Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi. Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.\n\nAmen",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118844197_c6yft98p.png",
+          "assetId": "image-asset-my1lj7s5-5oku93fu",
+          "size": 516795,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118844197_c6yft98p.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118856749_jwd4jadi.png",
+          "assetId": "image-asset-my1ljhgt-4rhvsprd",
+          "size": 461026,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118856749_jwd4jadi.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118863838_r7mr3w86.png",
+          "assetId": "image-asset-my1ljmxq-bl8lojcg",
+          "size": 200403,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118863838_r7mr3w86.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118869778_q9hzhi8u.png",
+          "assetId": "image-asset-my1ljriq-08rze22h",
+          "size": 463991,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118869778_q9hzhi8u.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118877437_etxelvys.png",
+          "assetId": "image-asset-my1ljxfh-kb3fink6",
+          "size": 455295,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118877437_etxelvys.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118884679_l1nyw1m4.png",
+          "assetId": "image-asset-my1lk30n-a629zskn",
+          "size": 465621,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118884679_l1nyw1m4.png"
+        }
+      ],
+      "number": "26"
+    },
+    {
+      "id": "song-my1llsmb-846a6v69",
+      "title": "Gloria a Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Gloria a Dio nell’alto dei cieli e pace in terra agli uomini, amati dal Signore. Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi. Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.\n\nAmen",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118925288_jczqgmp9.png",
+          "assetId": "image-asset-my1lkyco-pc907k84",
+          "size": 330238,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118925288_jczqgmp9.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118931497_82605uwg.png",
+          "assetId": "image-asset-my1ll355-7bmxv49l",
+          "size": 601380,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118931497_82605uwg.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118939106_mkh0im2x.png",
+          "assetId": "image-asset-my1ll90i-6x1doesh",
+          "size": 234048,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118939106_mkh0im2x.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118945785_63nfg5wd.png",
+          "assetId": "image-asset-my1lle61-ka25iiar",
+          "size": 512955,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118945785_63nfg5wd.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118952793_6namgu4c.png",
+          "assetId": "image-asset-my1lljkp-i6bcju5t",
+          "size": 587194,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118952793_6namgu4c.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798118959167_wdb8t8yy.png",
+          "assetId": "image-asset-my1llohr-a80xfjvh",
+          "size": 245030,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798118959167_wdb8t8yy.png"
+        }
+      ],
+      "number": "27"
+    },
+    {
+      "id": "song-my1lo0lx-rctu5642",
+      "title": "Gloria! Gloria",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria! Gloria in excelsis Deo!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "E pace in terra agli uomini, amati dal Signore. Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi. Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.\n\nAmen",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119024090_71jf0xwv.png",
+          "assetId": "image-asset-my1ln2l6-74jwdg3a",
+          "size": 481418,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119024090_71jf0xwv.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119034572_r7h4ybmu.png",
+          "assetId": "image-asset-my1lnaoc-iyhyv1h0",
+          "size": 625833,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119034572_r7h4ybmu.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119041428_mdst59hg.png",
+          "assetId": "image-asset-my1lnfys-oqu0u4or",
+          "size": 221575,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119041428_mdst59hg.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119050940_blatw1ub.png",
+          "assetId": "image-asset-my1lnnb0-2ohcjzd6",
+          "size": 455015,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119050940_blatw1ub.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119060205_3qs0t39m.png",
+          "assetId": "image-asset-my1lnugd-ia2e4w6x",
+          "size": 461647,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119060205_3qs0t39m.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119065820_aqb6lgur.png",
+          "assetId": "image-asset-my1lnysc-2x3ds1jw",
+          "size": 387746,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119065820_aqb6lgur.png"
+        }
+      ],
+      "number": "28"
+    },
+    {
+      "id": "song-my1lpqcs-7zexnqwb",
+      "title": "Gloria a Dio nei cieli!",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria a Dio nei cieli! \nPace su tutta la terra!\n\nGloria a Dio nei cieli! \nPace su tutta la terra!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Noi ti lodiamo, ti benediciamo, ti adoriamo, ti glorifichiamo, ti rendiamo grazie per la tua gloria immensa, Signore Dio, Re del cielo, Dio Padre onnipotente. Signore, Figlio unigenito, Gesù Cristo, Signore Dio, Agnello di Dio, Figlio del Padre, tu che togli i peccati del mondo, abbi pietà di noi; tu che togli i peccati del mondo, accogli la nostra supplica; tu che siedi alla destra del Padre, abbi pietà di noi. Perché tu solo il Santo, tu solo il Signore, tu solo l’Altissimo, Gesù Cristo, con lo Spirito Santo: nella gloria di Dio Padre.\n\nAmen",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119138709_obdfm97f.png",
+          "assetId": "image-asset-my1lpj11-c8uynpm5",
+          "size": 561646,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119138709_obdfm97f.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119144966_nsti6soc.png",
+          "assetId": "image-asset-my1lpnuu-67eywvq9",
+          "size": 280914,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119144966_nsti6soc.png"
+        }
+      ],
+      "number": "29"
+    },
+    {
+      "id": "song-my1lrd9o-6qi0a80s",
+      "title": "Gloria in excelsis Deo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Glória in excélsis Deo\net in terra pax homínibus bonæ voluntátis.\nLaudámus te,\nbenedícimus te,\nadorámus te,\nglorificámus te,\ngrátias ágimus tibi propter magnam glóriam tuam,\nDómine Deus, Rex cæléstis,\nDeus Pater omnípotens.\nDómine Fili Unigénite, Jesu Christe,\nDómine Deus, Agnus Dei, Fílius Patris,\nqui tollis peccáta mundi, miserére nobis;\nqui tollis peccáta mundi, súscipe deprecatiónem nostram.\nQui sedes ad déxteram Patris, miserére nobis.\nQuóniam tu solus Sanctus,\ntu solus Dóminus,\ntu solus Altíssimus, Jesu Christe,\ncum Sancto Spíritu: in glória Dei Patris.\n\nAmen.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119200333_n1ih7mki.png",
+          "assetId": "image-asset-my1lqukt-i07fbhhn",
+          "size": 798479,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119200333_n1ih7mki.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119208420_onuyg2vi.png",
+          "assetId": "image-asset-my1lr0tg-q07bengt",
+          "size": 792898,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119208420_onuyg2vi.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119216842_p9xl5ik7.png",
+          "assetId": "image-asset-my1lr7be-6eqgp35l",
+          "size": 767608,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119216842_p9xl5ik7.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119222266_yfz3zlkt.png",
+          "assetId": "image-asset-my1lrbi2-b0t1a74w",
+          "size": 274878,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119222266_yfz3zlkt.png"
+        }
+      ],
+      "number": "30"
+    },
+    {
+      "id": "song-my1ls8a8-v7yeek4k",
+      "title": "Alleluia",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Alleluia, alleluia, alleluia",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119260455_h72fm1jj.png",
+          "assetId": "image-asset-my1ls4yv-k35fv81x",
+          "size": 275993,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119260455_h72fm1jj.png"
+        }
+      ],
+      "number": "31"
+    },
+    {
+      "id": "song-my1lsupt-i2ci6qfu",
+      "title": "Alleluia",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Alleluia, alleluia, alleluia!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119291478_mr5aklpk.png",
+          "assetId": "image-asset-my1lsswm-os69r2b6",
+          "size": 288429,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119291478_mr5aklpk.png"
+        }
+      ],
+      "number": "32"
+    },
+    {
+      "id": "song-my1ltk0g-xpfyro2z",
+      "title": "Alleluia",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Alleluia, alleluia, alleluia.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119324334_picwuqpi.png",
+          "assetId": "image-asset-my1lti9a-vfbrrh7q",
+          "size": 278727,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119324334_picwuqpi.png"
+        }
+      ],
+      "number": "33"
+    },
+    {
+      "id": "song-my1lu952-544bl004",
+      "title": "Alleluia",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Alleluia, alleluia, alleluia!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119356898_6efosstv.png",
+          "assetId": "image-asset-my1lu7du-v62qx7xn",
+          "size": 277723,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119356898_6efosstv.png"
+        }
+      ],
+      "number": "34"
+    },
+    {
+      "id": "song-my1lw181-q0d1i9we",
+      "title": "Alleluia - da questo sapranno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Alleluia, alleluia, alleluia, alleluia.\nDa questo sapranno che siete miei discepoli:\nse vi amerete gli uni gli altri, dice il Signore.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119434398_vzk5l47u.png",
+          "assetId": "image-asset-my1lvv6m-l2vklb59",
+          "size": 514182,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119434398_vzk5l47u.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119440211_l9nr2h8k.png",
+          "assetId": "image-asset-my1lvzo3-lut3ca2x",
+          "size": 230057,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119440211_l9nr2h8k.png"
+        }
+      ],
+      "number": "35"
+    },
+    {
+      "id": "song-my1lz15m-ed62gm7i",
+      "title": "Alleluia - Oggi la Chiesa",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Ritornello",
+          "content": "S: Alleluia, alleluia, alleluia, alleluia!\nT: Alleluia, alleluia, alleluia, alleluia!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Oggi la Chiesa di Cristo è festa!\nChiesa sei bella, sei viva, sei vera!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Cristo cammina sempre con noi!\nChiesa più forte! Chiesa più nuova!",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Chiesa d'amore, Chiesa di pace!\nSempre più grande, sempre più giovane!",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Cristo, parola del Dio vivente, \nporti la luce, guidi al Padre!",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 5",
+          "content": "Cristo sei pane spezzato per noi;\nformi la Chiesa, doni la vita.",
+          "position": 5
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119572436_6i1u6mmi.png",
+          "assetId": "image-asset-my1lytp0-mhamfekm",
+          "size": 569929,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119572436_6i1u6mmi.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119579600_1crfbgmd.png",
+          "assetId": "image-asset-my1lyz80-5iv7sj77",
+          "size": 390669,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119579600_1crfbgmd.png"
+        }
+      ],
+      "number": "36"
+    },
+    {
+      "id": "song-my1lzvpn-5pbxqjfp",
+      "title": "Alleluia - Lodiamo il Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Alleluia, lodiamo il Signore!\nAlleluia, alleluia",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119619478_ecyosehj.png",
+          "assetId": "image-asset-my1lztzq-d4id08fr",
+          "size": 315543,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119619478_ecyosehj.png"
+        }
+      ],
+      "number": "37"
+    },
+    {
+      "id": "song-my1m28fr-qz31h20g",
+      "title": "Alleluia - Cantate al Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Alleluia! Alleluia!\nAlleluia! Alleluia!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Cantate al Signore con inni,\nperchè egli fa meraviglie,\ncantate al Signore con gioia!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "La sua giustizia rivela\ne mostra la sua vittoria\nai popoli di tutto il mondo.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "La sua promessa ricorda\ne mostra la sua tenerezza\nai figli del popolo suo.",
+          "position": 3
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119720679_cmmqy72n.png",
+          "assetId": "image-asset-my1m202v-qugnb1j7",
+          "size": 565544,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119720679_cmmqy72n.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119728837_u87blkkg.png",
+          "assetId": "image-asset-my1m26dh-96zz2ai7",
+          "size": 546225,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119728837_u87blkkg.png"
+        }
+      ],
+      "number": "38"
+    },
+    {
+      "id": "song-my1m3b3i-yax0rs32",
+      "title": "Alleluia",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Alleluia, alleluia, alleluia!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119773638_uug8fwog.png",
+          "assetId": "image-asset-my1m34xy-lizedejd",
+          "size": 449209,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119773638_uug8fwog.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119779283_hmd0llga.png",
+          "assetId": "image-asset-my1m39ar-vakhoai6",
+          "size": 198794,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119779283_hmd0llga.png"
+        }
+      ],
+      "number": "39"
+    },
+    {
+      "id": "song-my1m5wza-tpx7vy5g",
+      "title": "Alleluia - A Cristo Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. A Cristo Signore, Sapienza del Padre:\n2. A Cristo Signore, parola di vita:\n3. A Cristo Signore, che regna risorto:\n4. A Cristo Signore, che vive nell'uomo:\n5. A Cristo Signore, che dona speranza:\n6. A Cristo Signore, splendente di luce:\n7. A Cristo Signore, glorioso nel cielo:\n8. A Cristo Signore, il \"Pane dei forti\".",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria, gloria, alleluia!\nGloria, gloria, alleluia!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119894878_u1hpgrkn.png",
+          "assetId": "image-asset-my1m5qhq-bifnnfp2",
+          "size": 636212,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119894878_u1hpgrkn.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119900486_r1exlw6i.png",
+          "assetId": "image-asset-my1m5uti-3tmrjmtx",
+          "size": 128254,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119900486_r1exlw6i.png"
+        }
+      ],
+      "number": "40"
+    },
+    {
+      "id": "song-my1m7f15-mu8jbxp6",
+      "title": "Alleluia - Venite a me",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Venite a me: Alleluia!\nCredete in me: alleluia!\nIo sono la via, la verità:\nalleluia, alleluia!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Restate in me: alleluia!\nvivete in me: alleluia!\nIo sono la vita, la santità:\nalleluia, alleluia!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Cantate con me: alleluia!\ndanzate con me: alleluia!\nIo sono la gioia, la libertà:\nalleluia, allelui",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798119970778_qqsgvdnb.png",
+          "assetId": "image-asset-my1m7d22-eji82b9p",
+          "size": 642702,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798119970778_qqsgvdnb.png"
+        }
+      ],
+      "number": "41"
+    },
+    {
+      "id": "song-my1m97cd-zmerdq1d",
+      "title": "Alleluia - Passeranno i cieli",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Passeranno i cieli e passerà la terra,\nla sua Parola non passerà!\nAlleluia, alleluia!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Alleluia, alleluia,\nalleluia! alleluia!\nAlleluia, alleluia!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120054265_34rrqkbm.png",
+          "assetId": "image-asset-my1m95h5-x3in2b7l",
+          "size": 576606,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120054265_34rrqkbm.png"
+        }
+      ],
+      "number": "42"
+    },
+    {
+      "id": "song-my1mdcb7-y7hviv4n",
+      "title": "Gloria a Cristo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. Gloria a Cristo, \nsplendore eterno del Dio vivente!\n2. Gloria a Cristo,\nsapienza eterna del Dio vivente!\n3. Gloria a Cristo,\nparola eterna del Dio vivente!\n4. Gloria a Cristo,\nla luce immortale del Padre celeste!\n5. Gloria a Cristo,\nla vita e la forza di tutti i viventi!\n6. Gloria a Cristo,\nche viene nel mondo a nostra salvezza!\n7. Gloria a Cristo, \nche muore e risorge per tutti i fratelli!\n8. Gloria a Cristo,\nche ascende nei cieli alla destra del Padre!\n9. Gloria a Cristo,\nche dona alla Chiesa lo Spirito Santo!\n10. Gloria a Cristo,\nche ritornerà alla fine dei tempi!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria a te, Signor!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120182406_aecvi1xr.png",
+          "assetId": "image-asset-my1mbwcm-mdi48fqj",
+          "size": 327509,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120182406_aecvi1xr.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120188551_muttbtfq.png",
+          "assetId": "image-asset-my1mc13b-qm1mstmc",
+          "size": 227513,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120188551_muttbtfq.png"
+        }
+      ],
+      "number": "43"
+    },
+    {
+      "id": "song-my1mf6bb-jonvmfb1",
+      "title": "Lode, onore a te",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Lode, onore a te, Signore Gesù!\n\n1. Oggi non indurite il vostro cuore, ma ascoltate la voce del Signore!\n2. Non di solo pane vive l'uomo, ma d'ogni parola di Dio.\n",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120327965_qxfdz9l7.png",
+          "assetId": "image-asset-my1mf0nx-kpos6pcv",
+          "size": 275042,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120327965_qxfdz9l7.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120332909_vevmaj3i.png",
+          "assetId": "image-asset-my1mf4h9-a0neky0v",
+          "size": 502658,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120332909_vevmaj3i.png"
+        }
+      ],
+      "number": "44"
+    },
+    {
+      "id": "song-my1mh7xs-o1nbp0mz",
+      "title": "Gloria a te, o Cristo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "T: Gloria a te, o Cristo, Verbo di Dio.\nS: Dio ha tanto amato il mondo, da dare il suo Figlio unigenito: chi crede in lui, ha la vita eterna.\noppure: Le tue parole, Signore, sono spirito e vita: tu solo hai parole di vita eterna.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120423002_6wk2f27f.png",
+          "assetId": "image-asset-my1mh1zu-19x8of8q",
+          "size": 520348,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120423002_6wk2f27f.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120428844_oc0sbuq5.png",
+          "assetId": "image-asset-my1mh6i4-6hll3l77",
+          "size": 259889,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120428844_oc0sbuq5.png"
+        }
+      ],
+      "number": "45"
+    },
+    {
+      "id": "song-my1mkad0-p7douc2e",
+      "title": "Cristo Signore, Verbo del Padre",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. Cristo Signore, Verbo del Padre, gloria e lode a te.\n2.Cristo Signore, Capo della Chiesa, gloria e lode a te.\n3.Cristo Signore, pace e perdono, gloria e lode a te.\n4.Cristo Signore, Pasqua e salvezza, gloria e lode a te.\n5.Cristo Signore, Servo dei poveri, gloria e lode a te.\n6.Cristo Signore, Santo di Dio, gloria e lode a te.\n7.Cristo Signore, Figlio di Maria, gloria e lode a te.\n8.Cristo Signore, Cibo di vita, gloria e lode a te.\n9.Cristo Signore, Luce del mondo, gloria e lode a te.\n10.Cristo Signore, Fonte dello Spirito, gloria e lode a te.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria e lode a te.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120570724_rcw6i6tc.png",
+          "assetId": "image-asset-my1mk7z8-sp4zbcfn",
+          "size": 526625,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120570724_rcw6i6tc.png"
+        }
+      ],
+      "number": "46"
+    },
+    {
+      "id": "song-my1mlo74-cb2mlj85",
+      "title": "Gloria e lode",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria e lode a te, o Cristo!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. Vi do un comandamento nuovo:\namatevi come io vi amo.\n2. Parola, venuta a noi dal Padre,\ntu giudichi, liberi e rinnovi.\n3. Signore, sconfitto sulla croce,\ntu sei con noi, vivo nella gloria.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120635545_72arq23y.png",
+          "assetId": "image-asset-my1mllzt-8qxa98dn",
+          "size": 487574,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120635545_72arq23y.png"
+        }
+      ],
+      "number": "47"
+    },
+    {
+      "id": "song-my1mn74i-ov46p3k0",
+      "title": "Il Signore è la luce",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. Il Signore è la luce che vince la notte!\n2. Il Signore è l'amore che vince il peccato!\n3. Il Signore è la gioia che vince l'angoscia!\n4. Il Signore è la pace che vince la guerra!\n5. Il Signore è speranza di un nuovo futuro!\n6. Il Signore è la vita che vince la morte!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria, gloria, cantiamo al Signore!\nGloria, gloria, cantiamo al Signore!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120706350_98oq9bln.png",
+          "assetId": "image-asset-my1mn4mm-ceobnu2w",
+          "size": 672128,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120706350_98oq9bln.png"
+        }
+      ],
+      "number": "48"
+    },
+    {
+      "id": "song-my1mp8qf-asnaq4pw",
+      "title": "Gloria e lode a te",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria e lode, gloria e lode a te,\no Cristo.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "STROFA",
+          "content": "Per noi Cristo si è fatto obbediente fino alla morte, \ne alla morte di croce.\n\nPer questo Dio l'ha esaltato\ne gli ha dato il nome che è sopra ogni altro nome.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120802537_ys0lkj27.png",
+          "assetId": "image-asset-my1mp6uh-ooww3x9e",
+          "size": 594970,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120802537_ys0lkj27.png"
+        }
+      ],
+      "number": "49"
+    },
+    {
+      "id": "song-my1msdq7-9gk02975",
+      "title": "Fa' che ascoltiamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Fa' che ascoltiamo, Signore, la tua voce!\nla tua voce, o Signore.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120949065_2mooqi4v.png",
+          "assetId": "image-asset-my1msbwp-7sz2fcxd",
+          "size": 481741,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120949065_2mooqi4v.png"
+        }
+      ],
+      "number": "50"
+    },
+    {
+      "id": "song-my1mtdx0-lzuya2di",
+      "title": "Quando mostrerò",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Quando mostrerò la mia santità in mezzo a voi,\nvi radunerò tra le genti e vi darò un cuore nuovo.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798120996126_s3m472ay.png",
+          "assetId": "image-asset-my1mtc7y-03ldtok8",
+          "size": 496157,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798120996126_s3m472ay.png"
+        }
+      ],
+      "number": "51"
+    },
+    {
+      "id": "song-my1mx0va-2qzf6jl7",
+      "title": "Parola di Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Parola di Dio che fai l'universo,\nParola di Dio, Parola di vita,\nParola di Dio, per l'uomo d'oggi,\nParola di Dio, non stare lontano!\nPerché stai assente?\nParola di Dio, non stare lontano!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Parola di Dio, divina alleanza,\nParola di Dio che dici il perdono,\nParola di Dio, messaggio dii pace,\nParola di Dio, rovescia la morte!\nPerché tanto odio?\nParola di Dio, rovescia la morte!",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Parola di Dio che fai ritornare\nParola di Dio che vinci ogni male,\nParola di Dio che ch sei liibertà,\nParola di Dio, abbattiile le sbarre! sba\nPerché tanti schiavi?\nParola di Dio, abbatti le sbarre!",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Parola di Dio che incendi la notte,\nParola di Dio che indichi il Giorno,\nParola di Dio, sul nostro cammino,\nParola di Dio, tu aprici gli occhi!\nPerché tanti ciechi?\nParola di Dio, tu aprici gli occhi!",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 5",
+          "content": "Parola di Dio che apri le acque,\nParola di Dio che domini i venti,\nParola did Dio, Dio più forte di tutto,\nParola di Dio, tu porta speranza!\nPerché tanto pianto?\nParola di Dio, tu porta speranza!",
+          "position": 4
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 6",
+          "content": "Parola di Dio, sorgente fra i sassi, \nParola di Dio che nutri di pane, \nParola di Dio, nascosta nei solchi, \nParola di Dio, rivoltaci il cuore!\nPerché queste pietre?\nParola di Dio, rivoli di rivoltaci il cuore!",
+          "position": 5
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 7",
+          "content": "Parola di Dio, più sole del sole.\nParola di Dio a forma di croce,\nParola di Dio al centro dei tempi\nParola di Dio, rispondi a chi grida!\nPerché il tuo silenzio?\nParola di Dio, rispondi a chi grida!",
+          "position": 6
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121159877_7w1x8u6p.png",
+          "assetId": "image-asset-my1mwukl-ovsmvjc1",
+          "size": 608619,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121159877_7w1x8u6p.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121165582_2zzm95oz.png",
+          "assetId": "image-asset-my1mwyz2-hcc3x6bs",
+          "size": 658412,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121165582_2zzm95oz.png"
+        }
+      ],
+      "number": "52"
+    },
+    {
+      "id": "song-my1myurk-ryxemxe1",
+      "title": "Gloria e lode a te",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Gloria e lode a te,\no Cristo Signore!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. Lode a te, Sapienza eterna di Dio. Lode e gloria!\n2. Lode a te, Splendore del volto del Padre. Lode e gloria!\n3. Lode a te, o Luce che illumina il mondo. Lode e gloria!\n4. Lode a te, o Verbo e Cibo di vita. Lode e gloria!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121246514_vohx12tj.png",
+          "assetId": "image-asset-my1mypf6-i0vh6n1x",
+          "size": 272768,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121246514_vohx12tj.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121251533_835qpz1n.png",
+          "assetId": "image-asset-my1mytal-4kxjgmkk",
+          "size": 374308,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121251533_835qpz1n.png"
+        }
+      ],
+      "number": "53"
+    },
+    {
+      "id": "song-my1n0q4d-61asvlhc",
+      "title": "Beati quelli che ascoltano",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Beati quelli che ascoltano la Parola di Dio e la vivono ogni giorno.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "1. La tua parola ha creato l'universo,\ntutta la terra ci parla di te, Signore.\n2. La tua Parola si è fatta uno di noi:\nmostraci il tuo volto, Signore.\n3. Tu sei il Cristo, la Parola di Dio vivente, \nche oggi parla al mondo con la Chiesa.\n4. Parlaci della tua verità, Signore:\nci renderemo testimoni del tuo insegnamento.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121333871_50xn09jj.png",
+          "assetId": "image-asset-my1n0ktr-5g9zxrp1",
+          "size": 653898,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121333871_50xn09jj.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121338357_puwq1xth.png",
+          "assetId": "image-asset-my1n0oad-9zk1ilix",
+          "size": 122351,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121338357_puwq1xth.png"
+        }
+      ],
+      "number": "54"
+    },
+    {
+      "id": "song-my1n1wwg-9hxvhpz1",
+      "title": "Ascoltaci, Signore Gesù",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Ascoltaci, Signore Gesù!\n\noppure:\n- Signore, vieni: vieni tra noi!\n- Venga il tuo Regno: vieni, Gesù!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121393942_3ik2f7sh.png",
+          "assetId": "image-asset-my1n1v6e-baydrd6a",
+          "size": 278759,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121393942_3ik2f7sh.png"
+        }
+      ],
+      "number": "55"
+    },
+    {
+      "id": "song-my1n2jk2-aex058la",
+      "title": "Dona alla tua Chiesa",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Dona alla tua Chiesa pace e unità!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121423423_gnsfdyzg.png",
+          "assetId": "image-asset-my1n2hxb-3opnfbmd",
+          "size": 260587,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121423423_gnsfdyzg.png"
+        }
+      ],
+      "number": "56"
+    },
+    {
+      "id": "song-my1n3agc-hg15sivl",
+      "title": "Dona la pace",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Dona la pace, Signore, a chi confida in te.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121458125_ed5o9y5b.png",
+          "assetId": "image-asset-my1n38p9-xtjy4j6x",
+          "size": 305656,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121458125_ed5o9y5b.png"
+        }
+      ],
+      "number": "57"
+    },
+    {
+      "id": "song-my1n3zp7-cqss2fsj",
+      "title": "Kyrie, eleison",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Kyrie, eleison\nKyrie, eleison",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121491178_1hygwgma.png",
+          "assetId": "image-asset-my1n3y7e-d4txtxk4",
+          "size": 247275,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121491178_1hygwgma.png"
+        }
+      ],
+      "number": "58"
+    },
+    {
+      "id": "song-my1n4qut-gqp2bfqx",
+      "title": "Kyrie, eleison",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Kyrie, Kyrie, eleison",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121525667_l9wk2vqe.png",
+          "assetId": "image-asset-my1n4otf-eulrz8a2",
+          "size": 290679,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121525667_l9wk2vqe.png"
+        }
+      ],
+      "number": "59"
+    },
+    {
+      "id": "song-my1n5i2b-tptcc6e8",
+      "title": "Noi ti preghiamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Noi ti preghiamo:\nAscoltaci, Signore.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121561109_auy6gshh.png",
+          "assetId": "image-asset-my1n5g5x-6wodurf5",
+          "size": 173894,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121561109_auy6gshh.png"
+        }
+      ],
+      "number": "60"
+    },
+    {
+      "id": "song-my1n63ux-hmunpc3k",
+      "title": "Venga il tuo regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Venga il tuo regno, Signore!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121589631_zysxh6he.png",
+          "assetId": "image-asset-my1n6267-j8r87tls",
+          "size": 169235,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121589631_zysxh6he.png"
+        }
+      ],
+      "number": "61"
+    },
+    {
+      "id": "song-my1n6vcv-8ddvmw5g",
+      "title": "Venga, Signore, il tuo regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Venga, Signore, il tuo regno di pace.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121625080_9bu75ca5.png",
+          "assetId": "image-asset-my1n6tiw-vle973h6",
+          "size": 339814,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121625080_9bu75ca5.png"
+        }
+      ],
+      "number": "62"
+    },
+    {
+      "id": "song-my1n7ovl-thcanzwj",
+      "title": "Pietà di noi",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Pietà di noi, o Signore,\nascolta la nostra preghiera!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121663419_4so8lu6n.png",
+          "assetId": "image-asset-my1n7n3v-fnr9s6pl",
+          "size": 304671,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121663419_4so8lu6n.png"
+        }
+      ],
+      "number": "63"
+    },
+    {
+      "id": "song-my1nc8ci-yf08m5ni",
+      "title": "O Dio dell'universo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "O Dio dell'universo, o fonte di bontà:\nil pane che ci doni lo presentiamo a te.\nE' frutto della terra, è frutto del lavoro:\ndiventi sulla mensa sorgente di unità.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "O Dio dell'universo, o fonte di bontà:\nil vino che ci doni lo presentiamo a te.\nÈ frutto della vite, frutto della vite,\ndiventi  sulla mensa sorgente di unità.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121858165_fxi0fdkm.png",
+          "assetId": "image-asset-my1nbtdh-8oc4pco3",
+          "size": 513915,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121858165_fxi0fdkm.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121868768_pntrsb2q.png",
+          "assetId": "image-asset-my1nc1k0-4hilrwc7",
+          "size": 454106,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121868768_pntrsb2q.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798121874003_1sqbebbe.png",
+          "assetId": "image-asset-my1nc5lf-1ghn5vbv",
+          "size": 316829,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798121874003_1sqbebbe.png"
+        }
+      ],
+      "number": "64"
     }
   ],
   "placements": [
@@ -5993,6 +7873,356 @@
       "collectionId": "cantemus-domino",
       "sectionId": "section-my0n8c4k-4ajiv0w",
       "songId": "song-my1kd36e-58mabiu2",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ko86v-ax7oytlq",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1ko84w-g60qykgf",
+      "position": 0
+    },
+    {
+      "id": "placement-my1krmew-zb5rcfuq",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1krmb2-ybbpv8dx",
+      "position": 0
+    },
+    {
+      "id": "placement-my1kuxaa-9zyk6kym",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1kux85-1fqd5gap",
+      "position": 0
+    },
+    {
+      "id": "placement-my1kx91g-ypjpkx6u",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1kx8yf-befu64qe",
+      "position": 0
+    },
+    {
+      "id": "placement-my1kzedl-s95uijxt",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1kzea0-q47lzjll",
+      "position": 0
+    },
+    {
+      "id": "placement-my1l5bke-z9jx0krs",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1l5bg2-jp4eep2m",
+      "position": 0
+    },
+    {
+      "id": "placement-my1layjs-rj781fcn",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1layhs-7ibju4zo",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lbzkv-l2qqbbl5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1lbzj0-u1joaae9",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ldcy6-fz20vv8v",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8iew-9a1pl1y",
+      "songId": "song-my1ldcv5-1bdo8iij",
+      "position": 0
+    },
+    {
+      "id": "placement-my1li90r-6epsd0ur",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1li8xg-n5k2mpzs",
+      "position": 0
+    },
+    {
+      "id": "placement-my1liiw0-in406kpv",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1lg770-y6vdgio6",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lk4ri-31yhbf5u",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1lk4mo-llktrym1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1llsrg-46kqv5m3",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1llsmb-846a6v69",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lo0s7-sf2i98hp",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1lo0lx-rctu5642",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lpqfo-avu7qsxo",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1lpqcs-7zexnqwb",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lrdep-p32hbxuo",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n8qhs-tny47k9",
+      "songId": "song-my1lrd9o-6qi0a80s",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ls8d0-vdi7lpqz",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1ls8a8-v7yeek4k",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lsut6-uysmk2yw",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1lsupt-i2ci6qfu",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ltk3k-sealybis",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1ltk0g-xpfyro2z",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lu98d-sg6728zr",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1lu952-544bl004",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lw1ba-nr1fkfji",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1lw181-q0d1i9we",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lz19x-p6mf34xc",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1lz15m-ed62gm7i",
+      "position": 0
+    },
+    {
+      "id": "placement-my1lzvs0-b47htqr5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1lzvpn-5pbxqjfp",
+      "position": 0
+    },
+    {
+      "id": "placement-my1m28i3-pal4l4v7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1m28fr-qz31h20g",
+      "position": 0
+    },
+    {
+      "id": "placement-my1m3b5k-vo4rsqu7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1m3b3i-yax0rs32",
+      "position": 0
+    },
+    {
+      "id": "placement-my1m5x2w-udj99txu",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1m5wza-tpx7vy5g",
+      "position": 0
+    },
+    {
+      "id": "placement-my1m7f3q-sjpgx9tl",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1m7f15-mu8jbxp6",
+      "position": 0
+    },
+    {
+      "id": "placement-my1m97ft-g0916v50",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n90ln-2qxjef0",
+      "songId": "song-my1m97cd-zmerdq1d",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mdceb-6l57vi7t",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mdcb7-y7hviv4n",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mf6f4-w9oiqg3b",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mf6bb-jonvmfb1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mh7zj-a5mgsnsz",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mh7xs-o1nbp0mz",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mkafg-88to5vt7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mkad0-p7douc2e",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mloa0-6a6izhoy",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mlo74-cb2mlj85",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mn770-97j7zr78",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mn74i-ov46p3k0",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mp8t9-n2hrby95",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9bfd-kjz7fk9",
+      "songId": "song-my1mp8qf-asnaq4pw",
+      "position": 0
+    },
+    {
+      "id": "placement-my1msdsi-1tfl5lvo",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9gt9-j44awo4",
+      "songId": "song-my1msdq7-9gk02975",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mtdyf-mkhsdplj",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9gt9-j44awo4",
+      "songId": "song-my1mtdx0-lzuya2di",
+      "position": 0
+    },
+    {
+      "id": "placement-my1mx0xa-0az71r9q",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9gt9-j44awo4",
+      "songId": "song-my1mx0va-2qzf6jl7",
+      "position": 0
+    },
+    {
+      "id": "placement-my1myutl-xl7fsxe5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9gt9-j44awo4",
+      "songId": "song-my1myurk-ryxemxe1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n0q7g-s60s9ws9",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9gt9-j44awo4",
+      "songId": "song-my1n0q4d-61asvlhc",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n1wz9-ju2sboqq",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n1wwg-9hxvhpz1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n2jn4-175gml7i",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n2jk2-aex058la",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n3ai9-8itw06qt",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n3agc-hg15sivl",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n3zsn-hqmpj3ua",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n3zp7-cqss2fsj",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n4qxk-6gfa52ip",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n4qut-gqp2bfqx",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n5i5e-j40cwg1m",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n5i2b-tptcc6e8",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n63ws-dcqkras7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n63ux-hmunpc3k",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n6vf1-aocbk71a",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n6vcv-8ddvmw5g",
+      "position": 0
+    },
+    {
+      "id": "placement-my1n7oy3-nd295ufc",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9ntv-15jzi3s",
+      "songId": "song-my1n7ovl-thcanzwj",
+      "position": 0
+    },
+    {
+      "id": "placement-my1nc8f1-amk6py5j",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9t5j-6farial",
+      "songId": "song-my1nc8ci-yf08m5ni",
       "position": 0
     }
   ]
