@@ -7102,6 +7102,2049 @@
         }
       ],
       "number": "64"
+    },
+    {
+      "id": "song-my1o45xb-tcvm8k6a",
+      "title": "Con la tua parola",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Con la tua parola ci hai parlato,\no Signore, ci hai detto di te;\nè la tua parola che ci ha iniziato \nalla vita che viene da te.\n\nAlla tua parola abbiamo creduto,\ne vogliamo stare con te;\nquesta tua parola ci ha preparato \nall'offerta che piace a te.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Con i nostri doni che ti portiamo,\nnoi vogliamo offrirci a te;\nsono nostri doni, ma noi sappiamo\nche ci vengono sempre da te.\n\nSii benedetto in eterno, Signore,\nper la tua grande bontà;\nper il pane e il vino che diverranno\nSacrificio e vivente Realtà.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123160897_zvq13vnb.png",
+          "assetId": "image-asset-my1o3qkh-xtxogkqd",
+          "size": 557032,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123160897_zvq13vnb.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123170608_kk004wjn.png",
+          "assetId": "image-asset-my1o3y28-1uhyk59h",
+          "size": 540919,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123170608_kk004wjn.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123177649_31m9304g.png",
+          "assetId": "image-asset-my1o43ht-j2eh2klr",
+          "size": 521277,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123177649_31m9304g.png"
+        }
+      ],
+      "number": "65"
+    },
+    {
+      "id": "song-my1o6plw-3al54ndi",
+      "title": "Salga la nostra offerta",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Salga la nostra offerta,\nPadre, a te gradita;\nci doni il Figlio tuo,\nche viene in mezzo a noi.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Il pane e il vino sull'altare,\nSignore, deponiamo:\nper ogni dono del tuo amore \ncon gioia ti cantiamo.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Lo Spirito che tutti unisce, \nSignore, ti chiediamo;\nsalvezza e pace per il mondo\ncon fede imploriamo.",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123286706_u5cvrxj2.png",
+          "assetId": "image-asset-my1o6fn6-ov0vgk5d",
+          "size": 529336,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123286706_u5cvrxj2.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123297070_ws8afv4s.png",
+          "assetId": "image-asset-my1o6nn2-rk458q2f",
+          "size": 496190,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123297070_ws8afv4s.png"
+        }
+      ],
+      "number": "66"
+    },
+    {
+      "id": "song-my1o9mi3-i610izou",
+      "title": "E' frutto della terra",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "S: E' frutto della terra e del lavoro umano il pane che ti offriamo, \nSignore del creato.\nT: Benedetto sei tu, o Dio, che ne fai per noi il pane della vita.\nBenedetto nei secoli il Signore!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "S: È frutto della vite e del lavoro umano il vino che ti offriamo, \nSignore del creato.\nT: Benedetto sei tu, o Dio, che ne fai per noi bevanda di salvezza.\nBenedetto nei secoli il Signore!",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123426267_rfzm0gu7.png",
+          "assetId": "image-asset-my1o9fbv-394bt6ky",
+          "size": 280045,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123426267_rfzm0gu7.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123433063_8146pywf.png",
+          "assetId": "image-asset-my1o9kkn-ffqui991",
+          "size": 678783,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123433063_8146pywf.png"
+        }
+      ],
+      "number": "67"
+    },
+    {
+      "id": "song-my1obz5i-vorzi8zi",
+      "title": "Salga da questo altare",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Salga da questo altare l'offerta a te gradita:\ndona il Pane di vita e il Sangue salutare.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Nel nome di Cristo uniti, \nil calice e il pane ti offriamo:\nper i tuoi doni largiti,\nte, Padre, ringraziamo.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Noi siamo il divin frumento\ne i tralci dell'unica vite: \ndal tuo celeste alimento\nson l'anime nutrite.",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123535680_3davbyk1.png",
+          "assetId": "image-asset-my1obrr4-d7peforf",
+          "size": 606393,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123535680_3davbyk1.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123542196_fa2l5fzg.png",
+          "assetId": "image-asset-my1obws4-x1gtelut",
+          "size": 337555,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123542196_fa2l5fzg.png"
+        }
+      ],
+      "number": "68"
+    },
+    {
+      "id": "song-my1oclx0-oabglsbl",
+      "title": "Credo, Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Credo, Signore!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123572586_njhvi4hd.png",
+          "assetId": "image-asset-my1ock89-gcw8pmzf",
+          "size": 183098,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123572586_njhvi4hd.png"
+        }
+      ],
+      "number": "69"
+    },
+    {
+      "id": "song-my1ofzt1-vjyeo9qp",
+      "title": "Credo, Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Credo, Signore, accresci la mia fede!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Io credo in Dio, Padre onnipotente,\nCreatore del cielo e della terra.\nE in Gesù Cristo,\nSuo unico Figlio, nostro Signore,\nil quale fu concepito di Spirito Santo\nnacque da Maria Vergine,\npatì sotto Ponzio Pilato, fu crocifisso,\nmorì e fu sepolto; discese agli inferi;\nil terzo giorno risuscitò da morte;\nsalì al cielo, siede alla destra\ndi Dio Padre onnipotente:\ndi là verrà a giudicare i vivi e i morti.\nCredo nello Spirito Santo,\nla santa Chiesa cattolica,\nla comunione dei santi,\nla remissione dei peccati,\nla risurrezione della carne,\nla vita eterna.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123708119_kwuc4ub7.png",
+          "assetId": "image-asset-my1ofgt3-yu325e1n",
+          "size": 456190,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123708119_kwuc4ub7.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123714701_s39tplgi.png",
+          "assetId": "image-asset-my1oflvx-9t3le52v",
+          "size": 744631,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123714701_s39tplgi.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123721265_wydvaz1x.png",
+          "assetId": "image-asset-my1ofqy9-jamef0ju",
+          "size": 729193,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123721265_wydvaz1x.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123727254_rn9ddn5d.png",
+          "assetId": "image-asset-my1ofvkm-c5r6e1k0",
+          "size": 415903,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123727254_rn9ddn5d.png"
+        }
+      ],
+      "number": "70"
+    },
+    {
+      "id": "song-my1ohk66-7ogmuykd",
+      "title": "Io credo in Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Io credo in Dio, Padre onnipotente,\nCreatore del cielo e della terra.\nE in Gesù Cristo,\nSuo unico Figlio, nostro Signore,\nil quale fu concepito di Spirito Santo\nnacque da Maria Vergine,\npatì sotto Ponzio Pilato, fu crocifisso,\nmorì e fu sepolto; discese agli inferi;\nil terzo giorno risuscitò da morte;\nsalì al cielo, siede alla destra\ndi Dio Padre onnipotente:\ndi là verrà a giudicare i vivi e i morti.\nCredo nello Spirito Santo,\nla santa Chiesa cattolica,\nla comunione dei santi,\nla remissione dei peccati,\nla risurrezione della carne,\nla vita eterna.\nAmen",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123777425_kiwfol93.png",
+          "assetId": "image-asset-my1ogya9-lilktomd",
+          "size": 617152,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123777425_kiwfol93.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123784033_zfpbvo7x.png",
+          "assetId": "image-asset-my1oh3dt-y0uaireq",
+          "size": 579107,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123784033_zfpbvo7x.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123796161_53awlk9z.png",
+          "assetId": "image-asset-my1ohcqp-0httb2e2",
+          "size": 600899,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123796161_53awlk9z.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123803427_0jyj01ii.png",
+          "assetId": "image-asset-my1ohicj-2serx1c6",
+          "size": 568827,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123803427_0jyj01ii.png"
+        }
+      ],
+      "number": "71"
+    },
+    {
+      "id": "song-my1okrvv-qu5nste3",
+      "title": "Credo in unum Deum",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Credo in unum Deum,\nPatrem omnipoténtem,\nFactorem cæli et terræ,\nvisibílium ómnium et invisibilium.\nEt in unum Dóminum Iesum Christum,\nFilium Dei unigénitum\net ex Patre natum ante ómnia sǽcula:\nDeum de Deo, Lumen de Lúmine,\nDeum verum de Deo vero,\ngénitum, non factum,\nconsubstantiálem Patri:\nper quem ómnia facta sunt;\nqui propter nos hómines\net propter nostram salútem,\ndescéndit de cælis,\net incarnátus est de Spíritu Sancto\nex Maria Víirgine et homo factus est,\ncrucifíxus étiam pro nobis sub Póntio Piláto,\npassus et sepúltus est,\net resurréxit tértia die secúndum Scriptúras,\net ascéndit in cælum,\nsedet ad déxteram Patris,\net íterum ventúrus est cum glória,\niudicáre vivos et mórtuos,\ncuius regni non erit finis.\n\nCredo in Spíritum Sanctum,\nDominum et vivificántem,\nqui ex Patre Filióque procédit,\nqui cum Patre et Fílio simul adorátur et conglorificátur,\nqui locútus est per prophétas.\n\nEt unam sanctam cathólicam\net apostólicam Ecclésiam.\n\nConfíteor unum Baptísma\nin remissiónem peccatórum.\nEt exspécto resurrectiónem mortuórum,\net vitam ventúri sæculi.\nAmen.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123905390_c4cd3cxz.png",
+          "assetId": "image-asset-my1ojp0u-lnxcgj4r",
+          "size": 572892,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123905390_c4cd3cxz.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123911937_dd1yi3dj.png",
+          "assetId": "image-asset-my1oju2p-dui4xmxl",
+          "size": 506568,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123911937_dd1yi3dj.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123916953_pjvh7mvy.png",
+          "assetId": "image-asset-my1ojxy1-09i2780r",
+          "size": 252705,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123916953_pjvh7mvy.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123923220_ncjqpv2i.png",
+          "assetId": "image-asset-my1ok2s4-1eics7ds",
+          "size": 519230,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123923220_ncjqpv2i.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123929078_q3s30eke.png",
+          "assetId": "image-asset-my1ok7au-urz8q4pt",
+          "size": 540029,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123929078_q3s30eke.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123935104_xjro3zst.png",
+          "assetId": "image-asset-my1okby8-s3fv1c3g",
+          "size": 507931,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123935104_xjro3zst.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123940909_ttfgope5.png",
+          "assetId": "image-asset-my1okgfh-5antuw7v",
+          "size": 527280,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123940909_ttfgope5.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123946731_76mda9ab.png",
+          "assetId": "image-asset-my1okkx7-xs00g9v0",
+          "size": 562640,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123946731_76mda9ab.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123952635_hb85rpct.png",
+          "assetId": "image-asset-my1okph7-e0yq57sw",
+          "size": 488884,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123952635_hb85rpct.png"
+        }
+      ],
+      "number": "72"
+    },
+    {
+      "id": "song-my1olsen-63snti26",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798123993737_nvk3kwe6.png",
+          "assetId": "image-asset-my1oll6x-c6xr22sy",
+          "size": 568329,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798123993737_nvk3kwe6.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124000267_7peb7oud.png",
+          "assetId": "image-asset-my1olq8b-kufitxzt",
+          "size": 545786,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124000267_7peb7oud.png"
+        }
+      ],
+      "number": "73"
+    },
+    {
+      "id": "song-my1omq9f-rj8d5vp1",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124029586_401sc44z.png",
+          "assetId": "image-asset-my1omcuq-3yurzcdi",
+          "size": 262281,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124029586_401sc44z.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124036117_sxwinkge.png",
+          "assetId": "image-asset-my1omhw5-6ygi0lsb",
+          "size": 783816,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124036117_sxwinkge.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124044706_t4p8cr1l.png",
+          "assetId": "image-asset-my1omoiq-0jm820m9",
+          "size": 504765,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124044706_t4p8cr1l.png"
+        }
+      ],
+      "number": "74"
+    },
+    {
+      "id": "song-my1onhk2-e8r6wzwf",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124072415_yxvxqsv1.png",
+          "assetId": "image-asset-my1on9wf-ey3q14a7",
+          "size": 233826,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124072415_yxvxqsv1.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124079589_qv2wig50.png",
+          "assetId": "image-asset-my1onffp-ywtdssvw",
+          "size": 793485,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124079589_qv2wig50.png"
+        }
+      ],
+      "number": "75"
+    },
+    {
+      "id": "song-my1ooatp-032vlq83",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124113427_sh1e95se.png",
+          "assetId": "image-asset-my1oo5jn-qqxo9bb0",
+          "size": 611926,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124113427_sh1e95se.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124117942_vscxlcuz.png",
+          "assetId": "image-asset-my1oo912-6rowhvww",
+          "size": 306912,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124117942_vscxlcuz.png"
+        }
+      ],
+      "number": "76"
+    },
+    {
+      "id": "song-my1oozg0-hrvhj5jp",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124144447_iq0kprbu.png",
+          "assetId": "image-asset-my1oothb-03d309mo",
+          "size": 520981,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124144447_iq0kprbu.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124150078_334omqgp.png",
+          "assetId": "image-asset-my1ooxtq-0kbs77k9",
+          "size": 264536,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124150078_334omqgp.png"
+        }
+      ],
+      "number": "77"
+    },
+    {
+      "id": "song-my1opocj-2c8zd45u",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124180571_rmd4iwtr.png",
+          "assetId": "image-asset-my1oplcr-lb710cz7",
+          "size": 841039,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124180571_rmd4iwtr.png"
+        }
+      ],
+      "number": "78"
+    },
+    {
+      "id": "song-my1oqh46-xcidto2x",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124207016_qh69o4je.png",
+          "assetId": "image-asset-my1oq5rc-i5w69qb7",
+          "size": 607359,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124207016_qh69o4je.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124214999_nra6e8br.png",
+          "assetId": "image-asset-my1oqbx3-v6gojah8",
+          "size": 491292,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124214999_nra6e8br.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124219352_mnfwvgx8.png",
+          "assetId": "image-asset-my1oqfa0-9ir6jw1f",
+          "size": 266370,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124219352_mnfwvgx8.png"
+        }
+      ],
+      "number": "79"
+    },
+    {
+      "id": "song-my1orgxd-77qth9gb",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124247855_pdg77djr.png",
+          "assetId": "image-asset-my1or19r-a3w9v1d0",
+          "size": 602565,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124247855_pdg77djr.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124254722_8vzpqfx3.png",
+          "assetId": "image-asset-my1or6ki-k3nqjq7f",
+          "size": 550765,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124254722_8vzpqfx3.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124259792_53keq76m.png",
+          "assetId": "image-asset-my1orahc-dgbbcg9r",
+          "size": 224387,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124259792_53keq76m.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124265712_sbvwql8l.png",
+          "assetId": "image-asset-my1orf1s-j8n2fsvd",
+          "size": 396259,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124265712_sbvwql8l.png"
+        }
+      ],
+      "number": "80"
+    },
+    {
+      "id": "song-my1os8m3-ny1mvyia",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124296822_6s6z4sjy.png",
+          "assetId": "image-asset-my1os31y-f40kjyd0",
+          "size": 620883,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124296822_6s6z4sjy.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124302037_zux8etjy.png",
+          "assetId": "image-asset-my1os72t-dum0mg70",
+          "size": 274373,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124302037_zux8etjy.png"
+        }
+      ],
+      "number": "81"
+    },
+    {
+      "id": "song-my1ot4a5-8du6ghvo",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124327346_q6d7ok98.png",
+          "assetId": "image-asset-my1osqlu-4y4el8jg",
+          "size": 508693,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124327346_q6d7ok98.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124337310_6p2t3laf.png",
+          "assetId": "image-asset-my1osyam-qyjf6h1j",
+          "size": 722599,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124337310_6p2t3laf.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124343065_094ev5gq.png",
+          "assetId": "image-asset-my1ot2qh-adaqr9eo",
+          "size": 253529,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124343065_094ev5gq.png"
+        }
+      ],
+      "number": "82"
+    },
+    {
+      "id": "song-my1ou1xn-48qw5ar6",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124373255_jn9l6lqs.png",
+          "assetId": "image-asset-my1otq13-km3r14dv",
+          "size": 499808,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124373255_jn9l6lqs.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124380204_tbjuxs0u.png",
+          "assetId": "image-asset-my1otve4-1b4v2q4j",
+          "size": 463049,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124380204_tbjuxs0u.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124386861_ur9xxtwn.png",
+          "assetId": "image-asset-my1ou0j1-904e3533",
+          "size": 237351,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124386861_ur9xxtwn.png"
+        }
+      ],
+      "number": "83"
+    },
+    {
+      "id": "song-my1ouqsm-083v00z5",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124413641_a72geese.png",
+          "assetId": "image-asset-my1oul6x-fmnmdoe5",
+          "size": 527868,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124413641_a72geese.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124418877_qblkn69v.png",
+          "assetId": "image-asset-my1oup8d-u7q8mtj6",
+          "size": 265704,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124418877_qblkn69v.png"
+        }
+      ],
+      "number": "84"
+    },
+    {
+      "id": "song-my1ovpwb-em2rh31a",
+      "title": "Sanctus",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Sanctus, sanctus, sanctus Dominus Deus Sabaoth\nPleni sunt caeli et terra gloria tua.\nHosanna in excelsis.\nBenedictus qui venit in nomine Domini.\nHosanna in excelsis.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124462906_bj9bm82t.png",
+          "assetId": "image-asset-my1ovn7e-oqpmqzc6",
+          "size": 610195,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124462906_bj9bm82t.png"
+        }
+      ],
+      "number": "85"
+    },
+    {
+      "id": "song-my1owrb3-6ck9wo2b",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Annunciamo la tua morte, Signore,\nproclamiamo la tua risurrezione,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124512740_43slv91v.png",
+          "assetId": "image-asset-my1owpno-54uxtnm4",
+          "size": 428340,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124512740_43slv91v.png"
+        }
+      ],
+      "number": "86"
+    },
+    {
+      "id": "song-my1oxui1-b62t9ns4",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Annunciamo la tua morte, Signore, \nproclamiamo la tua risurrezione,\nnell'attesa della tua venuta, \nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124563220_fob3yzjl.png",
+          "assetId": "image-asset-my1oxslw-79b4jonu",
+          "size": 588211,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124563220_fob3yzjl.png"
+        }
+      ],
+      "number": "87"
+    },
+    {
+      "id": "song-my1oywl4-rcamrtny",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Annunciamo la tua morte, Signore,\nproclamiamo la tua risurrezione\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124612582_flbatitk.png",
+          "assetId": "image-asset-my1oyup2-yaeybnz3",
+          "size": 561519,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124612582_flbatitk.png"
+        }
+      ],
+      "number": "88"
+    },
+    {
+      "id": "song-my1ozuj5-5odfzysv",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede\nT: Annunciamo la tua morte, Signore,\nproclamiamo la tua risurrezione,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124656641_kanyk2wz.png",
+          "assetId": "image-asset-my1ozsox-ziapu0k5",
+          "size": 529626,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124656641_kanyk2wz.png"
+        }
+      ],
+      "number": "89"
+    },
+    {
+      "id": "song-my1p157h-vr7bhu0d",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Annunciamo la tua morte, Signore,\nproclamiamo la tua risurrezione,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124702617_oygkxud3.png",
+          "assetId": "image-asset-my1p0s61-rtetkjdf",
+          "size": 285882,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124702617_oygkxud3.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124709511_royu8dsj.png",
+          "assetId": "image-asset-my1p0xhj-6xq436gv",
+          "size": 276590,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124709511_royu8dsj.png"
+        }
+      ],
+      "number": "90"
+    },
+    {
+      "id": "song-my1p2awg-gmvajq3k",
+      "title": "Annunciamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "1. Annunciamo la tua morte, Signore\n2. Proclamiamo la tua risurrezione.\n3. Attendiamo il tuo ritorno.\nVieni, Signore, vieni Signore!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124771226_n1d6b0tw.png",
+          "assetId": "image-asset-my1p293u-7vy89qee",
+          "size": 358735,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124771226_n1d6b0tw.png"
+        }
+      ],
+      "number": "91"
+    },
+    {
+      "id": "song-my1p49lo-bqtgpz71",
+      "title": "Ogni volta che mangiamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Ogni volta che mangiamo di questo pane\ne beviamo a questo calice\nannunciamo la tua morte, Signore,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124831927_5azb11jj.png",
+          "assetId": "image-asset-my1p3jxz-pjff9uo8",
+          "size": 428604,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124831927_5azb11jj.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124860119_k684jh2l.png",
+          "assetId": "image-asset-my1p45p3-xbps571e",
+          "size": 165735,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124860119_k684jh2l.png"
+        }
+      ],
+      "number": "92"
+    },
+    {
+      "id": "song-my1p54jj-sta9nw4p",
+      "title": "Ogni volta che mangiamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Ogni volta che mangiamo di questo pane\ne beviamo a questo calice\nannunciamo la tua morte, Signore,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124890891_oogn9bv0.png",
+          "assetId": "image-asset-my1p4tfv-g5bahhtw",
+          "size": 581348,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124890891_oogn9bv0.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124899435_c3vh8gip.png",
+          "assetId": "image-asset-my1p5017-fy26aumv",
+          "size": 229518,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124899435_c3vh8gip.png"
+        }
+      ],
+      "number": "93"
+    },
+    {
+      "id": "song-my1p5yj8-dkvqxkir",
+      "title": "Ogni volta che mangiamo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Ogni volta che mangiamo di questo pane\ne beviamo a questo calice\nannunciamo la tua morte, Signore,\nnell'attesa della tua venuta.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124931225_5448xh06.png",
+          "assetId": "image-asset-my1p5ok9-yu6bleg5",
+          "size": 492104,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124931225_5448xh06.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124939275_gk2nh3lk.png",
+          "assetId": "image-asset-my1p5urv-d81rta6u",
+          "size": 270099,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124939275_gk2nh3lk.png"
+        }
+      ],
+      "number": "94"
+    },
+    {
+      "id": "song-my1p71hh-fxk9icsx",
+      "title": "Tu ci hai redenti",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Tu ci hai redenti con la tua croce\ne la tua risurrezione:\nsalvaci, o Salvatore del mondo.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798124990549_3rtue4ez.png",
+          "assetId": "image-asset-my1p6yc5-1pzs3m5y",
+          "size": 430781,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798124990549_3rtue4ez.png"
+        }
+      ],
+      "number": "95"
+    },
+    {
+      "id": "song-my1p7j3n-gne269xs",
+      "title": "Tu ci hai redenti",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Tu ci hai redenti con la tua croce\ne la tua risurrezione:\nsalvaci, o Salvatore del mondo.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125015057_92zbr77d.png",
+          "assetId": "image-asset-my1p7h8x-lci4zfjt",
+          "size": 542032,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125015057_92zbr77d.png"
+        }
+      ],
+      "number": "96"
+    },
+    {
+      "id": "song-my1p8p00-9azw2o4v",
+      "title": "Tu ci hai redenti",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Mistero della fede.\nT: Tu ci hai redenti con la tua croce\ne la tua risurrezione:\nsalvaci, o Salvatore del mondo.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125068896_ar4b2k2e.png",
+          "assetId": "image-asset-my1p8msg-ix7znnra",
+          "size": 591169,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125068896_ar4b2k2e.png"
+        }
+      ],
+      "number": "97"
+    },
+    {
+      "id": "song-my1p9coh-rlpbxjjm",
+      "title": "Amen",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Amen! (3 volte)",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125096174_drsbead4.png",
+          "assetId": "image-asset-my1p97u6-e9eo3tsc",
+          "size": 214031,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125096174_drsbead4.png"
+        }
+      ],
+      "number": "98"
+    },
+    {
+      "id": "song-my1pahgr-xa6smrt0",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125138804_t1zdw7w5.png",
+          "assetId": "image-asset-my1pa4qc-ybyora0c",
+          "size": 517373,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125138804_t1zdw7w5.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125149649_skbdw4oy.png",
+          "assetId": "image-asset-my1pad3l-ux8l1si4",
+          "size": 734154,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125149649_skbdw4oy.png"
+        }
+      ],
+      "number": "99"
+    },
+    {
+      "id": "song-my1pb9h5-4r54psa1",
+      "title": "Per noi",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Per noi Cristo è morto,\nper noi Cristo è risorto!\nVieni, Signore Gesù!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125189373_7rmnlu6e.png",
+          "assetId": "image-asset-my1pb7r1-icdlt3nv",
+          "size": 307254,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125189373_7rmnlu6e.png"
+        }
+      ],
+      "number": "100"
+    },
+    {
+      "id": "song-my1pc2ku-73ks3kbc",
+      "title": "Amen, gloria",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Amen, gloria cantiamo, alleluia!\namen, gloria, alleluia!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125227011_npddxx4f.png",
+          "assetId": "image-asset-my1pc0sj-gjvieq8w",
+          "size": 307698,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125227011_npddxx4f.png"
+        }
+      ],
+      "number": "101"
+    },
+    {
+      "id": "song-my1pcpzc-76o4gqqv",
+      "title": "Gloria a te",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Gloria a te, Signore, che ci vuoi bene!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125257051_6bcvji2n.png",
+          "assetId": "image-asset-my1pcnyz-k4yasxvw",
+          "size": 265039,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125257051_6bcvji2n.png"
+        }
+      ],
+      "number": "102"
+    },
+    {
+      "id": "song-my1pdtnt-zdrpldmu",
+      "title": "E' il Signore",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: E' il Signore Gesù! Si offre per noi.\nT: E' il Signore Gesù! Si offre per noi.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125308518_2qnnue71.png",
+          "assetId": "image-asset-my1pdrom-95kj6pzd",
+          "size": 441810,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125308518_2qnnue71.png"
+        }
+      ],
+      "number": "103"
+    },
+    {
+      "id": "song-my1pelvu-tr7fubak",
+      "title": "Un cuor solo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Un cuor solo, un'anima sola, per la tua gloria, Signore!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125344934_t9ed68y5.png",
+          "assetId": "image-asset-my1pejs6-8h33i40b",
+          "size": 293642,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125344934_t9ed68y5.png"
+        }
+      ],
+      "number": "104"
+    },
+    {
+      "id": "song-my1pfexs-od0tlax1",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125375321_a9etm2co.png",
+          "assetId": "image-asset-my1pf789-kv10he9r",
+          "size": 582865,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125375321_a9etm2co.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125382253_igdse9es.png",
+          "assetId": "image-asset-my1pfckt-ejapt1yj",
+          "size": 268387,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125382253_igdse9es.png"
+        }
+      ],
+      "number": "105"
+    },
+    {
+      "id": "song-my1pg6z0-hik58tra",
+      "title": "Benedetto",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "S: Benedetto colui che viene nel nome del Signore.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125419237_nlc5q8s5.png",
+          "assetId": "image-asset-my1pg545-hxnlg0pt",
+          "size": 282001,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125419237_nlc5q8s5.png"
+        }
+      ],
+      "number": "106"
+    },
+    {
+      "id": "song-my1pgtx6-jlj39sof",
+      "title": "Santo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Santo, Santo, Santo il Signore Dio dell’universo.\nI cieli e la terra sono pieni della tua gloria.\nOsanna nell’alto dei cieli.\nBenedetto colui che viene nel nome del Signore.\nOsanna nell’alto dei cieli.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125443949_hud2hd2g.png",
+          "assetId": "image-asset-my1pgo6l-y94z2ah0",
+          "size": 550705,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125443949_hud2hd2g.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125449404_unodubd9.png",
+          "assetId": "image-asset-my1pgse4-nhkuovvt",
+          "size": 459188,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125449404_unodubd9.png"
+        }
+      ],
+      "number": "107"
+    },
+    {
+      "id": "song-my1pjknm-mivec8qz",
+      "title": "Il corpo di Cristo",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Il corpo di Cristo\nci custodisca per la vita eterna.\nAmen.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Tu doni ai tuoi figli, o Signore,\nil pane del cielo:\ntu nutri il tuo popolo\ncol pane degli angeli.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "Ecco il pane della vita,\necco il calice della salvezza.\nEcco il pane disceso dal cielo,\nfragrante di ogni dolcezza.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "Con i simboli è annunciąto,\nin Isacco è offerto a morte;\nnell'agnello è nostra pasqua,\nnella manna è dato ai padri.",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Chi mangia la tua carne\ne beve il tuo sangue,\nin te rimane\ne tu rimani in lui.",
+          "position": 4
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125567095_p9qakm4q.png",
+          "assetId": "image-asset-my1pjb7b-ejmqfyw9",
+          "size": 520958,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125567095_p9qakm4q.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125573622_iex3cl4f.png",
+          "assetId": "image-asset-my1pjg8m-uqq8557l",
+          "size": 344297,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125573622_iex3cl4f.png"
+        }
+      ],
+      "number": "108"
+    },
+    {
+      "id": "song-my1pkpe1-iouetrv3",
+      "title": "Avvicinatevi",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Avvicinatevi e mangiate:\nprendete il Corpo di Cristo:\ngustate e vedete quanto è buono il Signore.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125629558_cz05cbtb.png",
+          "assetId": "image-asset-my1pknee-bbf01cmh",
+          "size": 582969,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125629558_cz05cbtb.png"
+        }
+      ],
+      "number": "109"
+    },
+    {
+      "id": "song-my1plyxg-xpmo6mta",
+      "title": "Parole di vita",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Parole di vita abbiamo ascoltato\ne gesti d'amore vedemmo tra noi.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "La nostra speranza è un pane spezzato,\nla nostra certezzaz l'amore di Dio.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125688784_7bj7b7vt.png",
+          "assetId": "image-asset-my1plx3k-zea60fpl",
+          "size": 727107,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125688784_7bj7b7vt.png"
+        }
+      ],
+      "number": "110"
+    },
+    {
+      "id": "song-my1pn0be-g1fzpcg9",
+      "title": "Tu, Cristo, il pane spezzato",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Tu, Cristo, il pane spezzato per noi!\nTu, Cristo, il corpo donato a noi!",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125737532_vyyw4guz.png",
+          "assetId": "image-asset-my1pmypo-0rmc3mhk",
+          "size": 495611,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125737532_vyyw4guz.png"
+        }
+      ],
+      "number": "111"
+    },
+    {
+      "id": "song-my1pnzzk-dbo8gktd",
+      "title": "Agnello di Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Agnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\ndona a noi la pace, dona a noi la pace.\nDona a noi la pace.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125778551_zbcdkhwo.png",
+          "assetId": "image-asset-my1pnud3-sx6khjpk",
+          "size": 552038,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125778551_zbcdkhwo.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125784069_a2t3ss48.png",
+          "assetId": "image-asset-my1pnymd-k8b6z3er",
+          "size": 253107,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125784069_a2t3ss48.png"
+        }
+      ],
+      "number": "112"
+    },
+    {
+      "id": "song-my1poz1h-2iuaju0t",
+      "title": "Agnello di Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Agnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\ndona a noi la pace, dona a noi la pace.\nDona a noi la pace.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125823327_8k8m6x8m.png",
+          "assetId": "image-asset-my1poswv-wbpp0vgl",
+          "size": 580043,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125823327_8k8m6x8m.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125828390_kj87wloa.png",
+          "assetId": "image-asset-my1powti-a3mbs6nx",
+          "size": 303456,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125828390_kj87wloa.png"
+        }
+      ],
+      "number": "113"
+    },
+    {
+      "id": "song-my1ppwrx-rupgv68x",
+      "title": "Agnello di Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Agnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\nAgnello di Dio, che togli i peccati del mondo,\ndona a noi la pace, dona a noi la pace.\nDona a noi la pace.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125865194_cmdouaol.png",
+          "assetId": "image-asset-my1ppp7u-iat2an0b",
+          "size": 592046,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125865194_cmdouaol.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125871492_zq62vjn1.png",
+          "assetId": "image-asset-my1ppu2s-acma916l",
+          "size": 479266,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125871492_zq62vjn1.png"
+        }
+      ],
+      "number": "114"
+    },
+    {
+      "id": "song-my1psr7f-0uaceo2v",
+      "title": "Agnello di Dio",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Agnello di Dio, che togli i peccati del mondo,\nabbi pietà di noi, abbi pietà di noi.\n\n\nAgnello di Dio, che togli i peccati del mondo,\ndona a noi la pace, dona a noi la pace.\n",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "STROFE",
+          "content": "2. Agnello di Dio, che porti il dolore dell'uomo,\nabbi pietà di noi. (2 v.)\n3. Agnello di Dio, che paghi per tutte le colpe,\nabbi pietà di noi. (2 v.)\n4. Agnello di Dio, che muori per darci la vita, \nabbi pietà di noi. (2 v.)\n5. Agnello di Dio, che rechi salvezza e alleanza,\nabbi pietà di noi. (2 v.)\n6. Agnello di Dio, che soffri per noi peccatori,\nabbi pietà di noi. (2 v.)\n7.Agnello di Dio, che lavi le colpe del mondo,\n abbi pietà di noi. (2 v.)\n8.Agnello di Dio, che effondi il tuo sangue in\nriscatto,\nabbi pietà di noi. (2 v.)\n9.Agnello di Dio, che salvi la vita dell'uomo,\nabbi pietà di noi. (2 v.)\n10. Agnello di Dio, che gemi ed implori per tutti, \nabbi pietà di noi. (2 v.)\n11.Agnello di Dio, che doni il perdono e la gioia,\nabbi pietà di noi. (2 v.)",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125986890_bb7hsgw3.png",
+          "assetId": "image-asset-my1psb4a-owmdcqpk",
+          "size": 610548,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125986890_bb7hsgw3.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798125991190_rjp45de2.png",
+          "assetId": "image-asset-my1psefq-o3rb8xp6",
+          "size": 354917,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798125991190_rjp45de2.png"
+        }
+      ],
+      "number": "115"
+    },
+    {
+      "id": "song-my1ptf24-751alvz3",
+      "title": "Agnus Dei",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Agnus dei\nQui tollis peccata mundi\nMiserere nobis\nAgnus dei\nQui tollis peccata mundi\nMiserere nobis\nAgnus dei\nQui tollis peccata mundi\nDona nobis pacem",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126036357_1cige3ng.png",
+          "assetId": "image-asset-my1ptdad-w8w9pxhx",
+          "size": 514443,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126036357_1cige3ng.png"
+        }
+      ],
+      "number": "116"
+    },
+    {
+      "id": "song-my1punjf-5dhjc8em",
+      "title": "Padre nostro",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Padre nostro che sei nei cieli,\nsia santificato il tuo nome,\nvenga il tuo regno,\nsia fatta la tua volontà\ncome in cielo così in terra.\n\nDacci oggi il nostro pane quotidiano,\ne rimetti a noi i nostri debiti\ncome anche noi li rimettiamo ai nostri debitori,\ne non abbandonarci alla tentazione,\nma liberaci dal male.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126082671_nsk0p67b.png",
+          "assetId": "image-asset-my1pud0v-501xlli0",
+          "size": 454011,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126082671_nsk0p67b.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126089182_xcib967l.png",
+          "assetId": "image-asset-my1pui1q-khaixoke",
+          "size": 641699,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126089182_xcib967l.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126094238_fv7zwl4i.png",
+          "assetId": "image-asset-my1puly6-jftjwbjs",
+          "size": 203793,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126094238_fv7zwl4i.png"
+        }
+      ],
+      "number": "117"
+    },
+    {
+      "id": "song-my1pvd0e-v0tnawqh",
+      "title": "Padre nostro",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Padre nostro che sei nei cieli,\nsia santificato il tuo nome,\nvenga il tuo regno,\nsia fatta la tua volontà\ncome in cielo così in terra.\n\nDacci oggi il nostro pane quotidiano,\ne rimetti a noi i nostri debiti\ncome anche noi li rimettiamo ai nostri debitori,\ne non abbandonarci alla tentazione,\nma liberaci dal male.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126121635_ta336jgl.png",
+          "assetId": "image-asset-my1pv737-g1tlaks9",
+          "size": 555086,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126121635_ta336jgl.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126127447_x8u0pq9s.png",
+          "assetId": "image-asset-my1pvbkn-yphs9bxt",
+          "size": 466442,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126127447_x8u0pq9s.png"
+        }
+      ],
+      "number": "118"
+    },
+    {
+      "id": "song-my1pw3ir-l4ocwjfn",
+      "title": "Padre nostro",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Padre nostro che sei nei cieli,\nsia santificato il tuo nome,\nvenga il tuo regno,\nsia fatta la tua volontà\ncome in cielo così in terra.\n\nDacci oggi il nostro pane quotidiano,\ne rimetti a noi i nostri debiti\ncome anche noi li rimettiamo ai nostri debitori,\ne non abbandonarci alla tentazione,\nma liberaci dal male.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126155961_aoypmelt.png",
+          "assetId": "image-asset-my1pvxkp-ux0njw4d",
+          "size": 426493,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126155961_aoypmelt.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126161518_4rpeopx6.png",
+          "assetId": "image-asset-my1pw1v2-amfr60kz",
+          "size": 401914,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126161518_4rpeopx6.png"
+        }
+      ],
+      "number": "119"
+    },
+    {
+      "id": "song-my1pwwyn-0d4kx68i",
+      "title": "Padre nostro",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Padre nostro che sei nei cieli,\nsia santificato il tuo nome,\nvenga il tuo regno,\nsia fatta la tua volontà\ncome in cielo così in terra.\n\nDacci oggi il nostro pane quotidiano,\ne rimetti a noi i nostri debiti\ncome anche noi li rimettiamo ai nostri debitori,\ne non abbandonarci alla tentazione,\nma liberaci dal male.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126188126_811xj7ke.png",
+          "assetId": "image-asset-my1pwme6-t69rtg7y",
+          "size": 491403,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126188126_811xj7ke.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126197849_wumh7l2j.png",
+          "assetId": "image-asset-my1pwtw9-rla0bqzt",
+          "size": 627492,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126197849_wumh7l2j.png"
+        }
+      ],
+      "number": "120"
+    },
+    {
+      "id": "song-my1py06d-qnwp5tga",
+      "title": "Pater noster",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Pater noster, qui es in cælis:\nsanctificétur Nomen Tuum:\nadvéniat Regnum Tuum:\nfiat volúntas Tua,\nsicut in cælo, et in terra.\nPanem nostrum\ncotidiánum da nobis hódie,\net dimítte nobis débita nostra,\nsicut et nos\ndimíttimus debitóribus nostris.\net ne nos indúcas in tentatiónem;\nsed líbera nos a Malo.",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126236909_96an7bly.png",
+          "assetId": "image-asset-my1pxo19-m2yyj4vv",
+          "size": 520509,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126236909_96an7bly.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126246357_vv5v4fxa.png",
+          "assetId": "image-asset-my1pxvbp-wjarsyn3",
+          "size": 498848,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126246357_vv5v4fxa.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126250751_neay9cgj.png",
+          "assetId": "image-asset-my1pxypr-42j2a77p",
+          "size": 248600,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126250751_neay9cgj.png"
+        }
+      ],
+      "number": "121"
+    },
+    {
+      "id": "song-my1pywa1-v4ill46o",
+      "title": "Tuo è il regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Tuo è il regno tua la potenza e la gloria nei secoli",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126291957_xn2cp9n0.png",
+          "assetId": "image-asset-my1pyuid-3b2tusla",
+          "size": 276645,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126291957_xn2cp9n0.png"
+        }
+      ],
+      "number": "122"
+    },
+    {
+      "id": "song-my1pzfr8-p1fajab7",
+      "title": "Tuo è il regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Tuo è il regno tua la potenza e la gloria nei secoli",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126317320_7e56a9eu.png",
+          "assetId": "image-asset-my1pze2w-frq4n5nh",
+          "size": 296587,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126317320_7e56a9eu.png"
+        }
+      ],
+      "number": "123"
+    },
+    {
+      "id": "song-my1q04ce-cevaq1hy",
+      "title": "Tuo è il regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Tuo è il regno tua la potenza e la gloria nei secoli",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126348806_1ym0uoe5.png",
+          "assetId": "image-asset-my1q02di-vo362424",
+          "size": 306683,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126348806_1ym0uoe5.png"
+        }
+      ],
+      "number": "124"
+    },
+    {
+      "id": "song-my1q0pki-tsghcab7",
+      "title": "Tuo è il regno",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "TESTO",
+          "content": "Tuo è il regno tua la potenza e la gloria nei secoli",
+          "position": 0
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798126373972_6mczxwnv.png",
+          "assetId": "image-asset-my1q0lsk-8p2v0ecy",
+          "size": 276921,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798126373972_6mczxwnv.png"
+        }
+      ],
+      "number": "125"
     }
   ],
   "placements": [
@@ -8223,6 +10266,433 @@
       "collectionId": "cantemus-domino",
       "sectionId": "section-my0n9t5j-6farial",
       "songId": "song-my1nc8ci-yf08m5ni",
+      "position": 0
+    },
+    {
+      "id": "placement-my1o45yi-3hkj480p",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9t5j-6farial",
+      "songId": "song-my1o45xb-tcvm8k6a",
+      "position": 0
+    },
+    {
+      "id": "placement-my1o6pn0-d0ygyn5y",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9t5j-6farial",
+      "songId": "song-my1o6plw-3al54ndi",
+      "position": 0
+    },
+    {
+      "id": "placement-my1o9mit-q3432en1",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9t5j-6farial",
+      "songId": "song-my1o9mi3-i610izou",
+      "position": 0
+    },
+    {
+      "id": "placement-my1obz6k-8afvojb8",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0n9t5j-6farial",
+      "songId": "song-my1obz5i-vorzi8zi",
+      "position": 0
+    },
+    {
+      "id": "placement-my1oclxt-qmelkjr5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na26k-yb5rjgo",
+      "songId": "song-my1oclx0-oabglsbl",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ofzup-glh4bceu",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na26k-yb5rjgo",
+      "songId": "song-my1ofzt1-vjyeo9qp",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ohk8g-2sxfr0gj",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na26k-yb5rjgo",
+      "songId": "song-my1ohk66-7ogmuykd",
+      "position": 0
+    },
+    {
+      "id": "placement-my1okrzc-66qjmsg5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na26k-yb5rjgo",
+      "songId": "song-my1okrvv-qu5nste3",
+      "position": 0
+    },
+    {
+      "id": "placement-my1olsgs-zywlxyml",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1olsen-63snti26",
+      "position": 0
+    },
+    {
+      "id": "placement-my1omqbw-981fd51r",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1omq9f-rj8d5vp1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1onhm5-cvwa4pa5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1onhk2-e8r6wzwf",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ooavn-v59tp1dg",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1ooatp-032vlq83",
+      "position": 0
+    },
+    {
+      "id": "placement-my1oozhy-gq14xp9r",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1oozg0-hrvhj5jp",
+      "position": 0
+    },
+    {
+      "id": "placement-my1opoec-diybdcu8",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1opocj-2c8zd45u",
+      "position": 0
+    },
+    {
+      "id": "placement-my1oqh6v-obvpy6yw",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1oqh46-xcidto2x",
+      "position": 0
+    },
+    {
+      "id": "placement-my1orgzk-2ad30pd3",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1orgxd-77qth9gb",
+      "position": 0
+    },
+    {
+      "id": "placement-my1os8ok-1w9oj8fa",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1os8m3-ny1mvyia",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ot4c6-2he8pdx4",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1ot4a5-8du6ghvo",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ou1zv-a4najloq",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1ou1xn-48qw5ar6",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ouqut-pdnvc940",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1ouqsm-083v00z5",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ovpxz-6y6ntthd",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0na8i9-pr3tkee",
+      "songId": "song-my1ovpwb-em2rh31a",
+      "position": 0
+    },
+    {
+      "id": "placement-my1owrca-s6ewea09",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1owrb3-6ck9wo2b",
+      "position": 0
+    },
+    {
+      "id": "placement-my1oxuju-cbbb9tqn",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1oxui1-b62t9ns4",
+      "position": 0
+    },
+    {
+      "id": "placement-my1oywmj-lz0e3d4f",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1oywl4-rcamrtny",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ozukh-84py3qj8",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1ozuj5-5odfzysv",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p159l-fqocg6f8",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p157h-vr7bhu0d",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p2az8-s74zfl5s",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p2awg-gmvajq3k",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p49o1-quoqz9p8",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p49lo-bqtgpz71",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p54lq-xht3vdb0",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p54jj-sta9nw4p",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p5ym3-rywxpznk",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p5yj8-dkvqxkir",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p71ja-3s9rxdpp",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p71hh-fxk9icsx",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p7j5r-6vh0i0m5",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p7j3n-gne269xs",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p8p2i-zz01pw37",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nad3a-u82xiw5",
+      "songId": "song-my1p8p00-9azw2o4v",
+      "position": 0
+    },
+    {
+      "id": "placement-my1p9cr5-velu32j4",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nah30-5xc1s1m",
+      "songId": "song-my1p9coh-rlpbxjjm",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pahk2-hdngm2oj",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pahgr-xa6smrt0",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pb9jg-btwlx3o4",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pb9h5-4r54psa1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pc2mk-95xn3zob",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pc2ku-73ks3kbc",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pcq26-4gzlx7ki",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pcpzc-76o4gqqv",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pdtpm-spo3w7m7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pdtnt-zdrpldmu",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pelyb-uj0oftmu",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pelvu-tr7fubak",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pff0j-e3fn0mfc",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pfexs-od0tlax1",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pg71s-q6gtgnad",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pg6z0-hik58tra",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pgu09-kzve1jj0",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0naq6w-hm11bu0",
+      "songId": "song-my1pgtx6-jlj39sof",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pjkpq-wjfbmt4a",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1pjknm-mivec8qz",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pkpgh-ky8ob0fb",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1pkpe1-iouetrv3",
+      "position": 0
+    },
+    {
+      "id": "placement-my1plz09-90moc9r4",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1plyxg-xpmo6mta",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pn0df-6qvz1rwz",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1pn0be-g1fzpcg9",
+      "position": 0
+    },
+    {
+      "id": "placement-my1po034-zaa0gqvs",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1pnzzk-dbo8gktd",
+      "position": 0
+    },
+    {
+      "id": "placement-my1poz4e-rdnaf3se",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1poz1h-2iuaju0t",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ppwvf-1q2be2xd",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1ppwrx-rupgv68x",
+      "position": 0
+    },
+    {
+      "id": "placement-my1psr8c-h3l1bs1l",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1psr7f-0uaceo2v",
+      "position": 0
+    },
+    {
+      "id": "placement-my1ptf3t-iupzjkp7",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nayll-lklveyw",
+      "songId": "song-my1ptf24-751alvz3",
+      "position": 0
+    },
+    {
+      "id": "placement-my1punmb-mjkpk1ia",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nb4q3-d3fd7wp",
+      "songId": "song-my1punjf-5dhjc8em",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pvd2j-3fd3oo8l",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nb4q3-d3fd7wp",
+      "songId": "song-my1pvd0e-v0tnawqh",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pw3kd-ydyv96vc",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nb4q3-d3fd7wp",
+      "songId": "song-my1pw3ir-l4ocwjfn",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pwx0u-eashabf3",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nb4q3-d3fd7wp",
+      "songId": "song-my1pwwyn-0d4kx68i",
+      "position": 0
+    },
+    {
+      "id": "placement-my1py08g-wjnqlndz",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nb4q3-d3fd7wp",
+      "songId": "song-my1py06d-qnwp5tga",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pywc5-o8t21ems",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbadu-v5npeef",
+      "songId": "song-my1pywa1-v4ill46o",
+      "position": 0
+    },
+    {
+      "id": "placement-my1pzfs1-l7my5zxa",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbadu-v5npeef",
+      "songId": "song-my1pzfr8-p1fajab7",
+      "position": 0
+    },
+    {
+      "id": "placement-my1q04e1-h4t5jqb9",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbadu-v5npeef",
+      "songId": "song-my1q04ce-cevaq1hy",
+      "position": 0
+    },
+    {
+      "id": "placement-my1q0pma-zwpneflr",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbadu-v5npeef",
+      "songId": "song-my1q0pki-tsghcab7",
       "position": 0
     }
   ]
