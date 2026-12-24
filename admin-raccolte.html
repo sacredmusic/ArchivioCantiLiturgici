@@ -699,26 +699,33 @@ footer {
                 <p class="help">Seleziona tutte le raccolte nelle quali vuoi inserire il canto. Non viene effettuata alcuna assegnazione automatica.</p>
                 <div id="song-assignments"></div>
             </div>
+<div class="panel">
+    <div class="panel-heading">
+        <h2>Testo del canto</h2>
+    </div>
 
-            <div class="panel">
-                <div class="panel-heading">
-                    <h2>Testo del canto</h2>
-                    <button class="button" type="button" id="add-part">+ Aggiungi parte</button>
-                </div>
-                <p class="help">Puoi modificare liberamente il titolo di ogni parte e cambiarne l'ordine.</p>
-                <div id="parts-container"></div>
-            </div>
+    <p class="help">
+        Puoi modificare liberamente il nome di ogni parte e cambiarne l'ordine.
+    </p>
 
-            <div class="panel">
-                <h2>Spartiti PDF</h2>
-                <p class="help">I PDF vengono conservati in IndexedDB e inseriti nello ZIP solo quando sono nuovi o modificati.</p>
-                <div class="drop-zone" id="pdf-drop">
-                    <strong>＋ Aggiungi spartiti PDF</strong>
-                    Trascina qui i file oppure clicca per selezionarli.
-                </div>
-                <input class="hidden" id="pdf-input" type="file" accept=".pdf,application/pdf" multiple>
-                <div id="pdf-list"></div>
+    <div id="parts-container"></div>
 
+    <div class="parts-footer">
+        <button class="button" type="button" id="add-part">
+            + Aggiungi parte
+        </button>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Spartiti PDF</h2>
+    <p class="help">I PDF vengono conservati in IndexedDB e inseriti nello ZIP solo quando sono nuovi o modificati.</p>
+    <div class="drop-zone" id="pdf-drop">
+        <strong>＋ Aggiungi spartiti PDF</strong>
+        Trascina qui i file oppure clicca per selezionarli.
+    </div>
+    <input class="hidden" id="pdf-input" type="file" accept=".pdf,application/pdf" multiple>
+    <div id="pdf-list"></div>
                 <hr>
 
                 <h2>Registrazioni audio</h2>
@@ -1879,10 +1886,13 @@ function updateSongAssignments(songId,assignments) {
 /* =========================================================
    PARTI DEL TESTO
 ========================================================= */
-
 function addPartEditor(part = {}) {
+
     const article = document.createElement("article");
     article.className = "part-editor";
+
+    // Mantiene il tipo interno per compatibilità
+    article.dataset.partType = part.part_type || "strofa";
 
     const header = document.createElement("div");
     header.className = "part-header";
@@ -1899,10 +1909,11 @@ function addPartEditor(part = {}) {
     up.textContent = "↑";
     up.title = "Sposta in alto";
 
-    up.addEventListener("click",() => {
+    up.addEventListener("click", () => {
         const previous = article.previousElementSibling;
+
         if (previous) {
-            article.parentNode.insertBefore(article,previous);
+            article.parentNode.insertBefore(article, previous);
             renumberParts();
         }
     });
@@ -1913,10 +1924,11 @@ function addPartEditor(part = {}) {
     down.textContent = "↓";
     down.title = "Sposta in basso";
 
-    down.addEventListener("click",() => {
+    down.addEventListener("click", () => {
         const next = article.nextElementSibling;
+
         if (next) {
-            article.parentNode.insertBefore(next,article);
+            article.parentNode.insertBefore(next, article);
             renumberParts();
         }
     });
@@ -1925,53 +1937,30 @@ function addPartEditor(part = {}) {
     remove.type = "button";
     remove.className = "button danger";
     remove.textContent = "Rimuovi";
-    remove.addEventListener("click",() => {
+
+    remove.addEventListener("click", () => {
         article.remove();
         renumberParts();
     });
 
-    controls.append(up,down,remove);
-    header.append(heading,controls);
+    controls.append(up, down, remove);
+    header.append(heading, controls);
 
-    const typeField = document.createElement("div");
-    typeField.className = "field";
-
-    const typeLabel = document.createElement("label");
-    typeLabel.textContent = "Tipo";
-
-    const typeSelect = document.createElement("select");
-    typeSelect.className = "part-type";
-
-    [
-        ["strofa","Strofa"],
-        ["ritornello","Ritornello"],
-        ["intro","Introduzione"],
-        ["bridge","Bridge"],
-        ["finale","Finale"],
-        ["altro","Altro"]
-    ].forEach(([value,label]) => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-        typeSelect.appendChild(option);
-    });
-
-    typeSelect.value = part.part_type || "strofa";
-    typeField.append(typeLabel,typeSelect);
-
+    // Titolo modificabile, senza selezione del tipo
     const labelField = document.createElement("div");
     labelField.className = "field";
 
     const labelTitle = document.createElement("label");
-    labelTitle.textContent = "Titolo della parte";
+    labelTitle.textContent = "Nome della parte";
 
     const labelInput = document.createElement("input");
     labelInput.className = "part-label";
     labelInput.value = part.part_label || "";
-    labelInput.placeholder = "Es. STROFA 1";
+    labelInput.placeholder = "Strofa";
 
-    labelField.append(labelTitle,labelInput);
+    labelField.append(labelTitle, labelInput);
 
+    // Testo
     const contentField = document.createElement("div");
     contentField.className = "field";
 
@@ -1983,10 +1972,17 @@ function addPartEditor(part = {}) {
     textarea.value = part.content || "";
     textarea.placeholder = "Scrivi il testo della parte...";
 
-    contentField.append(contentLabel,textarea);
+    contentField.append(contentLabel, textarea);
 
-    article.append(header,typeField,labelField,contentField);
+    article.append(header, labelField, contentField);
+
     $("parts-container").appendChild(article);
+
+    // Assegna automaticamente Strofa N alle nuove parti
+    if (!part.part_label) {
+        const position = $("parts-container").querySelectorAll(".part-editor").length;
+        labelInput.value = `Strofa ${position}`;
+    }
 
     renumberParts();
 }
@@ -1997,32 +1993,17 @@ function renumberParts() {
             "Parte " + (index + 1);
     });
 }
-
 function collectParts() {
     return [...$("parts-container").querySelectorAll(".part-editor")]
-        .map((article,index) => {
-            const type = article.querySelector(".part-type").value;
+        .map((article, index) => {
+
             const label = article.querySelector(".part-label").value.trim();
 
-            const defaults = {
-                strofa:"STROFA",
-                ritornello:"RITORNELLO",
-                intro:"INTRODUZIONE",
-                bridge:"BRIDGE",
-                finale:"FINALE",
-                altro:"PARTE"
-            };
-
             return {
-                part_type:type,
-                part_label:label || (
-                    (defaults[type] || "PARTE") +
-                    (type === "strofa" || type === "ritornello"
-                        ? " " + (index + 1)
-                        : "")
-                ),
-                content:article.querySelector(".part-content").value,
-                position:index
+                part_type: article.dataset.partType || "strofa",
+                part_label: label || `Strofa ${index + 1}`,
+                content: article.querySelector(".part-content").value,
+                position: index
             };
         });
 }

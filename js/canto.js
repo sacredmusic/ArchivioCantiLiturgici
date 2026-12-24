@@ -142,25 +142,33 @@ document.addEventListener("DOMContentLoaded", async function () {
         `;
     }
 
-    function renderImage(image) {
-        if (!image || !image.data) return "";
+  function renderImage(image) {
+    if (!image) return "";
 
-        const title = escapeHTML(
-            image.original_name || "Immagine del canto"
-        );
+    const filename = image.stored_name || "";
 
-        return `
-            <figure class="song-image">
-                <img
-                    src="${image.data}"
-                    alt="${title}"
-                    loading="lazy"
-                >
-                <figcaption>${title}</figcaption>
-            </figure>
-        `;
-    }
+    const imagePath = image.path ||
+        (filename
+            ? "materials/images/" + encodeURIComponent(filename)
+            : "");
 
+    if (!imagePath) return "";
+
+    const title = escapeHTML(
+        image.original_name || "Immagine del canto"
+    );
+
+    return `
+        <figure class="song-image">
+            <img
+                src="${imagePath}"
+                alt="${title}"
+                loading="lazy"
+            >
+            <figcaption>${title}</figcaption>
+        </figure>
+    `;
+}
     function addStyles() {
         if (document.getElementById("song-detail-styles")) return;
 
