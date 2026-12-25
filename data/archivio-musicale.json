@@ -9145,6 +9145,179 @@
         }
       ],
       "number": "125"
+    },
+    {
+      "id": "song-my2qo7wd-7mljoskb",
+      "title": "Al tempo di lasciarci",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "Al tempo di lasciarci, a cena con i suoi,\nla vita sua per sempre ci dono:\n\"Nel segno dell'amore mangiate questo pane,\nè il corpo mio ch'è dato per voi\".",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": " L'amore non ha tempo,\nla morte non lo vince,\nil seme ch'è gettato fiorirà:\n\"Nel segno dell'amore\nbevete questo vino,\nè il sangue mio versato per voі\"",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "E noi nella memoria\ndel gesto suo fraterno \nquel dono sull'altare riceviamo:\namiamoci l'un l'altro\ncome ci ha amati lui;\ndomani un nuovo giorno sarà.",
+          "position": 2
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798187922940_7ff1ox9t.png",
+          "assetId": "image-asset-my2qnta4-61b9fy6a",
+          "size": 590587,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798187922940_7ff1ox9t.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798187938541_z79lo6xm.png",
+          "assetId": "image-asset-my2qo5bh-wpiosm1k",
+          "size": 460319,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798187938541_z79lo6xm.png"
+        }
+      ],
+      "number": "126"
+    },
+    {
+      "id": "song-my2qrmux-umdgfp83",
+      "title": "Com'è bello",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "RITORNELLO",
+          "content": "Com'è bello, Signore, stare insieme\ned amarci come ami tu: qui c'è Dio,\naalleluia!",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 1",
+          "content": "La carità è paziente, la carità è benigna,\ncomprende, non si adira e non dispera mai.",
+          "position": 1
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 2",
+          "content": "La carità perdona, la carità si adatta,\nsi dona senza sosta, con gioia e umiltà.",
+          "position": 2
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 3",
+          "content": "La carità è la legge, , lalcaritàae è la vita, \nabbraccia tutto il mondo e in ciel si compirà.",
+          "position": 3
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "Strofa 4",
+          "content": "Il pane che mangiamo, il Corpo del Signore,\ndi carità è sorgente e centro di unità.",
+          "position": 4
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188092426_dh7y0jej.png",
+          "assetId": "image-asset-my2qrg22-g79mfqhz",
+          "size": 306607,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188092426_dh7y0jej.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188098834_ocznbspk.png",
+          "assetId": "image-asset-my2qrl02-z2p1rdmr",
+          "size": 654097,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188098834_ocznbspk.png"
+        }
+      ],
+      "number": "127"
+    },
+    {
+      "id": "song-my2qxbbt-o4h9m7t7",
+      "title": "Cristo Signore, tu vieni a noi",
+      "description": "",
+      "parts": [
+        {
+          "part_type": "strofa",
+          "part_label": "Antifona",
+          "content": "Cristo Signore, tu vieni a noi,\nci doni il tuo Corpo glorioso,\ngrazia, verità, forte pegno per noi\ndi vita divina e fraterna.",
+          "position": 0
+        },
+        {
+          "part_type": "strofa",
+          "part_label": "SALMO",
+          "content": "Benedirò il Signore in ogni tempo,\nsulla mia bocca sempre la sua lode.\nNel Signore si glorietà l'anima mia:\nl'umile ascolti e si rallegri.\n\nMagnificate con me il Signore\ned esaltiamo insieme il suo nome:\nho cercato il Signore, mi ha risposto,\nda ogni timore mi ha sollevato.\n\nGustate e vedete com'è buono il Signore:\nsempre beato chi in lui si rifugia.\nVenite, figli, ascoltatemi: v'insegnerò \nil timore del Signore.\n\nAllontanati dal male, fa il bene,\nricerca, persegui la pace.\nDio è vicino a chi ha il cuore spezzato:\negli salva gli spiriti affranti.",
+          "position": 1
+        }
+      ],
+      "materials": [],
+      "images": [
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188334483_nkgbsp45.png",
+          "assetId": "image-asset-my2qwmtv-yhonhh1z",
+          "size": 550066,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188334483_nkgbsp45.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188342433_3zn9ue5p.png",
+          "assetId": "image-asset-my2qwsyp-17nsm8lb",
+          "size": 258183,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188342433_3zn9ue5p.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188348189_oybxv6wn.png",
+          "assetId": "image-asset-my2qwxel-emrd86c3",
+          "size": 549770,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188348189_oybxv6wn.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188353878_hxrxuphy.png",
+          "assetId": "image-asset-my2qx1sm-40o2h34h",
+          "size": 512030,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188353878_hxrxuphy.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188358939_mb8pcawr.png",
+          "assetId": "image-asset-my2qx5p7-eepwwvnw",
+          "size": 505018,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188358939_mb8pcawr.png"
+        },
+        {
+          "original_name": "image.png",
+          "stored_name": "sml_1798188363922_wa89m8qa.png",
+          "assetId": "image-asset-my2qx9jm-7047ipie",
+          "size": 519605,
+          "mime_type": "image/png",
+          "path": "materials/images/sml_1798188363922_wa89m8qa.png"
+        }
+      ],
+      "number": "128"
     }
   ],
   "placements": [
@@ -10693,6 +10866,27 @@
       "collectionId": "cantemus-domino",
       "sectionId": "section-my0nbadu-v5npeef",
       "songId": "song-my1q0pki-tsghcab7",
+      "position": 0
+    },
+    {
+      "id": "placement-my2qo7xb-czv2j32j",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbeyd-52rkh9s",
+      "songId": "song-my2qo7wd-7mljoskb",
+      "position": 0
+    },
+    {
+      "id": "placement-my2qrmvz-7e6brt8u",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbeyd-52rkh9s",
+      "songId": "song-my2qrmux-umdgfp83",
+      "position": 0
+    },
+    {
+      "id": "placement-my2qxbdn-h259wbft",
+      "collectionId": "cantemus-domino",
+      "sectionId": "section-my0nbeyd-52rkh9s",
+      "songId": "song-my2qxbbt-o4h9m7t7",
       "position": 0
     }
   ]
